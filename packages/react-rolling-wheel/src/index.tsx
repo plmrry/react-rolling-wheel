@@ -19,43 +19,155 @@ declare module "react" {
   }
 }
 
+type Name = { "aria-label": string } | { "aria-labelledby": string };
+
+type Mode<Wheel extends boolean> =
+  | ((
+      | ((
+          | { "aria-valuemax": number; ariaMode: "meter" }
+          | { ariaMode: "progressbar" }
+        ) &
+          Name &
+          (Wheel extends true ? { index: number } : unknown))
+      | { ariaMode: "decorative" }
+      | ({ ariaMode: "image" } & (Wheel extends true ? Name : unknown))
+      | ({ ariaMode: "status" | "timer" } & (Wheel extends true
+          ? { valueText: string }
+          : { valueText?: string }))
+      | { ariaMode: "time"; dateTime: string }
+    ) & { role?: never })
+  | { ariaMode?: undefined; role?: React.AriaRole };
+
+export type AriaMode = NonNullable<Mode<false>["ariaMode"]>;
+
+function Display(props: {
+  attributes: {
+    ariaMode?: AriaMode;
+    "data-index"?: number;
+    dateTime?: string;
+    valueText?: string;
+  } & RollingElement;
+  children: React.ReactNode;
+  element: "rolling-number" | "rolling-wheel";
+  value?: number;
+}) {
+  const { ariaMode, dateTime, valueText, ...attributes } = props.attributes;
+  const Element = props.element;
+  const number = Element === "rolling-number";
+  const label =
+    attributes["aria-label"] ?? (number ? String(props.value) : undefined);
+
+  if (!ariaMode || ariaMode === "image") {
+    return (
+      <Element
+        {...attributes}
+        aria-label={label}
+        role={
+          ariaMode ? "img" : (attributes.role ?? (label ? "img" : undefined))
+        }
+      >
+        {props.children}
+      </Element>
+    );
+  }
+
+  if (ariaMode === "meter" || ariaMode === "progressbar") {
+    return (
+      <Element {...attributes} aria-valuenow={props.value} role={ariaMode}>
+        {props.children}
+      </Element>
+    );
+  }
+
+  const {
+    "aria-atomic": atomic,
+    "aria-describedby": describedBy,
+    "aria-hidden": hidden,
+    "aria-label": name,
+    "aria-labelledby": labelledBy,
+    "aria-live": live,
+    ...visual
+  } = attributes;
+  const Text = ariaMode === "time" ? "time" : "span";
+
+  return (
+    <>
+      {ariaMode !== "decorative" && (
+        <Text
+          aria-atomic={atomic}
+          aria-describedby={describedBy}
+          aria-hidden={hidden}
+          aria-label={ariaMode === "time" ? undefined : name}
+          aria-labelledby={labelledBy}
+          aria-live={live}
+          dateTime={dateTime}
+          hidden={attributes.hidden}
+          lang={attributes.lang}
+          role={ariaMode === "time" ? undefined : ariaMode}
+          style={{
+            clipPath: "inset(50%)",
+            height: 1,
+            overflow: "hidden",
+            position: "absolute",
+            whiteSpace: "nowrap",
+            width: 1,
+          }}
+        >
+          {ariaMode === "time" ? name || dateTime : (valueText ?? props.value)}
+        </Text>
+      )}
+      <Element {...visual} aria-hidden="true">
+        {props.children}
+      </Element>
+    </>
+  );
+}
+
 /**
  * Rolls through its children, or to the one at `index` if you pass it.
  * With an `aria-label`, screen readers get that in place of every face.
  */
-export function RollingWheel({
-  index,
-  style,
-  ...props
-}: { index?: number } & RollingElement) {
+export function RollingWheel(
+  props: { index?: number } & Mode<true> & Omit<RollingElement, "role">,
+) {
+  const { children, index, style, ...attributes } = props;
   return (
-    <rolling-wheel
-      data-index={index}
-      role={props["aria-label"] ? "img" : undefined}
-      style={
-        { "--rolling-wheel-index": index, ...style } as React.CSSProperties
-      }
-      {...props}
-    />
+    <Display
+      attributes={{
+        ...attributes,
+        "data-index": index,
+        style: {
+          "--rolling-wheel-index": index,
+          ...style,
+        } as React.CSSProperties,
+      }}
+      element="rolling-wheel"
+      value={index}
+    >
+      {children}
+    </Display>
   );
 }
+export type RollingWheel = typeof RollingWheel;
 
 /** An odometer for whole numbers, with a wheel per digit. */
-export function RollingNumber({
-  digits = 1,
-  style,
-  value,
-  ...props
-}: { digits?: number; value: number } & RollingElement) {
+export function RollingNumber(
+  props: { digits?: number; value: number } & Mode<false> &
+    Omit<RollingElement, "role">,
+) {
+  const { digits = 1, style, value, ...attributes } = props;
   const wheels = Math.max(digits, String(Math.trunc(value)).length);
   return (
-    <rolling-number
-      aria-label={String(value)}
-      role="img"
-      style={
-        { "--rolling-number-value": value, ...style } as React.CSSProperties
-      }
-      {...props}
+    <Display
+      attributes={{
+        ...attributes,
+        style: {
+          "--rolling-number-value": value,
+          ...style,
+        } as React.CSSProperties,
+      }}
+      element="rolling-number"
+      value={value}
     >
       {Array.from({ length: wheels }, (_, i) => (
         <rolling-wheel key={wheels - i}>
@@ -64,6 +176,7 @@ export function RollingNumber({
           ))}
         </rolling-wheel>
       ))}
-    </rolling-number>
+    </Display>
   );
 }
+export type RollingNumber = typeof RollingNumber;

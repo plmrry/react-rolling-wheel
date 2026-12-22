@@ -22,10 +22,9 @@ void test("a wheel hands its index to CSS", () => {
 });
 
 void test("a labelled wheel is read as its label", () => {
-  assert.match(
-    render(RollingWheel, { "aria-label": "Oak", index: 0 }, "Oak"),
-    /role="img".* aria-label="Oak"/,
-  );
+  const html = render(RollingWheel, { "aria-label": "Oak", index: 0 }, "Oak");
+  assert.match(html, /role="img"/);
+  assert.match(html, /aria-label="Oak"/);
 });
 
 void test("a number has a wheel per digit, a value and a label", () => {
@@ -37,5 +36,86 @@ void test("a number has a wheel per digit, a value and a label", () => {
     render(RollingNumber, { digits: 3, value: 1234 }).match(/<rolling-wheel>/g)
       ?.length ?? 0,
     4,
+  );
+});
+
+void test("time mode exposes one time and hides the visual faces", () => {
+  const html = render(
+    RollingWheel,
+    { "aria-label": "9 AM", ariaMode: "time", dateTime: "09:00", index: 1 },
+    "8",
+    "9",
+  );
+  assert.match(html, /<time dateTime="09:00"[^>]*>9 AM<\/time>/i);
+  assert.match(
+    html,
+    /<rolling-wheel data-index="1"[^>]*aria-hidden="true">89<\/rolling-wheel>/,
+  );
+  assert.doesNotMatch(html, /role="img"|aria-label|ariaMode=/);
+});
+
+void test("time mode uses the supplied value without a label", () => {
+  assert.match(
+    render(RollingWheel, { ariaMode: "time", dateTime: "2026-12-22" }),
+    /<time[^>]*>2026-12-22<\/time>/,
+  );
+});
+
+for (const component of [RollingWheel, RollingNumber]) {
+  const props = component === RollingWheel ? { index: 2 } : { value: 2 };
+  for (const ariaMode of ["meter", "progressbar"]) {
+    void test(component.name + " derives the " + ariaMode + " value", () => {
+      const html = render(component, {
+        ...props,
+        "aria-labelledby": "label",
+        "aria-valuemax": 5,
+        ariaMode,
+      });
+      assert.match(html, /aria-valuenow="2"/);
+      assert.match(html, /aria-valuemax="5"/);
+      assert.match(html, /aria-labelledby="label"/);
+      assert.ok(html.includes('role="' + ariaMode + '"'));
+      assert.doesNotMatch(html, /ariaMode|role="img"/);
+    });
+  }
+  for (const ariaMode of ["status", "timer"]) {
+    void test(
+      component.name + " exposes a single " + ariaMode + " value",
+      () => {
+        const html = render(component, {
+          ...props,
+          "aria-label": "Elapsed",
+          ariaMode,
+          valueText: "2 minutes",
+        });
+        assert.ok(html.includes('role="' + ariaMode + '"'));
+        assert.match(html, /<span aria-label="Elapsed"[^>]*>2 minutes<\/span>/);
+        assert.match(html, /<rolling-[^>]*aria-hidden="true"/);
+        assert.doesNotMatch(html, /valueText|ariaMode|aria-live/);
+      },
+    );
+  }
+  void test(component.name + " can be decorative or a named image", () => {
+    const hidden = render(component, { ...props, ariaMode: "decorative" });
+    assert.match(hidden, /aria-hidden="true"/);
+    assert.doesNotMatch(hidden, /role=|aria-label/);
+    const image = render(component, {
+      ...props,
+      "aria-label": "Two",
+      ariaMode: "image",
+    });
+    assert.match(image, /aria-label="Two"/);
+    assert.match(image, /role="img"/);
+  });
+}
+
+void test("numbers use their value for status and dateTime for time", () => {
+  assert.match(
+    render(RollingNumber, { ariaMode: "status", value: 12 }),
+    />12<\/span>/,
+  );
+  assert.match(
+    render(RollingNumber, { ariaMode: "time", dateTime: "12:00", value: 12 }),
+    />12:00<\/time>/,
   );
 });

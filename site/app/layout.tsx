@@ -17,7 +17,7 @@ const barlowCondensed = Barlow_Condensed({
 
 export const metadata: Metadata = {
   description:
-    "A React component that shows numbers on real 3D wheels, in plain CSS with no dependencies.",
+    "A React component that shows numbers on real 3D wheels, with CSS handling the geometry and animation.",
   title: "React Rolling Wheel",
 };
 

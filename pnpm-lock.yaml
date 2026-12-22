@@ -183,8 +183,8 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@vercel/*>next': '*'
   '@typescript-eslint/*>typescript': '*'
+  '@vercel/*>next': '*'
 
 importers:
 

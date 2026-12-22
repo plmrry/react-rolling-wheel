@@ -74,16 +74,26 @@ export default function Page() {
           <a href="#use">Use it</a>
           <a href={REPO}>GitHub</a>
         </nav>
+        <p className="animation-warning">
+          <strong>Limited animation support.</strong> Your browser doesn’t support{" "}
+          <code>animation-composition: add</code>, so wheels that roll
+          automatically may jump between faces.
+        </p>
         <div className="dash">
           <Odometer />
         </div>
         <div className="intro">
-          <h1>A 3D wheel in plain CSS</h1>
+          <h1>
+            A 3D wheel. <em>Almost</em> all CSS
+            <a aria-label="How much is CSS?" href="#css-note">
+              <sup>*</sup>
+            </a>
+          </h1>
           <div>
             <p>
               Every digit is a face on a real cylinder. CSS works out the
-              geometry, the rolling and the carrying. React only writes the
-              number down.
+              geometry, the rolling and the carrying. React supplies the value
+              and the accessible text.
             </p>
             <div className="install">
               <code>{INSTALL}</code>
@@ -138,9 +148,9 @@ export default function Page() {
               anything around it. Pausing and tilting are data attributes.
             </p>
             <p>
-              A number reads as plain text to screen readers. Label a wheel
-              yourself when it stops on one face. With reduced motion, faces
-              change without rolling.
+              By default, a number is labelled with its value. Give a wheel a
+              label when it stops on one face. With reduced motion, faces change
+              without rolling.
             </p>
           </div>
           <div className="codes">
@@ -148,12 +158,52 @@ export default function Page() {
             <Code lang="tsx">{attributes}</Code>
           </div>
         </section>
+        <section className="band">
+          <div>
+            <h2>For screen readers</h2>
+            <p>
+              Choose an <code>ariaMode</code> on either component. Use{" "}
+              <code>time</code> for a clock and <code>timer</code> for elapsed
+              or remaining time. The odometer above uses <code>status</code> to
+              announce changes politely.
+            </p>
+            <p>
+              Use <code>meter</code> for a measurement, <code>progressbar</code>{" "}
+              for task completion, <code>image</code> for a single label or{" "}
+              <code>decorative</code> to hide redundant visuals.
+            </p>
+          </div>
+          <Code lang="tsx">{`<RollingWheel
+  ariaMode="time"
+  dateTime="09:00"
+  aria-label="9 AM"
+  index={1}
+>
+  <span>8 AM</span>
+  <span>9 AM</span>
+  <span>10 AM</span>
+</RollingWheel>
+
+<RollingNumber
+  ariaMode="meter"
+  aria-label="Battery level"
+  aria-valuemax={100}
+  value={78}
+/>`}</Code>
+        </section>
       </main>
 
       <footer className="band">
+        <p id="css-note" tabIndex={-1}>
+          * CSS shapes the cylinder, rolls the faces and carries the digits.
+          React creates the faces for each digit and renders the accessible
+          markup. The demo buttons use JavaScript to change the value, pause the
+          wheel and tilt it.
+        </p>
         <p>MIT licensed.</p>
         <a href={REPO}>Source on GitHub</a>
       </footer>
     </>
   );
 }
+export type Page = typeof Page;

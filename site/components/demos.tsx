@@ -10,10 +10,12 @@ export function Odometer() {
     <>
       <div className="housing">
         <RollingNumber
+          ariaMode="status"
           className="odometer"
           data-exposed={exposed}
           digits={6}
           value={miles}
+          valueText={miles.toLocaleString("en-US") + " miles"}
         />
       </div>
       <div className="controls">
@@ -38,6 +40,7 @@ export function Odometer() {
     </>
   );
 }
+export type Odometer = typeof Odometer;
 
 const trees = [
   "Oak",
@@ -69,3 +72,4 @@ export function Trees() {
     </div>
   );
 }
+export type Trees = typeof Trees;

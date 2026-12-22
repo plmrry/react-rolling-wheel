@@ -70,6 +70,17 @@ rolling-wheel:not([data-index], rolling-number > *) > * {
     steps(sibling-count()), var(--rolling-wheel-easing, ease-in-out);
 }
 
+rolling-wheel:not([data-index], rolling-number > *):not(
+    [data-paused]:not([data-paused="false"])
+  ) {
+  timeline-trigger: --rolling-wheel-view view();
+  trigger-scope: --rolling-wheel-view;
+
+  > * {
+    animation-trigger: --rolling-wheel-view play pause;
+  }
+}
+
 /* React writes data-paused={false} as "false" when it updates an element. */
 rolling-wheel[data-paused]:not([data-paused="false"]) > * {
   animation-play-state: paused;
@@ -92,6 +103,12 @@ rolling-number[data-exposed]:not([data-exposed="false"]) > rolling-wheel {
   }
 }
 
+/**
+ * To pause on every face without hardcoding the face count, we add two
+ * rotations. The substep eases forward one face in the first half of each
+ * interval, then holds still. As it resets to zero, the stepped rotation
+ * advances one face, so the wheel keeps its position without snapping back.
+ */
 @keyframes rolling-wheel-step {
   from {
     rotate: x 0deg;

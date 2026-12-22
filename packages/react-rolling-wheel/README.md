@@ -29,6 +29,38 @@ import "react-rolling-wheel/styles.css";
 A wheel needs at least three children. `value` is a whole number of zero or
 more, and `digits` pads it with zeros.
 
+## Accessibility modes
+
+Both components accept `ariaMode`. Omit it to keep the default behavior.
+
+- `image` exposes one labelled graphic. Give a wheel an accessible name.
+- `decorative` hides redundant visuals from screen readers.
+- `meter` measures a quantity within a range. Supply `aria-valuemax`.
+- `progressbar` describes task completion, with a default range of 0 to 100.
+- `timer` exposes elapsed or remaining time without announcing every tick.
+- `status` politely announces changes. Use it for occasional updates.
+- `time` represents a date, time or duration.
+
+For meter and progressbar, provide `aria-label` or `aria-labelledby`. The current
+value comes from `value` or `index`. Keep it within the range and use
+`aria-valuetext` for units. For timer and status, supply `valueText` on wheels.
+Numbers default to their numeric value.
+
+Pass a valid HTML `datetime` string as `dateTime` in time mode. The wheel renders a visually
+hidden `<time>` alongside the animation. Its text comes from `aria-label` or
+defaults to the supplied value. The visual faces are hidden from screen readers.
+
+```tsx
+<RollingWheel index={1} ariaMode="time" dateTime="09:00" aria-label="9 AM">
+  <span>8 AM</span>
+  <span>9 AM</span>
+  <span>10 AM</span>
+</RollingWheel>
+```
+
+Update the index, time and label together. CSS-only rotation cannot update the
+time. Use non-interactive faces.
+
 ## CSS variables
 
 Set these on a component or anything around it. A face is as tall as the line
@@ -53,8 +85,7 @@ height.
 ## Accessibility
 
 - A `RollingNumber` is read as its value. Pass `aria-label` to say more, such as
-  a unit. Changes are not announced. If they should be, repeat the value in your
-  own live region.
+  a unit. Use `ariaMode="status"` to announce changes.
 - Give a `RollingWheel` with an `index` an `aria-label`. Otherwise every face is
   read.
 - Offer a way to pause a wheel that rolls by itself, with `data-paused`.

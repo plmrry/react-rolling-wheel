@@ -133,6 +133,17 @@ button:disabled {
   padding-top: 1.25rem;
 }
 
+.animation-warning {
+  border-inline-start: 0.25rem solid currentColor;
+  padding-inline-start: 1rem;
+}
+
+@supports (animation-composition: add) {
+  .animation-warning {
+    display: none;
+  }
+}
+
 .hero nav {
   align-items: baseline;
   display: flex;
