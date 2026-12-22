@@ -1,18 +1,63 @@
 {
-  "name": "react-rolling-wheel-workspace",
+  "name": "react-rolling-wheel",
   "private": true,
   "type": "module",
   "scripts": {
+    ".oxfmt": "oxfmt --write",
+    ".oxlint": "oxlint --fix --fix-dangerously",
+    ".sort-workspace-yaml": "pnpx yaml-sort --input pnpm-workspace.yaml",
     "build": "pnpm --recursive run build",
     "dev": "pnpm --filter react-rolling-wheel run build && pnpm --filter site run dev",
-    "format": "oxfmt --write",
+    "format": "pnpm .oxfmt && pnpm .oxlint && pnpm .sort-workspace-yaml",
     "format:check": "oxfmt --check",
     "lint": "oxlint",
     "test": "pnpm --filter react-rolling-wheel run test"
   },
-  "devDependencies": {
-    "oxfmt": "^0.84.0",
-    "oxlint": "^1.99.0"
+  "dependencies": {
+    "@comark/react": "latest",
+    "@vercel/analytics": "latest",
+    "@vercel/blob": "latest",
+    "@vercel/connect": "latest",
+    "@vercel/functions": "latest",
+    "@vercel/oidc": "latest",
+    "@vercel/sandbox": "latest",
+    "@vercel/speed-insights": "latest",
+    "ai": "latest",
+    "case-anything": "latest",
+    "d3": "latest",
+    "geist": "latest",
+    "workflow": "latest",
+    "zod": "latest"
   },
-  "packageManager": "pnpm@12.29.0"
+  "devDependencies": {
+    "@types/d3": "latest",
+    "@types/node": "26",
+    "eslint-plugin-better-tailwindcss": "latest",
+    "eslint-plugin-perfectionist": "latest",
+    "oxfmt": "latest",
+    "oxlint": "latest",
+    "oxlint-tailwindcss": "latest",
+    "oxlint-tsgolint": "latest",
+    "portless": "latest",
+    "ts-morph": "latest",
+    "turbo": "2.11.17",
+    "typescript": "latest"
+  },
+  "devEngines": {
+    "cpu": {
+      "name": "arm64",
+      "onFail": "ignore"
+    },
+    "os": {
+      "name": "darwin",
+      "version": "27.x",
+      "onFail": "ignore"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.x",
+      "onFail": "ignore"
+    }
+  },
+  "packageManager": "pnpm@12.30.1"
 }

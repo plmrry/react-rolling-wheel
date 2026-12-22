@@ -1,12 +1,12 @@
 import type React from "react";
 
 export type RollingElement = React.DetailedHTMLProps<
-  React.HTMLAttributes<HTMLElement> & {
+  {
     /** Tilt the wheel to show the whole cylinder. */
     "data-exposed"?: boolean;
     /** Hold a wheel that is rolling by itself. */
     "data-paused"?: boolean;
-  },
+  } & React.HTMLAttributes<HTMLElement>,
   HTMLElement
 >;
 
@@ -27,7 +27,7 @@ export function RollingWheel({
   index,
   style,
   ...props
-}: RollingElement & { index?: number }) {
+}: { index?: number } & RollingElement) {
   return (
     <rolling-wheel
       data-index={index}
@@ -46,7 +46,7 @@ export function RollingNumber({
   style,
   value,
   ...props
-}: RollingElement & { digits?: number; value: number }) {
+}: { digits?: number; value: number } & RollingElement) {
   const wheels = Math.max(digits, String(Math.trunc(value)).length);
   return (
     <rolling-number

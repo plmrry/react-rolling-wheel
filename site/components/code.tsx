@@ -1,5 +1,5 @@
-import { Markdown } from "@comark/react";
 import shiki from "@comark/plugin-shiki/core";
+import { Markdown } from "@comark/react";
 import css from "@shikijs/langs/css";
 import tsx from "@shikijs/langs/tsx";
 import githubDark from "@shikijs/themes/github-dark-default";

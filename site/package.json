@@ -3,25 +3,46 @@
   "private": true,
   "type": "module",
   "scripts": {
+    ".oxfmt": "oxfmt --write",
+    ".oxlint": "oxlint --fix --fix-dangerously",
+    ".sort-workspace-yaml": "pnpx yaml-sort --input pnpm-workspace.yaml",
     "build": "next build",
-    "dev": "next dev",
+    "dev": "vercel env run -- portless run next dev",
+    "format": "pnpm .oxfmt && pnpm .oxlint && pnpm .sort-workspace-yaml",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@comark/plugin-shiki": "^0.10.1",
-    "@comark/react": "^0.10.1",
-    "@shikijs/langs": "^4.7.0",
-    "@shikijs/themes": "^4.7.0",
-    "next": "^16.5.3",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
+    "@comark/plugin-shiki": "latest",
+    "@comark/react": "latest",
+    "@shikijs/langs": "latest",
+    "@shikijs/themes": "latest",
+    "@vercel/config": "latest",
+    "next": "canary",
+    "react": "19",
+    "react-dom": "19",
     "react-rolling-wheel": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "typescript": "^7.1.2"
+    "@types/node": "26",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "typescript": "latest"
+  },
+  "devEngines": {
+    "cpu": {
+      "name": "arm64",
+      "onFail": "ignore"
+    },
+    "os": {
+      "name": "darwin",
+      "version": "27.x",
+      "onFail": "ignore"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.x",
+      "onFail": "ignore"
+    }
   }
 }

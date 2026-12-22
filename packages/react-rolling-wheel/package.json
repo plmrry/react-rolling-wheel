@@ -41,19 +41,40 @@
     "access": "public"
   },
   "scripts": {
+    ".oxfmt": "oxfmt --write",
+    ".oxlint": "oxlint --fix --fix-dangerously",
+    ".sort-workspace-yaml": "pnpx yaml-sort --input pnpm-workspace.yaml",
     "build": "tsc && cp src/styles.css dist/",
     "check:package": "publint --strict",
+    "format": "pnpm .oxfmt && pnpm .oxlint && pnpm .sort-workspace-yaml",
     "prepack": "pnpm run build",
     "test": "node --test"
   },
   "devDependencies": {
-    "@types/react": "^19.3.4",
-    "publint": "^0.3.25",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "typescript": "^7.1.2"
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "publint": "latest",
+    "react": "19",
+    "react-dom": "19",
+    "typescript": "latest"
   },
   "peerDependencies": {
     "react": ">=19"
+  },
+  "devEngines": {
+    "cpu": {
+      "name": "arm64",
+      "onFail": "ignore"
+    },
+    "os": {
+      "name": "darwin",
+      "version": "27.x",
+      "onFail": "ignore"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.x",
+      "onFail": "ignore"
+    }
   }
 }

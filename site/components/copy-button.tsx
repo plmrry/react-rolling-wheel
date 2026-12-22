@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import React from "react";
 
 export function CopyButton({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = React.useState(false);
   return (
     <button
       onClick={async () => {

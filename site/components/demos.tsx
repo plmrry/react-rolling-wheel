@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import React from "react";
 import { RollingNumber, RollingWheel } from "react-rolling-wheel";
 
 export function Odometer() {
-  const [miles, setMiles] = useState(123_987);
-  const [exposed, setExposed] = useState(false);
+  const [miles, setMiles] = React.useState(123_987);
+  const [exposed, setExposed] = React.useState(false);
   return (
     <>
       <div className="housing">
@@ -55,7 +55,7 @@ const trees = [
 ];
 
 export function Trees() {
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = React.useState(false);
   return (
     <div className="trees">
       <RollingWheel data-paused={paused}>
