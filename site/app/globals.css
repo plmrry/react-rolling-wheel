@@ -261,7 +261,7 @@ button:disabled {
 }
 
 /* Shrink the tilted wheels to clear the buttons below. */
-.odometer[data-exposed] {
+.odometer[data-exposed]:not([data-exposed="false"]) {
   scale: 0.62;
 
   rolling-wheel::after {

@@ -62,13 +62,14 @@ rolling-wheel:not([data-index], rolling-number > *) > * {
     steps(sibling-count()), var(--rolling-wheel-easing, ease-in-out);
 }
 
-rolling-wheel[data-paused] > * {
+/* React writes data-paused={false} as "false" when it updates an element. */
+rolling-wheel[data-paused]:not([data-paused="false"]) > * {
   animation-play-state: paused;
 }
 
 /* Tilt each wheel about the axis of a ten-faced one, and show its back. */
-rolling-wheel[data-exposed],
-rolling-number[data-exposed] > rolling-wheel {
+rolling-wheel[data-exposed]:not([data-exposed="false"]),
+rolling-number[data-exposed]:not([data-exposed="false"]) > rolling-wheel {
   mask: none;
   overflow: visible;
   perspective: none;
