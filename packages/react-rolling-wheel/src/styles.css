@@ -46,12 +46,13 @@ rolling-wheel > * {
   grid-area: 1 / 1;
   height: 1lh;
   place-items: center;
-  rotate: x
-    calc((var(--rolling-wheel-index) - sibling-index() + 1) * var(--step));
+  transform: rotateX(calc(var(--rolling-wheel-laps) * 10000turn))
+    rotateX(
+      calc((var(--rolling-wheel-index) - sibling-index() + 1) * var(--step))
+    );
   transform-origin: 50% 50% calc(-0.5lh / tan(var(--step) / 2));
-  transition: var(--rolling-wheel-duration, 1s)
+  transition: transform var(--rolling-wheel-duration, 1s)
     var(--rolling-wheel-easing, cubic-bezier(0.25, 1.2, 0.35, 1));
-  transition-property: rotate, transform;
   white-space: nowrap;
 }
 
@@ -119,7 +120,8 @@ rolling-number {
 /*
  * Every wheel counts the whole number in its own place, so 199 to 200 carries.
  * Browsers keep about six digits of a custom property, so each 100,000 faces
- * are counted apart, as a lap of 10,000 turns. The two always add up.
+ * are counted apart, as a lap of 10,000 turns. Both angles share one transform,
+ * so they stay in step when the number changes in the middle of a roll.
  */
 rolling-number > rolling-wheel {
   --count: round(
@@ -128,10 +130,6 @@ rolling-number > rolling-wheel {
   );
   --rolling-wheel-index: mod(var(--count), 100000);
   --rolling-wheel-laps: round(down, var(--count) / 100000);
-
-  > * {
-    transform: rotateX(calc(var(--rolling-wheel-laps) * 10000turn));
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
