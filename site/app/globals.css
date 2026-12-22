@@ -150,12 +150,59 @@ button[aria-pressed="true"] {
   gap: 0.25rem 1.5rem;
 }
 
-.hero nav strong {
+.brand {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
   margin-inline-end: auto;
+  position: relative;
+}
+
+.brand button {
+  background: var(--red);
+  border: 0;
+  border-radius: 99px;
+  color: #fff;
+  cursor: help;
+  rotate: -4deg;
+}
+
+.brand button:hover:not(:disabled) {
+  background: var(--red);
+}
+
+.brand [role="tooltip"] {
+  background: var(--black);
+  border-radius: 8px;
+  color: #fff;
+  inset: calc(100% + 0.5rem) auto auto 0;
+  opacity: 0;
+  padding: 0.9rem 1.1rem;
+  position: absolute;
+  transition:
+    opacity 150ms,
+    visibility 150ms;
+  visibility: hidden;
+  width: min(22rem, 100vw - 2.5rem);
+  z-index: 1;
+}
+
+/* Lets the pointer cross the gap, so the text can be selected. */
+.brand [role="tooltip"]::before {
+  content: "";
+  inset: -0.5rem 0 auto;
+  height: 0.5rem;
+  position: absolute;
+}
+
+.brand button:is(:hover, :focus-visible) + [role="tooltip"],
+.brand [role="tooltip"]:hover {
+  opacity: 1;
+  visibility: visible;
 }
 
 @media (max-width: 30rem) {
-  .hero nav strong {
+  .brand {
     flex-basis: 100%;
   }
 }
@@ -441,5 +488,16 @@ footer.band {
 @media (prefers-reduced-motion: reduce) {
   :root {
     scroll-behavior: auto;
+  }
+}
+
+/* Shiki writes light colours inline and dark ones as variables. */
+.use .shiki span {
+  color: var(--shiki-dark) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .shiki span {
+    color: var(--shiki-dark) !important;
   }
 }

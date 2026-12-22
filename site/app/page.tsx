@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Code } from "#/components/code";
 import { CopyButton } from "#/components/copy-button";
 import {
   Anatomy,
@@ -98,9 +99,7 @@ function Example(props: { children: ReactNode; code: string; title: string }) {
     <article>
       <h3>{props.title}</h3>
       <div className="stage">{props.children}</div>
-      <pre>
-        <code>{props.code}</code>
-      </pre>
+      <Code>{props.code}</Code>
     </article>
   );
 }
@@ -131,7 +130,16 @@ export default function Page() {
     <>
       <header className="band hero">
         <nav>
-          <strong>react-rolling-wheel</strong>
+          <div className="brand">
+            <strong>react-rolling-wheel</strong>
+            <button aria-describedby="fun-fact" type="button">
+              fun fact!
+            </button>
+            <p id="fun-fact" role="tooltip">
+              This page was 100% vibe-slop-coded. But I made the original wheel,
+              at least. Thanks for visiting.
+            </p>
+          </div>
           <a href="#use">Use it</a>
           <a href="#reference">Reference</a>
           <a href={REPO}>GitHub</a>
@@ -218,9 +226,7 @@ export default function Page() {
               for reduced motion see it change without the roll.
             </p>
           </div>
-          <pre>
-            <code>{usage}</code>
-          </pre>
+          <Code>{usage}</Code>
         </section>
 
         <div className="band references" id="reference">
