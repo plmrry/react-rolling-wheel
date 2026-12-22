@@ -1,0 +1,18 @@
+{
+  "name": "react-rolling-wheel-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm --recursive run build",
+    "dev": "pnpm --filter react-rolling-wheel run build && pnpm --filter site run dev",
+    "format": "oxfmt --write",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint",
+    "test": "pnpm --filter react-rolling-wheel run test"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0"
+  },
+  "packageManager": "pnpm@12.29.0"
+}

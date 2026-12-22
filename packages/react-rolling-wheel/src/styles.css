@@ -1,0 +1,227 @@
+/*
+ * Public custom properties, settable on the component or any ancestor:
+ *
+ *   --rolling-wheel-face-height   height of one face              1.15em
+ *   --rolling-wheel-face-padding  space either side of a digit    0em
+ *   --rolling-wheel-face          background of each face         none
+ *   --rolling-wheel-view          faces visible in the window     1.7
+ *   --rolling-wheel-bleed         1: the window's extra height overlaps its
+ *                                 surroundings, 0: it takes up space
+ *                                 (1 in a number, 0 for a wheel)
+ *   --rolling-wheel-perspective   viewing distance                9em
+ *   --rolling-wheel-mask          fade at the top and bottom of the window
+ *   --rolling-wheel-duration      length of a roll                900ms
+ *   --rolling-wheel-easing        easing of a roll
+ *   --rolling-wheel-stagger       delay between digits            40ms
+ *   --rolling-wheel-interval      time per face with autoPlay     2000ms
+ *   --rolling-wheel-delay         start of the autoPlay cycle     0ms
+ *
+ * Names that start with --_ are private.
+ */
+
+.rolling-wheel {
+  --_face: var(--rolling-wheel-face-height, 1.15em);
+  --_view: var(--rolling-wheel-view, 1.7);
+  --_step: calc(360deg / var(--_faces));
+  /* The apothem: from the wheel's axis to the middle of a face. */
+  --_radius: calc(var(--_face) / 2 / tan(180deg / var(--_faces)));
+  --_duration: var(--rolling-wheel-duration, 900ms);
+  --_easing: var(--rolling-wheel-easing, cubic-bezier(0.25, 1.2, 0.35, 1));
+  --_perspective: var(--rolling-wheel-perspective, 9em);
+  --_bleed: var(--rolling-wheel-bleed, 0);
+  --_delay: calc(var(--_order, 0) * var(--rolling-wheel-stagger, 40ms));
+
+  align-content: center;
+  block-size: calc(var(--_face) * var(--_view));
+  display: inline-grid;
+  line-height: var(--_face);
+  margin-block: calc(var(--_face) * (1 - var(--_view)) / 2 * var(--_bleed));
+  -webkit-mask-image: var(--_mask);
+  mask-image: var(--_mask);
+  overflow: clip;
+  -webkit-user-select: none;
+  user-select: none;
+
+  --_mask: var(
+    --rolling-wheel-mask,
+    linear-gradient(
+      transparent,
+      #000 calc(50% - 38% / var(--_view)),
+      #000 calc(50% + 38% / var(--_view)),
+      transparent
+    )
+  );
+}
+
+.rolling-wheel__stage {
+  display: grid;
+  perspective: var(--_perspective);
+  transform: rotateX(0deg) rotateY(0deg);
+}
+
+.rolling-wheel__drum {
+  display: grid;
+  grid-area: 1 / 1;
+  rotate: x calc(var(--_position) * var(--_step));
+  /* Sit the front face on the page, so resting digits stay sharp. */
+  transform-origin: 50% 50% 0;
+  transform-style: preserve-3d;
+  transition: rotate var(--_duration) var(--_easing) var(--_delay);
+  translate: 0 0 calc(-1 * var(--_radius));
+}
+
+.rolling-wheel__face {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background: var(--rolling-wheel-face, none);
+  block-size: var(--_face);
+  box-sizing: border-box;
+  display: grid;
+  grid-area: 1 / 1;
+  padding-inline: var(--rolling-wheel-face-padding, 0em);
+  place-items: center;
+  transform: rotateX(calc(var(--_i) * var(--_step) * -1))
+    translateZ(var(--_radius));
+  white-space: nowrap;
+}
+
+/* The inside of the wheel, on show. */
+
+.rolling-wheel[data-exposed] {
+  perspective: var(--_perspective);
+  -webkit-mask-image: none;
+  mask-image: none;
+  overflow: visible;
+}
+
+.rolling-wheel[data-exposed] .rolling-wheel__stage {
+  /* Both drums now share one 3D space, so near faces cover far ones. */
+  perspective: none;
+  transform: rotateX(-14deg) rotateY(-38deg);
+  transform-origin: 50% 50% calc(-1 * var(--_radius));
+  transform-style: preserve-3d;
+  transition: transform 700ms ease;
+}
+
+.rolling-wheel[data-exposed] .rolling-wheel__face {
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible;
+  outline: 1px dashed color-mix(in srgb, currentColor 45%, transparent);
+}
+
+/*
+ * autoPlay adds two rotations: one snaps a face at a time around the wheel,
+ * the other eases across the face in between.
+ */
+
+@keyframes rolling-wheel-step {
+  from {
+    rotate: x 0deg;
+  }
+  to {
+    rotate: x 360deg;
+  }
+}
+
+@keyframes rolling-wheel-substep {
+  from {
+    rotate: x 0deg;
+  }
+  50%,
+  to {
+    rotate: x var(--_step);
+  }
+}
+
+.rolling-wheel[data-autoplay] .rolling-wheel__drum {
+  --_interval: var(--rolling-wheel-interval, 2000ms);
+
+  animation-composition: add;
+  animation-delay: var(--rolling-wheel-delay, 0ms);
+  animation-duration: calc(var(--_interval) * var(--_faces)), var(--_interval);
+  animation-iteration-count: infinite;
+  animation-name: rolling-wheel-step, rolling-wheel-substep;
+  animation-timing-function: steps(var(--_faces)), var(--_easing);
+}
+
+.rolling-wheel[data-paused] .rolling-wheel__drum {
+  animation-play-state: paused;
+}
+
+/* Numbers */
+
+.rolling-number {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+  position: relative;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+/* The number as plain text, for screen readers. */
+.rolling-number__text {
+  block-size: 1px;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  overflow: hidden;
+  position: absolute;
+}
+
+.rolling-number__wheels {
+  align-items: baseline;
+  direction: ltr;
+  display: inline-flex;
+}
+
+.rolling-number__symbol {
+  line-height: var(--rolling-wheel-face-height, 1.15em);
+  transition: opacity var(--rolling-wheel-duration, 900ms) ease;
+  -webkit-user-select: none;
+  user-select: none;
+  white-space: pre;
+}
+
+.rolling-number .rolling-wheel {
+  --_bleed: var(--rolling-wheel-bleed, 1);
+
+  /* No digit is this wide. It gives the width something to animate from. */
+  max-inline-size: calc(1.2em + 2 * var(--rolling-wheel-face-padding, 0em));
+  transition:
+    max-inline-size var(--_duration) ease,
+    opacity var(--_duration) ease;
+}
+
+.rolling-number [data-phase="exit"] {
+  max-inline-size: 0;
+  opacity: 0;
+}
+
+@starting-style {
+  .rolling-number [data-phase="enter"] {
+    max-inline-size: 0;
+    opacity: 0;
+  }
+
+  .rolling-number [data-phase="enter"] .rolling-wheel__drum {
+    rotate: x 0deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rolling-wheel,
+  .rolling-wheel__stage,
+  .rolling-wheel__drum,
+  .rolling-number .rolling-wheel,
+  .rolling-number__symbol {
+    transition: none;
+  }
+
+  /* Faces still change, but nothing moves between them. */
+  .rolling-wheel[data-autoplay] .rolling-wheel__drum {
+    animation-name: rolling-wheel-step, none;
+  }
+
+  .rolling-number [data-phase="exit"] {
+    display: none;
+  }
+}

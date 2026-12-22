@@ -1,0 +1,65 @@
+{
+  "name": "react-rolling-wheel",
+  "version": "0.1.0",
+  "description": "Numbers that roll on real 3D CSS wheels, for React.",
+  "keywords": [
+    "3d",
+    "animated-number",
+    "counter",
+    "css-3d",
+    "number",
+    "odometer",
+    "react",
+    "ticker",
+    "wheel"
+  ],
+  "homepage": "https://github.com/plmrry/react-rolling-wheel#readme",
+  "bugs": "https://github.com/plmrry/react-rolling-wheel/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plmrry/react-rolling-wheel.git",
+    "directory": "packages/react-rolling-wheel"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css",
+    "prepack": "pnpm run build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.3.0",
+    "publint": "^0.3.25",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  }
+}

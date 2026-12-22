@@ -1,0 +1,8 @@
+node_modules
+dist
+.next
+.vercel
+*.tgz
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
