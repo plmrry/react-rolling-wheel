@@ -18,6 +18,12 @@
   initial-value: 0;
 }
 
+@property --rolling-wheel-laps {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 rolling-wheel {
   align-content: center;
   display: inline-grid;
@@ -43,8 +49,9 @@ rolling-wheel > * {
   rotate: x
     calc((var(--rolling-wheel-index) - sibling-index() + 1) * var(--step));
   transform-origin: 50% 50% calc(-0.5lh / tan(var(--step) / 2));
-  transition: rotate var(--rolling-wheel-duration, 1s)
+  transition: var(--rolling-wheel-duration, 1s)
     var(--rolling-wheel-easing, cubic-bezier(0.25, 1.2, 0.35, 1));
+  transition-property: rotate, transform;
   white-space: nowrap;
 }
 
@@ -104,22 +111,27 @@ rolling-number[data-exposed]:not([data-exposed="false"]) > rolling-wheel {
 }
 
 rolling-number {
+  direction: ltr;
   display: inline-flex;
   font-variant-numeric: tabular-nums;
 }
 
 /*
  * Every wheel counts the whole number in its own place, so 199 to 200 carries.
- * The mod keeps the angles small enough to stay precise.
+ * Browsers keep about six digits of a custom property, so each 100,000 faces
+ * are counted apart, as a lap of 10,000 turns. The two always add up.
  */
 rolling-number > rolling-wheel {
-  --rolling-wheel-index: mod(
-    round(
-      down,
-      var(--rolling-number-value) / pow(10, sibling-count() - sibling-index())
-    ),
-    100000
+  --count: round(
+    down,
+    var(--rolling-number-value) / pow(10, sibling-count() - sibling-index())
   );
+  --rolling-wheel-index: mod(var(--count), 100000);
+  --rolling-wheel-laps: round(down, var(--count) / 100000);
+
+  > * {
+    transform: rotateX(calc(var(--rolling-wheel-laps) * 10000turn));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
