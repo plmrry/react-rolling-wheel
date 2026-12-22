@@ -95,6 +95,13 @@ height.
 
 Chrome 138, Safari 26.2 and Firefox 154, for `sibling-index()`. React 19.
 
+## Prior art
+
+[React Wheel Picker](https://github.com/ncdai/react-wheel-picker/) by ncdai
+is an earlier example of a wheel interface for React. React Rolling Wheel uses
+zero React hooks and runs almost entirely on CSS, which handles the cylinder
+geometry, rotation and digit carries.
+
 ## License
 
 MIT

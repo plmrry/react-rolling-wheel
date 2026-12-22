@@ -195,12 +195,21 @@ export default function Page() {
 
       <footer className="band">
         <p id="css-note" tabIndex={-1}>
-          * CSS shapes the cylinder, rolls the faces and carries the digits.
+          * React Rolling Wheel uses zero React hooks and runs almost entirely
+          on CSS. CSS shapes the cylinder, rolls the faces and carries the digits.
           React creates the faces for each digit and renders the accessible
           markup. The demo buttons use JavaScript to change the value, pause the
           wheel and tilt it.
         </p>
-        <p>MIT licensed.</p>
+        <div>
+          <p>
+            Prior art by ncdai ·{" "}
+            <a href="https://github.com/ncdai/react-wheel-picker/">
+              React Wheel Picker
+            </a>
+          </p>
+          <p>MIT licensed.</p>
+        </div>
         <a href={REPO}>Source on GitHub</a>
       </footer>
     </>
