@@ -1,104 +1,68 @@
 # react-rolling-wheel
 
-Numbers that roll on real 3D wheels, for React.
-
-Every digit is a face on a CSS 3D cylinder, and changing the number turns the
-cylinder. There are no runtime dependencies.
+A 3D rolling wheel for React, in modern CSS. The components are stateless, have
+no dependencies, and render on the server.
 
 ```sh
 npm install react-rolling-wheel
 ```
 
 ```jsx
-import { RollingNumber } from "react-rolling-wheel";
+import { RollingNumber, RollingWheel } from "react-rolling-wheel";
 import "react-rolling-wheel/styles.css";
 
-export function Total({ value }) {
-  return (
-    <RollingNumber
-      value={value}
-      format={{ style: "currency", currency: "USD" }}
-    />
-  );
-}
-```
-
-In Next.js, import the stylesheet in your root layout. Both components are
-Client Components that you can render straight from a Server Component.
-
-## RollingNumber
-
-One wheel per digit. Other `span` props are passed through.
-
-| Prop         | Type                                     | Default   |                                                            |
-| ------------ | ---------------------------------------- | --------- | ---------------------------------------------------------- |
-| `value`      | `number \| bigint`                       |           | The number to show                                         |
-| `format`     | `Intl.NumberFormatOptions`               |           | Currency, decimals, compact notation and so on             |
-| `locale`     | `Intl.LocalesArgument`                   | `"en-US"` | Fixed by default so that server and browser markup match   |
-| `trend`      | `"auto" \| "up" \| "down" \| "shortest"` | `"auto"`  | Which way to roll. `auto` follows the number               |
-| `wheelSizes` | `{ [place]: digits }`                    | 10 digits | `{ 1: 6 }` puts 0 to 5 on the tens wheel, as a clock needs |
-| `turns`      | `number`                                 | `0`       | Extra full turns before landing                            |
-| `stagger`    | `number` (ms)                            | `40`      | Delay from one wheel to the next                           |
-| `rollIn`     | `boolean`                                | `false`   | Roll up from zero on first appearance                      |
-
-## RollingWheel
-
-A single wheel with one face per child.
-
-```jsx
-<RollingWheel autoPlay>
+// Rolls through its children
+<RollingWheel>
   <span>Oak</span>
   <span>Maple</span>
   <span>Birch</span>
 </RollingWheel>
+
+// Rolls to one of them
+<RollingWheel index={2} aria-label="Birch">…</RollingWheel>
+
+// A wheel per digit
+<RollingNumber value={1234} digits={6} />
 ```
 
-| Prop        | Type                                    | Default      |                                   |
-| ----------- | --------------------------------------- | ------------ | --------------------------------- |
-| `index`     | `number`                                | `0`          | The face at the front. It wraps   |
-| `direction` | `"shortest" \| "forward" \| "backward"` | `"shortest"` | Which way to turn                 |
-| `autoPlay`  | `boolean`                               | `false`      | Keep turning, driven by CSS alone |
-| `interval`  | `number` (ms)                           | `2000`       | Time per face with `autoPlay`     |
-| `paused`    | `boolean`                               | `false`      | Hold an `autoPlay` wheel still    |
-| `turns`     | `number`                                | `0`          | Extra full turns before landing   |
+`index` can keep counting past the last child, which keeps the wheel rolling forward.
+A wheel needs at least three children. `value` is a whole number of zero or
+more, and `digits` pads it with zeros.
 
-Give people a way to pause an `autoPlay` wheel.
+## CSS variables
 
-## Both
+Set these on a component or anything around it. A face is as tall as the line
+height.
 
-| Prop       | Type          | Default |                                            |
-| ---------- | ------------- | ------- | ------------------------------------------ |
-| `duration` | `number` (ms) | `900`   | Length of a roll                           |
-| `easing`   | CSS easing    |         | The default overshoots a little            |
-| `exposed`  | `boolean`     | `false` | Tilt the wheels to show the whole cylinder |
+| Variable                      | Default                 |                                          |
+| ----------------------------- | ----------------------- | ---------------------------------------- |
+| `--rolling-wheel-view`        | `1.7`                   | How many faces show                      |
+| `--rolling-wheel-perspective` | `9em`                   | Viewing distance. Smaller looks rounder  |
+| `--rolling-wheel-mask`        | a gradient              | Fade at the top and bottom, or `none`    |
+| `--rolling-wheel-duration`    | `1s`, or `2s` by itself | Time for a roll, or per face             |
+| `--rolling-wheel-easing`      | a slight overshoot      | Any CSS easing function                  |
+| `--rolling-wheel-delay`       | `0s`                    | Start of the cycle. Negative skips ahead |
 
-## Styling
+## Data attributes
 
-Set these on the component or any ancestor.
-
-| Variable                       | Default               |                                                           |
-| ------------------------------ | --------------------- | --------------------------------------------------------- |
-| `--rolling-wheel-view`         | `1.7`                 | How many faces the window shows                           |
-| `--rolling-wheel-face-height`  | `1.15em`              | Height of a face, and so the size of the wheel            |
-| `--rolling-wheel-face`         | `none`                | Background of each face                                   |
-| `--rolling-wheel-face-padding` | `0em`                 | Space either side of a face. Needs a unit                 |
-| `--rolling-wheel-perspective`  | `9em`                 | Viewing distance. Smaller looks rounder                   |
-| `--rolling-wheel-mask`         | a gradient            | Fade at the top and bottom. `none` gives a hard edge      |
-| `--rolling-wheel-bleed`        | `1` number, `0` wheel | `1` lets the window overlap the lines around it           |
-| `--rolling-wheel-delay`        | `0ms`                 | Start of the `autoPlay` cycle. Negative values skip ahead |
+| Attribute      |                                         |
+| -------------- | --------------------------------------- |
+| `data-paused`  | Holds a wheel that is rolling by itself |
+| `data-exposed` | Tilts the wheel to show the cylinder    |
 
 ## Accessibility
 
-The wheels are hidden from screen readers, which get the formatted number as
-text. Nothing is announced when the number changes. If it should be, wrap it in
-an `aria-live` region. With `prefers-reduced-motion`, values change without
-rolling.
+- A `RollingNumber` is read as its value. Pass `aria-label` to say more, such as
+  a unit. Changes are not announced. If they should be, repeat the value in your
+  own live region.
+- Give a `RollingWheel` with an `index` an `aria-label`. Otherwise every face is
+  read.
+- Offer a way to pause a wheel that rolls by itself, with `data-paused`.
+- With `prefers-reduced-motion`, faces change without rolling.
 
 ## Browser support
 
-Any browser with CSS trigonometry, `overflow: clip` and
-`animation-composition`: Chrome 112, Safari 16.4 and Firefox 115 or later. Where
-`@starting-style` is missing, new digits appear without rolling in.
+Chrome 138, Safari 26.2 and Firefox 154, for `sibling-index()`. React 19.
 
 ## License
 

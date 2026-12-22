@@ -1,129 +1,60 @@
-import type { ReactNode } from "react";
 import { Code } from "#/components/code";
 import { CopyButton } from "#/components/copy-button";
-import {
-  Anatomy,
-  Clock,
-  Locales,
-  Price,
-  Spin,
-  Trees,
-} from "#/components/examples";
-import { Odometer } from "#/components/odometer";
+import { Odometer, Trees } from "#/components/demos";
 
 const REPO = "https://github.com/plmrry/react-rolling-wheel";
 const INSTALL = "npm install react-rolling-wheel";
 
-const usage = `import { RollingNumber } from "react-rolling-wheel";
-import "react-rolling-wheel/styles.css";
+const wheelRule = `rolling-wheel > * {
+  --step: calc(360deg / sibling-count());
 
-export function Total({ value }) {
-  return (
-    <RollingNumber
-      value={value}
-      format={{ style: "currency", currency: "USD" }}
-    />
+  grid-area: 1 / 1;
+  height: 1lh;
+  backface-visibility: hidden;
+  rotate: x calc(
+    (var(--rolling-wheel-index) - sibling-index() + 1) * var(--step)
+  );
+  transform-origin: 50% 50% calc(-0.5lh / tan(var(--step) / 2));
+  transition: rotate 1s;
+}`;
+
+const numberRule = `rolling-number > rolling-wheel {
+  --rolling-wheel-index: round(
+    down,
+    var(--rolling-number-value) /
+      pow(10, sibling-count() - sibling-index())
   );
 }`;
 
-const numberProps = [
-  [
-    "value",
-    "number | bigint",
-    "The number to show. Change it and the wheels roll.",
-  ],
-  [
-    "format",
-    "Intl.NumberFormatOptions",
-    "Currency, decimals, compact notation and so on.",
-  ],
-  ["locale", "string", "Sets digits and separators. Defaults to en-US."],
-  [
-    "trend",
-    "auto | up | down | shortest",
-    "Which way to roll. Auto follows the number.",
-  ],
-  [
-    "wheelSizes",
-    "{ [place]: digits }",
-    "Shorter wheels. { 1: 6 } makes the tens 0 to 5.",
-  ],
-  ["turns", "number", "Extra full turns before landing."],
-  ["stagger", "ms", "Delay from one wheel to the next. Defaults to 40."],
-  ["rollIn", "boolean", "Roll up from zero on first appearance."],
-] as const;
+const words = `import { RollingNumber, RollingWheel } from "react-rolling-wheel";
+import "react-rolling-wheel/styles.css";
 
-const wheelProps = [
-  ["children", "elements", "One face each."],
-  ["index", "number", "The face at the front. It wraps."],
-  ["direction", "shortest | forward | backward", "Which way to turn."],
-  ["autoPlay", "boolean", "Keep turning, driven by CSS alone."],
-  ["interval", "ms", "Time per face with autoPlay. Defaults to 2000."],
-  ["paused", "boolean", "Hold an autoPlay wheel still."],
-] as const;
+// Rolls through its children
+<RollingWheel>
+  <span>Oak</span>
+  <span>Maple</span>
+  <span>Birch</span>
+</RollingWheel>
 
-const sharedProps = [
-  ["duration", "ms", "Length of a roll. Defaults to 900."],
-  ["easing", "CSS easing", "The default overshoots a little, then settles."],
-  ["exposed", "boolean", "Tilt the wheels to show the whole cylinder."],
-] as const;
+// Rolls to one of them
+<RollingWheel index={2}>…</RollingWheel>
 
-const variables = [
-  ["--rolling-wheel-view", "1.7", "How many faces the window shows."],
-  [
-    "--rolling-wheel-face-height",
-    "1.15em",
-    "Height of a face, and so the size of the wheel.",
-  ],
-  ["--rolling-wheel-face", "none", "Background of each face."],
-  ["--rolling-wheel-face-padding", "0em", "Space either side of a digit."],
-  [
-    "--rolling-wheel-perspective",
-    "9em",
-    "Viewing distance. Smaller looks rounder.",
-  ],
-  [
-    "--rolling-wheel-mask",
-    "gradient",
-    "Fade at the top and bottom. Use none for a hard edge.",
-  ],
-  [
-    "--rolling-wheel-bleed",
-    "1 or 0",
-    "Whether the window overlaps the lines around it.",
-  ],
-] as const;
+// A wheel per digit
+<RollingNumber value={miles} digits={6} />`;
 
-function Example(props: { children: ReactNode; code: string; title: string }) {
-  return (
-    <article>
-      <h3>{props.title}</h3>
-      <div className="stage">{props.children}</div>
-      <Code>{props.code}</Code>
-    </article>
-  );
-}
+const styling = `.my-wheel {
+  line-height: 1.2;                   /* height of a face */
+  --rolling-wheel-view: 3;            /* faces showing */
+  --rolling-wheel-perspective: 6em;   /* smaller is rounder */
+  --rolling-wheel-duration: 500ms;
+  --rolling-wheel-easing: ease-out;
+  --rolling-wheel-delay: -4s;         /* start two faces in */
+  --rolling-wheel-mask: none;         /* drop the fade */
+}`;
 
-function Reference(props: {
-  rows: readonly (readonly [string, string, string])[];
-  title: string;
-}) {
-  return (
-    <section className="reference">
-      <h3>{props.title}</h3>
-      <dl>
-        {props.rows.map(([name, type, description]) => (
-          <div key={name}>
-            <dt>
-              <code>{name}</code> <span>{type}</span>
-            </dt>
-            <dd>{description}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  );
-}
+const attributes = `<RollingWheel data-paused />
+<RollingWheel data-exposed />
+<RollingWheel index={1} aria-label="Maple" />`;
 
 export default function Page() {
   return (
@@ -141,16 +72,18 @@ export default function Page() {
             </p>
           </div>
           <a href="#use">Use it</a>
-          <a href="#reference">Reference</a>
           <a href={REPO}>GitHub</a>
         </nav>
-        <Odometer />
+        <div className="dash">
+          <Odometer />
+        </div>
         <div className="intro">
-          <h1>Numbers that roll on real wheels</h1>
+          <h1>A 3D wheel in plain CSS</h1>
           <div>
             <p>
-              A React component that puts every digit on a 3D cylinder and turns
-              it into place. It is plain CSS underneath, with no dependencies.
+              Every digit is a face on a real cylinder. CSS works out the
+              geometry, the rolling and the carrying. React only writes the
+              number down.
             </p>
             <div className="install">
               <code>{INSTALL}</code>
@@ -161,81 +94,60 @@ export default function Page() {
       </header>
 
       <main>
-        <section className="band inside">
-          <Anatomy />
+        <section className="band dark">
           <div>
-            <h2>Ten faces around one axis</h2>
+            <h2>The wheel</h2>
             <p>
-              Each digit is a flat face, pushed out from the centre until its
-              edges meet its neighbours. The wheel then turns as a single piece,
-              so the browser never has to animate ten separate digits.
+              Each face knows its place from <code>sibling-index()</code> and
+              turns around an axis behind it. Add or remove children and the
+              wheel resizes itself.
             </p>
-            <p>
-              The rotation never resets. Nine rolls on to zero, and a number
-              that shrinks rolls back the way it came.
-            </p>
+            <Trees />
           </div>
+          <Code lang="css">{wheelRule}</Code>
         </section>
 
-        <section className="band examples">
-          <h2>What you can put on it</h2>
-          <div className="grid">
-            <Example
-              code={`<RollingNumber\n  value={total}\n  format={{ style: "currency", currency: "USD" }}\n/>`}
-              title="Prices"
-            >
-              <Price />
-            </Example>
-            <Example
-              code={`<RollingNumber\n  value={seconds}\n  trend="up"\n  wheelSizes={{ 1: 6 }}\n  format={{ minimumIntegerDigits: 2 }}\n/>`}
-              title="Clocks, with six-digit wheels for the tens"
-            >
-              <Clock />
-            </Example>
-            <Example
-              code={`<RollingNumber\n  value={result}\n  turns={2}\n  stagger={250}\n  duration={2400}\n/>`}
-              title="Extra turns"
-            >
-              <Spin />
-            </Example>
-            <Example
-              code={`<RollingNumber\n  value={1234567.8}\n  locale="hi-IN-u-nu-deva"\n/>`}
-              title="Any locale's digits"
-            >
-              <Locales />
-            </Example>
-            <Example
-              code={`<RollingWheel autoPlay>\n  {trees.map((tree) => (\n    <span key={tree}>{tree}</span>\n  ))}\n</RollingWheel>`}
-              title="Words, or anything else"
-            >
-              <Trees />
-            </Example>
+        <section className="band">
+          <div>
+            <h2>The number</h2>
+            <p>
+              Every wheel counts the whole number in its own place, so 199 rolls
+              on to 200 like an odometer.
+            </p>
           </div>
+          <Code lang="css">{numberRule}</Code>
         </section>
 
         <section className="band use" id="use">
           <div>
             <h2>Use it</h2>
             <p>
-              Import the component and its stylesheet. It works with React 18
-              and later, and in Next.js you can render it straight from a Server
-              Component.
-            </p>
-            <p>
-              Screen readers get the number as ordinary text. Visitors who ask
-              for reduced motion see it change without the roll.
+              Both components are stateless and render on the server. They need
+              React 19 and a browser with <code>sibling-index()</code>: Chrome
+              138, Safari 26.2 or Firefox 154.
             </p>
           </div>
-          <Code>{usage}</Code>
+          <Code lang="tsx">{words}</Code>
         </section>
 
-        <div className="band references" id="reference">
-          <h2>Reference</h2>
-          <Reference rows={numberProps} title="RollingNumber" />
-          <Reference rows={wheelProps} title="RollingWheel" />
-          <Reference rows={sharedProps} title="Both" />
-          <Reference rows={variables} title="CSS variables" />
-        </div>
+        <section className="band">
+          <div>
+            <h2>Style it</h2>
+            <p>
+              Everything about the look is a CSS variable, set on a wheel or
+              anything around it. Pausing and tilting are data attributes.
+            </p>
+            <p>
+              A number reads as plain text to screen readers. Label a wheel
+              yourself when it stops on one face. With reduced motion, faces
+              change without rolling.
+            </p>
+          </div>
+          <div className="codes">
+            <Code lang="css">{styling}</Code>
+            <Code lang="tsx">{attributes}</Code>
+          </div>
+        </section>
       </main>
 
       <footer className="band">
