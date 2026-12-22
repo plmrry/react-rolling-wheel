@@ -18,6 +18,7 @@
     "@shikijs/langs": "latest",
     "@shikijs/themes": "latest",
     "@vercel/config": "latest",
+    "lucide-static": "latest",
     "next": "canary",
     "react": "19",
     "react-dom": "19",

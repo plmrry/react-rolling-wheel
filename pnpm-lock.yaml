@@ -308,6 +308,9 @@ importers:
       '@vercel/config':
         specifier: latest
         version: 0.16.5
+      lucide-static:
+        specifier: latest
+        version: 1.95.0
       next:
         specifier: canary
         version: 16.6.0-canary.30(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
@@ -3120,6 +3123,9 @@ packages:
 
   lru-cache@10.4.3:
     resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
+
+  lucide-static@1.95.0:
+    resolution: {integrity: sha512-V6qNSrEYPU6ANk/NTuSy1WLvlpJ9SJr5Bm4G1SniJpW4IgGmb3V8EzyIwbgOe7ROBgizwpSIArF/RVx2OmVetw==}
 
   magic-string@1.5.2:
     resolution: {integrity: sha512-2qRBu+k3e4ZLm5+37y3SCuyZTKnb0wu+yl31AHzCOS18Ys4KU4KRhcVb07LEGwiU7biGuHR1Bc6bWlovOUByaA==}
@@ -6187,6 +6193,8 @@ snapshots:
       p-locate: 6.0.0
 
   lru-cache@10.4.3: {}
+
+  lucide-static@1.95.0: {}
 
   magic-string@1.5.2:
     dependencies:

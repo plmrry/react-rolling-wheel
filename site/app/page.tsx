@@ -113,6 +113,13 @@ export default function Page() {
               wheel resizes itself.
             </p>
             <Trees />
+            <p id="prior-art">
+              <strong>Prior art</strong> ·{" "}
+              <a href="https://github.com/ncdai/react-wheel-picker/">
+                React Wheel Picker
+              </a>{" "}
+              by ncdai
+            </p>
           </div>
           <Code lang="css">{wheelRule}</Code>
         </section>
@@ -201,15 +208,7 @@ export default function Page() {
           markup. The demo buttons use JavaScript to change the value, pause the
           wheel and tilt it.
         </p>
-        <div>
-          <p>
-            Prior art by ncdai ·{" "}
-            <a href="https://github.com/ncdai/react-wheel-picker/">
-              React Wheel Picker
-            </a>
-          </p>
-          <p>MIT licensed.</p>
-        </div>
+        <p>MIT licensed.</p>
         <a href={REPO}>Source on GitHub</a>
       </footer>
     </>
