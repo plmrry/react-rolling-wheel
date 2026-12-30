@@ -158,6 +158,7 @@ rolling-scroller {
 
   > :last-child {
     height: calc(var(--rolling-wheel-view, 1.7) * 1lh);
+    display: grid;
     overflow-y: scroll;
     overscroll-behavior: contain;
     position: relative;
@@ -168,8 +169,25 @@ rolling-scroller {
     > * {
       display: block;
       height: 1lh;
-      overflow: clip;
       scroll-snap-align: center;
+    }
+
+    > [data-triple] {
+      margin-block: 1lh;
+      position: relative;
+
+      &::before,
+      &::after {
+        content: "";
+        inset: -1lh 0 auto;
+        height: 1lh;
+        position: absolute;
+        scroll-snap-align: center;
+      }
+
+      &::after {
+        top: 1lh;
+      }
     }
 
     > [data-start] {

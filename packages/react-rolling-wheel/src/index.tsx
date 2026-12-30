@@ -136,10 +136,15 @@ export function RollingWheel(
         "aria-label": string;
         ariaMode?: undefined;
         index?: undefined;
+        onIndexChange?: (index: number) => void;
         role?: undefined;
         scrollable: true;
       }
-    | ({ index?: number; scrollable?: false } & Mode<true>)
+    | ({
+        index?: number;
+        onIndexChange?: undefined;
+        scrollable?: false;
+      } & Mode<true>)
   ) &
     Omit<RollingElement, "role">,
 ) {

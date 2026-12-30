@@ -28,7 +28,7 @@ void test("rejected scrolls leave the next proposal based on the controlled valu
       },
     },
     previousElementSibling: { childElementCount: 10 },
-    scrollHeight: children.length * 20,
+    scrollHeight: number.props.style["--rows"] * 20,
     scrollTop: 0,
   };
   ref(scroller);

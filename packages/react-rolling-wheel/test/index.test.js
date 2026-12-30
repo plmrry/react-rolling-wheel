@@ -126,15 +126,24 @@ void test("a scrollable wheel lies under a named scroller", () => {
   );
   const html = render(
     RollingWheel,
-    { "aria-label": "Tree", className: "a", scrollable: true },
+    {
+      "aria-label": "Tree",
+      className: "a",
+      onIndexChange() {},
+      scrollable: true,
+    },
     faces,
   );
   assert.match(html, /^<rolling-scroller class="a" style="--rows:87">/);
   assert.match(html, /<rolling-wheel data-index="0"><span>Oak<\/span>/);
   assert.match(html, /<div role="group" aria-label="Tree" tabindex="0">/);
-  assert.equal(html.match(/<span( data-start="true")?><\/span>/g)?.length, 87);
+  assert.equal(
+    html.match(/<span data-triple|<span data-start|<span><\/span>/g)?.length,
+    31,
+  );
+  assert.equal(html.match(/data-triple/g)?.length, 28);
   assert.equal(html.match(/data-start/g)?.length, 1);
-  assert.doesNotMatch(html, /scrollable/);
+  assert.doesNotMatch(html, /scrollable|onIndexChange/);
 });
 
 void test("each digit of a scrollable number is a spin button", () => {
@@ -157,5 +166,6 @@ void test("each digit of a scrollable number is a spin button", () => {
       ["Miles ×1", "2"],
     ],
   );
+  assert.equal(html.match(/data-triple/g)?.length, 90);
   assert.doesNotMatch(html, /onValueChange|scrollable/);
 });

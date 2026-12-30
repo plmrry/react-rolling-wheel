@@ -13,8 +13,8 @@ const places = new WeakMap<HTMLElement, { height: number; row: number }>();
 /** The height of a row and a turn, and the scroll position of the first face. */
 function measure(scroller: HTMLElement) {
   const faces = scroller.previousElementSibling!.childElementCount;
-  const { childElementCount: rows, clientHeight, scrollHeight } = scroller;
-  const row = scrollHeight / rows;
+  const { clientHeight, scrollHeight } = scroller;
+  const row = scrollHeight / rowsFor(faces);
   const turn = faces * row;
   return { row, start: (scrollHeight - clientHeight - turn + row) / 2, turn };
 }
@@ -68,7 +68,21 @@ function Rows(
   props: { faces: number } & Omit<React.ComponentProps<"div">, "children">,
 ) {
   const { faces, ...attributes } = props;
-  const before = faces * Math.ceil(ROOM / faces);
+  const rows = rowsFor(faces);
+  const before = (rows - faces) / 2;
+  const leadingSingles = (before - 1) % 3;
+  const targets = [];
+  for (let row = 0; row < rows;) {
+    const triple = row >= leadingSingles && row + 2 < rows;
+    targets.push(
+      <span
+        data-start={(triple ? row + 1 : row) === before || undefined}
+        data-triple={triple || undefined}
+        key={row}
+      />,
+    );
+    row += triple ? 3 : 1;
+  }
   return (
     <div
       role="group"
@@ -79,9 +93,7 @@ function Rows(
       // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
       tabIndex={0}
     >
-      {Array.from({ length: before * 2 + faces }, (_, row) => (
-        <span data-start={row === before || undefined} key={row} />
-      ))}
+      {targets}
     </div>
   );
 }
@@ -89,9 +101,18 @@ function Rows(
 const rowsFor = (faces: number) => faces * (2 * Math.ceil(ROOM / faces) + 1);
 
 /** A wheel under an invisible scroller. CSS turns one with the other. */
-export function ScrollableWheel(props: RollingElement) {
-  const { "aria-label": label, children, style, ...attributes } = props;
+export function ScrollableWheel(
+  props: RollingElement & { onIndexChange?: (index: number) => void },
+) {
+  const {
+    "aria-label": label,
+    children,
+    onIndexChange,
+    style,
+    ...attributes
+  } = props;
   const faces = React.Children.toArray(children).length;
+  if (!faces) return null;
   return (
     <rolling-scroller
       {...attributes}
@@ -101,7 +122,14 @@ export function ScrollableWheel(props: RollingElement) {
       <Rows
         aria-label={label}
         faces={faces}
-        onScroll={(event) => loop(event.currentTarget, 0.75)}
+        onScroll={({ currentTarget: scroller }) => {
+          if (!onIndexChange) return loop(scroller, 0.75);
+          const delta = advance(scroller);
+          if (delta % faces !== 0) {
+            const row = places.get(scroller)!.row;
+            onIndexChange(((row % faces) + faces) % faces);
+          }
+        }}
       />
     </rolling-scroller>
   );

@@ -14,12 +14,3 @@ pnpm build
 
 `pnpm dev` uses the built package, so run
 `pnpm --filter react-rolling-wheel run build` after changing it.
-
-## Publishing
-
-```sh
-npm login
-cd packages/react-rolling-wheel
-pnpm version patch
-pnpm publish
-```

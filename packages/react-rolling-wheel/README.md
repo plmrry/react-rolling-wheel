@@ -37,7 +37,11 @@ more, and `digits` pads it with zeros.
 Both components accept `scrollable`, with an `aria-label` to name them.
 
 ```jsx
-<RollingWheel scrollable aria-label="Tree">…</RollingWheel>
+<RollingWheel scrollable aria-label="Tree" onIndexChange={setIndex}>
+  <span>Oak</span>
+  <span>Maple</span>
+  <span>Birch</span>
+</RollingWheel>
 
 <RollingNumber
   scrollable
@@ -55,7 +59,10 @@ back by whole turns. It keeps the scroll to itself, so leave room around it for
 scrolling the page.
 
 A scrollable wheel snaps lightly to a face. Pass the faces as direct children. It
-starts at the first and takes no `index` or `ariaMode`.
+starts at the first and takes no `index` or `ariaMode`. The optional
+`onIndexChange` callback reports the zero-based index whenever the face nearest
+the center changes during scrolling. It wraps in both directions and does not
+fire on mount.
 
 Every digit of a scrollable number scrolls by itself, and carries to the digits
 before it. `onValueChange` proposes a number based on the latest rendered `value`.
