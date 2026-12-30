@@ -49,7 +49,9 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(3rem, 13vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
 }
 
 h2 {
@@ -130,7 +132,8 @@ button:disabled {
   display: grid;
   gap: clamp(2rem, 5vw, 4rem);
   grid-template-columns: minmax(0, 1fr);
-  padding-top: 1.25rem;
+  padding-top: 0;
+  padding-bottom: clamp(2.75rem, 5vw, 5rem);
 }
 
 .animation-warning {
@@ -145,71 +148,92 @@ button:disabled {
 }
 
 .hero nav {
-  align-items: baseline;
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
+  gap: 0 clamp(0.5rem, 2.6vw, 2rem);
+  min-height: clamp(4.5rem, 7vw, 6rem);
+  border-bottom: 1px solid rgb(0 0 0 / 25%);
 }
 
 .brand {
-  align-items: center;
   display: flex;
-  gap: 0.75rem;
-  margin-inline-end: auto;
-  position: relative;
+  align-items: center;
+  gap: 0.45rem;
+  margin-right: auto;
+  font: 600 clamp(1.125rem, 4.9vw, 1.6rem)/1 var(--font-display);
 }
 
-.brand button {
-  background: var(--red);
-  border: 0;
-  border-radius: 99px;
-  color: #fff;
-  cursor: help;
-  rotate: -4deg;
-}
-
-.brand button:hover:not(:disabled) {
-  background: var(--red);
-}
-
-.brand [role="tooltip"] {
-  background: var(--black);
-  border-radius: 8px;
-  color: #fff;
-  inset: calc(100% + 0.5rem) auto auto 0;
-  opacity: 0;
-  padding: 0.9rem 1.1rem;
-  position: absolute;
-  transition:
-    opacity 150ms,
-    visibility 150ms;
-  visibility: hidden;
-  width: min(22rem, 100vw - 2.5rem);
-  z-index: 1;
-}
-
-/* Lets the pointer cross the gap, so the text can be selected. */
-.brand [role="tooltip"]::before {
+.brand::before {
   content: "";
-  inset: -0.5rem 0 auto;
-  height: 0.5rem;
-  position: absolute;
-}
-
-.brand button:is(:hover, :focus-visible) + [role="tooltip"],
-.brand [role="tooltip"]:hover {
-  opacity: 1;
-  visibility: visible;
-}
-
-@media (max-width: 30rem) {
-  .brand {
-    flex-basis: 100%;
-  }
+  width: 1.35em;
+  height: 1em;
+  border-radius: 0.16em;
+  background: linear-gradient(
+    90deg,
+    var(--black) 29%,
+    transparent 29% 35%,
+    var(--black) 35% 65%,
+    transparent 65% 71%,
+    var(--red) 71%
+  );
 }
 
 .hero nav a {
-  padding-block: 0.6rem;
+  font-size: clamp(0.9rem, 3.8vw, 1.0625rem);
+  font-weight: 600;
+  align-content: center;
+  text-align: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.hero nav a:hover,
+summary:hover {
+  text-decoration: underline;
+}
+summary {
+  cursor: pointer;
+  min-height: 44px;
+}
+@media (max-width: 30rem) {
+  .hero nav a span {
+    display: none;
+  }
+}
+@media (max-width: 23rem) {
+  .brand::before {
+    display: none;
+  }
+}
+
+.repo::after,
+.hint::before,
+.reset::before,
+.inspect::before,
+.install button::before {
+  content: "";
+  display: inline-block;
+  vertical-align: -0.16em;
+  width: 1.1em;
+  height: 1.1em;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+.repo {
+  --icon: url("lucide-static/icons/arrow-up-right.svg");
+}
+.reset {
+  --icon: url("lucide-static/icons/rotate-ccw.svg");
+}
+.inspect {
+  --icon: url("lucide-static/icons/layers.svg");
+}
+.hint {
+  --icon: url("lucide-static/icons/move-vertical.svg");
+}
+:is(.reset, .inspect, .hint)::before {
+  margin-right: 0.45em;
 }
 
 .dash {
@@ -221,12 +245,63 @@ button:disabled {
 .housing {
   background: linear-gradient(#34322d, #171614);
   border-radius: clamp(10px, 1.6vw, 20px);
-  box-shadow: inset 0 2px 0 #55524a;
-  padding: clamp(0.6rem, 1.6vw, 1.4rem);
+  border: 2px solid var(--black);
+  box-shadow:
+    inset 0 2px 1px rgb(255 255 255 / 25%),
+    0 4px 0 #0f0e0d,
+    0 10px 15px -5px rgb(0 0 0 / 36%);
+  padding: clamp(0.6rem, 2.8vw, 1.4rem);
+  max-width: 100%;
+  overflow: clip;
 }
 
 .dash .hint {
-  margin-top: -0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.dash .controls {
+  display: grid;
+  width: min(100%, 23rem);
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem 0.5rem;
+}
+
+.dash button {
+  padding: 0 0.2rem;
+  border: 1.5px solid var(--black);
+  box-shadow: 0 2px var(--black);
+  border-radius: 0.55rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dash button:active:not(:disabled) {
+  translate: 0 2px;
+  box-shadow: none;
+}
+
+.dash :is(.inspect, .reset) {
+  grid-column: span 2;
+}
+.dash .inspect[aria-pressed="false"] {
+  background: var(--black);
+  color: var(--sign);
+}
+.dash .inspect[aria-pressed="true"] {
+  background: var(--sign);
+  color: var(--black);
+  box-shadow: inset 0 2px var(--black);
+}
+
+@media (min-width: 48rem) {
+  .dash .controls {
+    display: flex;
+    width: auto;
+    gap: 0.75rem;
+  }
+  .dash button {
+    padding-inline: 1.25rem;
+  }
 }
 
 .odometer {
@@ -236,7 +311,7 @@ button:disabled {
 
   color: #fbf8f0;
   font:
-    600 clamp(3.2rem, 15vw, 11rem) / 1.05 var(--font-display),
+    600 min(17.6vw, 11rem) / 1.05 var(--font-display),
     sans-serif;
   gap: 0.035em;
 }
@@ -291,7 +366,9 @@ button:disabled {
 }
 
 .intro {
-  align-items: end;
+  border-top: 1px solid rgb(0 0 0 / 25%);
+  padding-top: clamp(1.75rem, 4vw, 3rem);
+  align-items: center;
   display: grid;
   gap: 1.5rem clamp(2rem, 6vw, 6rem);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
@@ -314,13 +391,35 @@ button:disabled {
 }
 
 .install code {
-  overflow-x: auto;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.install {
+  position: relative;
+  width: min(100%, 25rem);
+  justify-content: space-between;
+  gap: 0.25rem;
 }
 
 .install button {
+  --icon: url("lucide-static/icons/copy.svg");
   flex: none;
-  border-color: transparent;
+  padding: 0;
+  border: none;
+}
+
+.install button[data-copied="true"] {
+  --icon: url("lucide-static/icons/check.svg");
+  color: var(--sign);
+}
+.install [role="status"] {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.25rem);
+  color: var(--black);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 /* Sections */

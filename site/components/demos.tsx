@@ -3,8 +3,11 @@
 import React from "react";
 import { RollingNumber, RollingWheel } from "react-rolling-wheel";
 
+const initialMiles = 123_987;
+const maxMiles = 999_999;
+
 export function Odometer() {
-  const [miles, setMiles] = React.useState(123_987);
+  const [miles, setMiles] = React.useState(initialMiles);
   const [exposed, setExposed] = React.useState(false);
   return (
     <>
@@ -26,8 +29,9 @@ export function Odometer() {
       <div className="controls">
         {[-1, 1, 25, 1234].map((step) => (
           <button
+            disabled={miles + step < 0 || miles + step > maxMiles}
             key={step}
-            onClick={() => setMiles(Math.max(0, miles + step))}
+            onClick={() => setMiles((current) => current + step)}
             type="button"
           >
             {step > 0 ? "+" : "−"}
@@ -35,7 +39,18 @@ export function Odometer() {
           </button>
         ))}
         <button
+          className="reset"
+          onClick={() => {
+            setMiles(initialMiles);
+            setExposed(false);
+          }}
+          type="button"
+        >
+          Reset
+        </button>
+        <button
           aria-pressed={exposed}
+          className="inspect"
           onClick={() => setExposed(!exposed)}
           type="button"
         >

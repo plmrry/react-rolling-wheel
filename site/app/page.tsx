@@ -91,19 +91,14 @@ export default function Page() {
     <>
       <header className="band hero">
         <nav>
-          <div className="brand">
-            <strong>react-rolling-wheel</strong>
-            <button aria-describedby="fun-fact" type="button">
-              fun fact!
-            </button>
-            <p id="fun-fact" role="tooltip">
-              This page was 100% vibe-slop-coded. But I made the original wheel,
-              at least. Thanks for visiting.
-            </p>
-          </div>
-          <a href="/scroll">Scroll demo</a>
+          <strong className="brand">react-rolling-wheel</strong>
+          <a href="/scroll">
+            Scroll<span> demo</span>
+          </a>
           <a href="#use">Use it</a>
-          <a href={REPO}>GitHub</a>
+          <a className="repo" href={REPO}>
+            GitHub
+          </a>
         </nav>
         <p className="animation-warning">
           <strong>Limited animation support.</strong> Your browser doesn’t
@@ -258,6 +253,13 @@ export default function Page() {
           and carry. The demo buttons use JavaScript to change the value and
           tilt the wheels.
         </p>
+        <details>
+          <summary>Fun fact!</summary>
+          <p>
+            This page was 100% vibe-slop-coded. But I made the original wheel,
+            at least. Thanks for visiting.
+          </p>
+        </details>
         <p>MIT licensed.</p>
         <a href={REPO}>Source on GitHub</a>
       </footer>

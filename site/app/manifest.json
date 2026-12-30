@@ -1,0 +1,9 @@
+{
+  "name": "React Rolling Wheel",
+  "short_name": "Rolling Wheel",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#ffc61a",
+  "background_color": "#ffc61a",
+  "icons": [{ "src": "/apple-icon", "type": "image/png", "sizes": "180x180" }]
+}
