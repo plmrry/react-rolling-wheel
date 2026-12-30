@@ -10,14 +10,19 @@ export function Odometer() {
     <>
       <div className="housing">
         <RollingNumber
-          ariaMode="status"
+          aria-label="Miles"
           className="odometer"
           data-exposed={exposed}
           digits={6}
+          onValueChange={setMiles}
+          scrollable
           value={miles}
-          valueText={miles.toLocaleString("en-US") + " miles"}
         />
       </div>
+      <p className="hint">Scroll or swipe any digit.</p>
+      <p className="sr-only" role="status">
+        {miles.toLocaleString("en-US")} miles
+      </p>
       <div className="controls">
         {[-1, 1, 25, 1234].map((step) => (
           <button
@@ -103,17 +108,13 @@ export function Mechanics() {
 export type Mechanics = typeof Mechanics;
 
 export function Trees() {
-  const [paused, setPaused] = React.useState(false);
   return (
     <div className="trees">
-      <RollingWheel data-paused={paused}>
+      <RollingWheel aria-label="Tree" scrollable>
         {trees.map((tree) => (
           <span key={tree}>{tree}</span>
         ))}
       </RollingWheel>
-      <button onClick={() => setPaused(!paused)} type="button">
-        {paused ? "Play" : "Pause"}
-      </button>
     </div>
   );
 }

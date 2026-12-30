@@ -5,6 +5,8 @@ export default defineConfig({
     "**/dist/**",
     "**/.next/**",
     "pnpm-lock.yaml",
+    // yaml-sort formats this one, with other quotes.
+    "pnpm-workspace.yaml",
     "/.archive/**",
   ],
   overrides: [

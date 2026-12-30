@@ -1,5 +1,5 @@
 import type React from "react";
-import { Scroller } from "./scroller.tsx";
+import { ScrollableNumber, ScrollableWheel } from "./scroller.tsx";
 
 export type RollingElement = React.DetailedHTMLProps<
   {
@@ -144,7 +144,7 @@ export function RollingWheel(
     Omit<RollingElement, "role">,
 ) {
   const { scrollable, ...rest } = props;
-  if (scrollable) return <Scroller {...rest} />;
+  if (scrollable) return <ScrollableWheel {...rest} />;
 
   const { children, index, style, ...attributes } = rest;
   return (
@@ -166,13 +166,39 @@ export function RollingWheel(
 }
 export type RollingWheel = typeof RollingWheel;
 
-/** An odometer for whole numbers, with a wheel per digit. */
+/**
+ * An odometer for whole numbers, with a wheel per digit.
+ * With `scrollable`, each digit can be scrolled, and carries to the next.
+ */
 export function RollingNumber(
-  props: { digits?: number; value: number } & Mode<false> &
-    Omit<RollingElement, "role">,
+  props: (
+    | {
+        "aria-label": string;
+        ariaMode?: undefined;
+        onValueChange: (value: number) => void;
+        role?: undefined;
+        scrollable: true;
+      }
+    | ({ onValueChange?: undefined; scrollable?: false } & Mode<false>)
+  ) & { digits?: number; value: number } & Omit<RollingElement, "role">,
 ) {
-  const { digits = 1, style, value, ...attributes } = props;
-  const wheels = Math.max(digits, String(Math.trunc(value)).length);
+  const wheels = Math.max(
+    props.digits ?? 1,
+    String(Math.trunc(props.value)).length,
+  );
+  if (props.scrollable) {
+    const { digits: _, scrollable: __, ...attributes } = props;
+    return <ScrollableNumber {...attributes} wheels={wheels} />;
+  }
+
+  const {
+    digits: _,
+    onValueChange: __,
+    scrollable: ___,
+    style,
+    value,
+    ...attributes
+  } = props;
   return (
     <Display
       attributes={{

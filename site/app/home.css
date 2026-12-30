@@ -225,6 +225,10 @@ button:disabled {
   padding: clamp(0.6rem, 1.6vw, 1.4rem);
 }
 
+.dash .hint {
+  margin-top: -0.5rem;
+}
+
 .odometer {
   --rolling-wheel-mask: none;
   --rolling-wheel-perspective: 7em;
@@ -246,7 +250,7 @@ button:disabled {
   padding-inline: 0.14em;
 }
 
-.odometer rolling-wheel:last-child > * {
+.odometer > :last-child rolling-wheel > * {
   background: var(--red);
 }
 
@@ -348,7 +352,7 @@ main p {
   margin-top: 1rem;
 }
 
-.trees rolling-wheel {
+.trees rolling-scroller {
   --rolling-wheel-view: 2.6;
 
   color: var(--sign);

@@ -44,7 +44,7 @@
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
     ".sort-workspace-yaml": "pnpx yaml-sort --input pnpm-workspace.yaml",
-    "build": "tsc && cp src/styles.css dist/",
+    "build": "tsc --incremental false && cp src/styles.css dist/",
     "check:package": "publint --strict",
     "format": "pnpm .oxfmt && pnpm .oxlint && pnpm .sort-workspace-yaml",
     "prepack": "pnpm run build",

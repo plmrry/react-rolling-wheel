@@ -20,6 +20,19 @@
   initial-value: 0;
 }
 
+/* The same for a scroller, and for the digit that a scroller starts from. */
+@property --rolling-wheel-scroll {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --rolling-wheel-digit {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 rolling-wheel {
   align-content: center;
   display: inline-grid;
@@ -83,7 +96,7 @@ rolling-wheel[data-paused]:not([data-paused="false"]) > * {
 
 /* Tilt each wheel about the axis of a ten-faced one, and show its back. */
 rolling-wheel[data-exposed]:not([data-exposed="false"]),
-rolling-number[data-exposed]:not([data-exposed="false"]) > rolling-wheel {
+rolling-number[data-exposed]:not([data-exposed="false"]) rolling-wheel {
   mask: none;
   overflow: visible;
   perspective: none;
@@ -133,6 +146,8 @@ rolling-scroller {
   }
 
   > rolling-wheel {
+    --rolling-wheel-index: var(--rolling-wheel-scroll);
+
     animation: rolling-wheel-scroll linear both;
     animation-timeline: --rolling-wheel-scroll;
 
@@ -141,10 +156,11 @@ rolling-scroller {
     }
   }
 
-  > [role="group"] {
+  > :last-child {
     height: calc(var(--rolling-wheel-view, 1.7) * 1lh);
     overflow-y: scroll;
     overscroll-behavior: contain;
+    position: relative;
     scroll-snap-type: y proximity;
     scroll-timeline: --rolling-wheel-scroll;
     scrollbar-width: none;
@@ -165,10 +181,10 @@ rolling-scroller {
 /* The index of the row in the middle of the window, at either end. */
 @keyframes rolling-wheel-scroll {
   from {
-    --rolling-wheel-index: calc((var(--rolling-wheel-view, 1.7) - 1) / 2);
+    --rolling-wheel-scroll: calc((var(--rolling-wheel-view, 1.7) - 1) / 2);
   }
   to {
-    --rolling-wheel-index: calc(
+    --rolling-wheel-scroll: calc(
       var(--rows) - (var(--rolling-wheel-view, 1.7) + 1) / 2
     );
   }
@@ -193,7 +209,7 @@ rolling-scroller[data-exposed]:not([data-exposed="false"]) {
     }
   }
 
-  > [role="group"] {
+  > :last-child {
     outline: 2px solid;
     transform: translateZ(var(--rolling-wheel-lift, 1lh));
 
@@ -217,6 +233,45 @@ rolling-number > rolling-wheel {
     down,
     var(--rolling-number-value) / pow(10, sibling-count() - sibling-index())
   );
+}
+
+/*
+ * A scrollable digit adds the part of a row it has been scrolled to its place
+ * in the number. The number itself moves on as each row passes the middle.
+ */
+rolling-number > rolling-scroller {
+  --rolling-wheel-digit: round(
+    down,
+    var(--rolling-number-value) / pow(10, sibling-count() - sibling-index())
+  );
+
+  > rolling-wheel {
+    --rolling-wheel-index: calc(
+      var(--rolling-wheel-digit) + var(--rolling-wheel-scroll) -
+        round(var(--rolling-wheel-scroll))
+    );
+  }
+
+  > :last-child {
+    scroll-snap-type: y mandatory;
+  }
+}
+
+/*
+ * Roll to a new value, but follow a scroll directly. The digits after a
+ * scrolled one only gain whole turns, so they stay still.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  rolling-number
+    > rolling-scroller:not(
+      :has(> [data-scrolling]),
+      :has(> [data-scrolling]) ~ rolling-scroller
+    )
+    > rolling-wheel
+    > * {
+    transition: transform var(--rolling-wheel-duration, 1s)
+      var(--rolling-wheel-easing, cubic-bezier(0.25, 1.2, 0.35, 1));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
