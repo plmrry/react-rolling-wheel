@@ -253,7 +253,28 @@ input {
   background-color: rgb(255 255 255 / 2%);
   font: 600 min(11vw, 50px)/1.18 var(--font-display);
 }
-.assembly {
+.diagram > * {
+  grid-area: 1 / 1;
+}
+.diagram rolling-scroller {
+  --rolling-wheel-view: 5;
+  width: 100%;
+  align-items: center;
+}
+.diagram rolling-scroller > :last-child {
+  scroll-snap-type: y mandatory;
+  border-radius: 16px;
+  outline-offset: -3px;
+}
+.diagram rolling-scroller > rolling-wheel {
+  justify-self: center;
+  pointer-events: none;
+}
+.assembly,
+.diagram rolling-scroller > rolling-wheel {
+  width: 1.9em;
+  height: 1lh;
+  pointer-events: none;
   position: relative;
   transform-style: preserve-3d;
   transform: perspective(16em) translateX(calc(var(--spread) * 0.65em))
@@ -276,7 +297,7 @@ input {
   border-radius: 4px;
   color: var(--foreground);
 }
-.diagram rolling-wheel > :nth-child(4) {
+.diagram rolling-wheel > [data-selected="true"] {
   color: var(--primary);
   border-color: currentColor;
   background: var(--card);
@@ -433,6 +454,7 @@ dialog .controls {
   }
 }
 dialog .diagram {
+  height: 5lh;
   margin-top: 20px;
 }
 dialog label {
