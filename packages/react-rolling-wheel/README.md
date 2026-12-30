@@ -34,21 +34,39 @@ more, and `digits` pads it with zeros.
 
 ## Scrolling
 
-A `scrollable` wheel has an invisible scroller on top, with a row for each face. A
-CSS scroll timeline turns the wheel to match, so touch, trackpads, mouse wheels
-and arrow keys all work as they do in any scroller. It snaps lightly to a face.
+Both components accept `scrollable`, with an `aria-label` to name them.
 
-The scroller loops. Near either end it skips back by whole turns, which is the
-only JavaScript it runs. It keeps the scroll to itself, so leave room around it
-for scrolling the page.
+```jsx
+<RollingWheel scrollable aria-label="Tree">…</RollingWheel>
 
-Pass the faces as direct children, and an `aria-label` to name the scroller. A
-scrollable wheel starts at its first child and takes no `index` or `ariaMode`.
-Add `data-exposed` to turn it sideways and lift the scroller off the wheel.
+<RollingNumber
+  scrollable
+  aria-label="Miles"
+  digits={6}
+  value={miles}
+  onValueChange={setMiles}
+/>
+```
+
+An invisible scroller lies on top of each wheel, with a row for each face. A CSS
+scroll timeline turns the wheel to match, so touch, trackpads, mouse wheels and
+arrow keys all work as they do in any scroller. It never ends, because it skips
+back by whole turns. It keeps the scroll to itself, so leave room around it for
+scrolling the page.
+
+A scrollable wheel snaps lightly to a face. Pass the faces as direct children. It
+starts at the first and takes no `index` or `ariaMode`.
+
+Every digit of a scrollable number scrolls by itself, and carries to the digits
+before it. Keep `value` in state and update it from `onValueChange`. Each digit is
+a spin button to screen readers, and the number takes no `ariaMode`.
+
+Add `data-exposed` to a scrollable wheel to turn it sideways and lift the
+scroller off it.
 
 ## Accessibility modes
 
-Both components accept `ariaMode`, except on a `scrollable` wheel. Omit it to keep the default behavior.
+Both components accept `ariaMode`, unless they are `scrollable`. Omit it to keep the default behavior.
 
 - `image` exposes one labelled graphic. Give a wheel an accessible name.
 - `decorative` hides redundant visuals from screen readers.
@@ -112,8 +130,8 @@ height.
 
 ## Browser support
 
-Chrome 138, Safari 26.2 and Firefox 154, for `sibling-index()`. A `scrollable`
-wheel needs Firefox 159, for scroll timelines. React 19.
+Chrome 138, Safari 26.2 and Firefox 154, for `sibling-index()`. `scrollable`
+needs Firefox 159, for scroll timelines. React 19.
 
 ## Prior art
 

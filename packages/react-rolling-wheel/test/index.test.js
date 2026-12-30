@@ -129,10 +129,33 @@ void test("a scrollable wheel lies under a named scroller", () => {
     { "aria-label": "Tree", className: "a", scrollable: true },
     faces,
   );
-  assert.match(html, /^<rolling-scroller class="a" style="--rows:63">/);
+  assert.match(html, /^<rolling-scroller class="a" style="--rows:87">/);
   assert.match(html, /<rolling-wheel data-index="0"><span>Oak<\/span>/);
-  assert.match(html, /<div aria-label="Tree" role="group" tabindex="0">/);
-  assert.equal(html.match(/<span( data-start="true")?><\/span>/g)?.length, 63);
+  assert.match(html, /<div role="group" aria-label="Tree" tabindex="0">/);
+  assert.equal(html.match(/<span( data-start="true")?><\/span>/g)?.length, 87);
   assert.equal(html.match(/data-start/g)?.length, 1);
   assert.doesNotMatch(html, /scrollable/);
+});
+
+void test("each digit of a scrollable number is a spin button", () => {
+  const html = render(RollingNumber, {
+    "aria-label": "Miles",
+    digits: 3,
+    onValueChange() {},
+    scrollable: true,
+    value: 42,
+  });
+  assert.match(html, /^<rolling-number aria-label="Miles" role="group"/);
+  assert.match(html, /--rolling-number-value:42/);
+  assert.deepEqual(
+    Array.from(html.matchAll(/<div role="spinbutton"[^>]*>/g), ([tag]) =>
+      /aria-label="([^"]*)".*aria-valuenow="(\d)"/.exec(tag)?.slice(1),
+    ),
+    [
+      ["Miles ×100", "0"],
+      ["Miles ×10", "4"],
+      ["Miles ×1", "2"],
+    ],
+  );
+  assert.doesNotMatch(html, /onValueChange|scrollable/);
 });

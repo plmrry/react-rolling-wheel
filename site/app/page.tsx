@@ -61,7 +61,16 @@ import "react-rolling-wheel/styles.css";
 <RollingWheel scrollable aria-label="Tree">…</RollingWheel>
 
 // A wheel per digit
-<RollingNumber value={miles} digits={6} />`;
+<RollingNumber value={miles} digits={6} />
+
+// …and each digit scrolls
+<RollingNumber
+  scrollable
+  aria-label="Miles"
+  digits={6}
+  value={miles}
+  onValueChange={setMiles}
+/>`;
 
 const styling = `.my-wheel {
   line-height: 1.2;                   /* height of a face */
@@ -211,8 +220,8 @@ export default function Page() {
             <p>
               Choose an <code>ariaMode</code> on either component. Use{" "}
               <code>time</code> for a clock and <code>timer</code> for elapsed
-              or remaining time. The odometer above uses <code>status</code> to
-              announce changes politely.
+              or remaining time. Use <code>status</code> to announce changes
+              politely.
             </p>
             <p>
               Use <code>meter</code> for a measurement, <code>progressbar</code>{" "}
@@ -245,9 +254,9 @@ export default function Page() {
           * React Rolling Wheel uses zero React hooks and runs almost entirely
           on CSS. CSS shapes the cylinder, rolls the faces and carries the
           digits. React creates the faces for each digit and renders the
-          accessible markup. A scrollable wheel uses a little JavaScript to
-          loop. The demo buttons use JavaScript to change the value, pause the
-          wheel and tilt it.
+          accessible markup. A scrollable wheel uses a little JavaScript to loop
+          and carry. The demo buttons use JavaScript to change the value and
+          tilt the wheels.
         </p>
         <p>MIT licensed.</p>
         <a href={REPO}>Source on GitHub</a>
