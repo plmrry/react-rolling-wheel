@@ -179,6 +179,37 @@ export function Odometer() {
     </section>
   );
 }
+function faces(digit: number, startDigit = 0) {
+  return Array.from({ length: 10 }, (_, index) => {
+    const number = (startDigit + index) % 10;
+    return (
+      <span data-selected={number === digit} key={number}>
+        {number}
+      </span>
+    );
+  });
+}
+
+function ScrollableCylinder(props: {
+  digit: number;
+  onChange: (digit: number) => void;
+}) {
+  const [index, setIndex] = React.useState(0);
+  const startDigit = (props.digit - index + 10) % 10;
+  return (
+    <RollingWheel
+      aria-label={`Digit ${props.digit}. Scroll or use arrow keys to rotate.`}
+      onIndexChange={(next) => {
+        setIndex(next);
+        props.onChange((next + startDigit) % 10);
+      }}
+      scrollable
+    >
+      {faces(props.digit, startDigit)}
+    </RollingWheel>
+  );
+}
+
 export function Mechanics() {
   const [spread, setSpread] = React.useState(78);
   const separation = (
@@ -193,20 +224,13 @@ export function Mechanics() {
       />
     </label>
   );
+  const [digit, setDigit] = React.useState(3);
+  const style = { "--spread": spread / 100 } as React.CSSProperties;
   const diagram = (
-    <div
-      className="diagram"
-      style={{ "--spread": spread / 100 } as React.CSSProperties}
-    >
-      <div className="assembly">
-        <RollingWheel aria-label="Exploded digit wheel" scrollable>
-          {Array.from("0123456789", (digit) => (
-            <span key={digit}>{digit}</span>
-          ))}
-        </RollingWheel>
-        <div className="sheet-frame">
-          <div className="sheet" />
-        </div>
+    <div className="diagram" style={style}>
+      <ScrollableCylinder digit={digit} onChange={setDigit} />
+      <div aria-hidden="true" className="assembly">
+        <div className="sheet" />
       </div>
     </div>
   );
@@ -224,6 +248,7 @@ export function Mechanics() {
       <ExampleDialog preview={diagram} title="Exploded view">
         {diagram}
         {separation}
+        <p>Scroll or swipe on the diagram to turn the wheel.</p>
       </ExampleDialog>
     </section>
   );

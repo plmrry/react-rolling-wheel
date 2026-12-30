@@ -254,42 +254,38 @@ input {
   background-color: rgb(255 255 255 / 2%);
   font: 600 min(11vw, 50px)/1.18 var(--font-display);
 }
-.assembly {
-  display: grid;
-}
-.assembly > * {
+.diagram > * {
   grid-area: 1 / 1;
 }
-.assembly rolling-scroller {
-  display: grid;
-  --rolling-wheel-view: 4;
+.diagram rolling-scroller {
+  --rolling-wheel-view: 5;
+  width: 100%;
+  align-items: center;
 }
-.assembly rolling-scroller > :last-child {
-  position: absolute;
-  inset: 0;
-  margin-block: auto;
-  z-index: 1;
+.diagram rolling-scroller > :last-child {
+  scroll-snap-type: y mandatory;
+  border-radius: 16px;
+  outline-offset: -3px;
 }
-.sheet-frame {
-  position: relative;
+.diagram rolling-scroller > rolling-wheel {
+  justify-self: center;
+}
+.assembly,
+.diagram rolling-scroller > rolling-wheel {
+  width: 1.9em;
+  height: 1lh;
   pointer-events: none;
-}
-.sheet-frame,
-.diagram rolling-wheel {
+  position: relative;
   transform-style: preserve-3d;
   transform: perspective(16em) translateX(calc(var(--spread) * 0.65em))
     rotateX(-17deg) rotateY(calc(var(--spread) * -65deg));
   transform-origin: center center -1.54lh;
 }
 .diagram rolling-scroller > rolling-wheel {
-  --rolling-wheel-index: calc(var(--rolling-wheel-scroll) + 3);
   --rolling-wheel-mask: none;
-  height: 1lh;
   perspective: none;
   overflow: visible;
   transform-style: preserve-3d;
-  vertical-align: middle;
-  width: 1.9em;
 }
 .diagram rolling-wheel > * {
   background: color-mix(in srgb, var(--card) 83%, transparent);
@@ -298,7 +294,7 @@ input {
   border-radius: 4px;
   color: var(--foreground);
 }
-.diagram rolling-wheel > :nth-child(4) {
+.diagram rolling-wheel > [data-selected="true"] {
   color: var(--primary);
   border-color: currentColor;
   background: var(--card);
@@ -461,6 +457,7 @@ dialog .controls {
   }
 }
 dialog .diagram {
+  height: 5lh;
   margin-top: 20px;
 }
 dialog label {
