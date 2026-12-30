@@ -1,0 +1,134 @@
+@property --scroll-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 50;
+}
+
+@keyframes scroll-progress {
+  from {
+    --scroll-progress: -100;
+  }
+
+  to {
+    --scroll-progress: 100;
+  }
+}
+
+@keyframes shrink {
+  to {
+    height: 0;
+  }
+}
+
+@keyframes grow {
+  to {
+    height: 100px;
+  }
+}
+
+.scroll-container {
+  scroll-snap-type: y mandatory;
+  scroll-initial-target: nearest;
+  overflow-anchor: none;
+  display: grid;
+  height: 200px;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: 400px;
+  outline: 2px solid tomato;
+  position: absolute;
+  overflow: scroll;
+  transform: translate(-50%, -50%);
+  animation: scroll-progress linear both;
+  animation-timeline: scroll(self);
+  --scroll: var(--scroll-progress);
+}
+
+.scroll-container > :nth-child(40) {
+  scroll-initial-target: nearest;
+}
+
+.scroll-container * {
+  /* --foo: var(--scroll-progress); */
+  /* order: calc(mod(sibling-index() - var(--scroll-progress), sibling-count())); */
+}
+
+/* .scroll-container > * {
+  timeline-trigger:
+    --above view() exit 300% exit 400%,
+    --below view() entry -300% entry -200%;
+
+  animation:
+    shrink 1ms forwards,
+    grow 1ms forwards;
+
+  animation-trigger:
+    --above play-forwards play-backwards,
+    --below play-forwards play-backwards;
+
+  height: 50px;
+  flex-shrink: 0;
+  overflow: clip;
+
+  outline: 1px solid green;
+} */
+
+/* .scroll-container {
+  overflow-anchor: none;
+  display: grid;
+  animation: scroll-progress linear both;
+  animation-timeline: scroll(self);
+  height: 200px;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: 400px;
+  outline: 2px solid tomato;
+  position: absolute;
+  overflow: scroll;
+  transform: translate(-50%, -50%);
+} */
+
+/* 
+.scroll-container * {
+  timeline-trigger:
+    --above view() exit 300% exit 400%,
+    --below view() entry -300% entry -200%;
+
+  animation-name: shrink, grow;
+  animation-duration: 1ms;
+  animation-fill-mode: forwards;
+
+  animation-trigger:
+    --above play pause,
+    --below play pause;
+
+  height: 50px;
+
+  outline: 1px solid green;
+
+  background-color: hsl(
+    calc(var(--scroll-progress) / 10000 * 360deg) 100% 50% / 0.1
+  );
+} */
+
+/* .scroll-container * {
+  timeline-trigger: --above view() exit 300% exit 400%;
+
+  animation: move 1ms both;
+
+  animation-trigger: --above play-forwards play-backwards;
+
+  height: 50px;
+
+  outline: 1px solid green;
+
+  background-color: hsl(
+    calc(var(--scroll-progress) / 10000 * 360deg) 100% 50% / 0.1
+  );
+}
+
+@keyframes move {
+  to {
+    order: var(--scroll-progress);
+  }
+} */

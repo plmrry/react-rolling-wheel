@@ -71,6 +71,7 @@ export default function Page() {
               at least. Thanks for visiting.
             </p>
           </div>
+          <a href="/scroll">Scroll demo</a>
           <a href="#use">Use it</a>
           <a href={REPO}>GitHub</a>
         </nav>
