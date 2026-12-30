@@ -179,6 +179,36 @@ export function Odometer() {
     </section>
   );
 }
+function faces(digit: number, startDigit = 0) {
+  return Array.from({ length: 10 }, (_, index) => {
+    const number = (startDigit + index) % 10;
+    return (
+      <span data-selected={number === digit} key={number}>
+        {number}
+      </span>
+    );
+  });
+}
+
+function ScrollableCylinder({
+  digit,
+  onChange,
+}: {
+  digit: number;
+  onChange: (digit: number) => void;
+}) {
+  const [startDigit] = React.useState(digit);
+  return (
+    <RollingWheel
+      aria-label={`Digit ${digit}. Scroll or use arrow keys to rotate.`}
+      onIndexChange={(index) => onChange((index + startDigit) % 10)}
+      scrollable
+    >
+      {faces(digit, startDigit)}
+    </RollingWheel>
+  );
+}
+
 export function Mechanics() {
   const [spread, setSpread] = React.useState(78);
   const separation = (
@@ -193,17 +223,13 @@ export function Mechanics() {
       />
     </label>
   );
+  const [digit, setDigit] = React.useState(3);
+  const style = { "--spread": spread / 100 } as React.CSSProperties;
   const diagram = (
-    <div
-      aria-hidden="true"
-      className="diagram"
-      style={{ "--spread": spread / 100 } as React.CSSProperties}
-    >
+    <div aria-hidden="true" className="diagram" style={style}>
       <div className="assembly">
-        <RollingWheel ariaMode="decorative" index={3}>
-          {Array.from("0123456789", (digit) => (
-            <span key={digit}>{digit}</span>
-          ))}
+        <RollingWheel ariaMode="decorative" index={digit}>
+          {faces(digit)}
         </RollingWheel>
         <div className="sheet" />
       </div>
@@ -220,8 +246,14 @@ export function Mechanics() {
         {separation}
       </div>
       <ExampleDialog preview={diagram} title="Exploded view">
-        {diagram}
+        <div className="diagram" style={style}>
+          <ScrollableCylinder digit={digit} onChange={setDigit} />
+          <div aria-hidden="true" className="assembly">
+            <div className="sheet" />
+          </div>
+        </div>
         {separation}
+        <p>Scroll or swipe on the diagram to turn the wheel.</p>
       </ExampleDialog>
     </section>
   );
