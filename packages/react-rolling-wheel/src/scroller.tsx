@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { flushSync } from "react-dom";
 import type { RollingElement } from "./index.tsx";
 
 /** Rows to keep on each side of the middle turn, so a fling has room. */
@@ -166,17 +167,12 @@ export function ScrollableNumber(
                 scroller.dataset["scrolling"] = "";
                 const rows = advance(scroller);
                 if (!rows) return;
-                // Set the value now, so that it lands in the same frame as the
-                // scroll. React catches up when it renders.
-                const number = scroller.parentElement!.parentElement!.style;
                 const next = within(
-                  Number(number.getPropertyValue("--rolling-number-value")) +
-                    rows * place,
+                  value + rows * place,
                   place * 10,
                   10 ** wheels,
                 );
-                number.setProperty("--rolling-number-value", String(next));
-                onValueChange(next);
+                flushSync(() => onValueChange(next));
               }}
               role="spinbutton"
             />

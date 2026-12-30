@@ -58,8 +58,11 @@ A scrollable wheel snaps lightly to a face. Pass the faces as direct children. I
 starts at the first and takes no `index` or `ariaMode`.
 
 Every digit of a scrollable number scrolls by itself, and carries to the digits
-before it. Keep `value` in state and update it from `onValueChange`. Each digit is
-a spin button to screen readers, and the number takes no `ariaMode`.
+before it. `onValueChange` proposes a number based on the latest rendered `value`.
+Update state synchronously to accept it, pass back a different value to clamp it,
+or leave `value` unchanged to reject it. For example, a minutes field can use
+`onValueChange={(next) => setMinutes(Math.min(next, 59))}`. Each digit is a spin
+button to screen readers, and the number takes no `ariaMode`.
 
 Add `data-exposed` to a scrollable wheel to turn it sideways and lift the
 scroller off it.
