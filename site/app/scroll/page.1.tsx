@@ -1,5 +1,4 @@
 import type React from "react";
-import { RollingWheel } from "react-rolling-wheel";
 import "./test.css";
 
 const words = [

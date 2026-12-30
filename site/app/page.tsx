@@ -76,8 +76,8 @@ export default function Page() {
           <a href={REPO}>GitHub</a>
         </nav>
         <p className="animation-warning">
-          <strong>Limited animation support.</strong> Your browser doesn’t support{" "}
-          <code>animation-composition: add</code>, so wheels that roll
+          <strong>Limited animation support.</strong> Your browser doesn’t
+          support <code>animation-composition: add</code>, so wheels that roll
           automatically may jump between faces.
         </p>
         <div className="dash">
@@ -204,10 +204,10 @@ export default function Page() {
       <footer className="band">
         <p id="css-note" tabIndex={-1}>
           * React Rolling Wheel uses zero React hooks and runs almost entirely
-          on CSS. CSS shapes the cylinder, rolls the faces and carries the digits.
-          React creates the faces for each digit and renders the accessible
-          markup. The demo buttons use JavaScript to change the value, pause the
-          wheel and tilt it.
+          on CSS. CSS shapes the cylinder, rolls the faces and carries the
+          digits. React creates the faces for each digit and renders the
+          accessible markup. The demo buttons use JavaScript to change the
+          value, pause the wheel and tilt it.
         </p>
         <p>MIT licensed.</p>
         <a href={REPO}>Source on GitHub</a>
