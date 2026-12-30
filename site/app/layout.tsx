@@ -22,16 +22,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { color: "#ffc61a", media: "(prefers-color-scheme: light)" },
-    { color: "#171614", media: "(prefers-color-scheme: dark)" },
-  ],
+  initialScale: 1,
+  maximumScale: 1,
+  themeColor: "#ffc61a",
+  width: "device-width",
 };
 
 export default function Layout({ children }: LayoutProps<"/">) {
   return (
     <html
-      className={`${barlow.variable} ${barlowCondensed.variable}`}
+      className={`bg-background ${barlow.variable} ${barlowCondensed.variable}`}
       lang="en"
     >
       <body>{children}</body>
