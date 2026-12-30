@@ -1,6 +1,7 @@
 import { Code } from "#/components/code";
 import { CopyButton } from "#/components/copy-button";
-import { Odometer, Trees } from "#/components/demos";
+import { Mechanics, Odometer, Trees } from "#/components/demos";
+import "./home.css";
 
 const REPO = "https://github.com/plmrry/react-rolling-wheel";
 const INSTALL = "npm install react-rolling-wheel";
@@ -26,6 +27,23 @@ const numberRule = `rolling-number > rolling-wheel {
   );
 }`;
 
+const scrollRule = `rolling-scroller {
+  timeline-scope: --rolling-wheel-scroll;
+}
+
+/* The scroller, with a row per face */
+rolling-scroller > [role="group"] {
+  overflow-y: scroll;
+  scroll-snap-type: y proximity;
+  scroll-timeline: --rolling-wheel-scroll;
+}
+
+/* The wheel underneath */
+rolling-scroller > rolling-wheel {
+  animation: rolling-wheel-scroll linear both;
+  animation-timeline: --rolling-wheel-scroll;
+}`;
+
 const words = `import { RollingNumber, RollingWheel } from "react-rolling-wheel";
 import "react-rolling-wheel/styles.css";
 
@@ -38,6 +56,9 @@ import "react-rolling-wheel/styles.css";
 
 // Rolls to one of them
 <RollingWheel index={2}>…</RollingWheel>
+
+// Turns as you scroll it
+<RollingWheel scrollable aria-label="Tree">…</RollingWheel>
 
 // A wheel per digit
 <RollingNumber value={miles} digits={6} />`;
@@ -125,6 +146,24 @@ export default function Page() {
           <Code lang="css">{wheelRule}</Code>
         </section>
 
+        <section className="band" id="scroll">
+          <div>
+            <h2>The scroller</h2>
+            <p>
+              A <code>scrollable</code> wheel never handles a drag or a swipe.
+              An invisible scroller lies on top, and a scroll timeline turns the
+              wheel to match. Scroll the yellow sheet to turn the wheel, then
+              put the two together to see the real thing.
+            </p>
+            <p>
+              The scroller has no end. Near its last row, it skips back by whole
+              turns, and the wheel looks the same.
+            </p>
+            <Code lang="css">{scrollRule}</Code>
+          </div>
+          <Mechanics />
+        </section>
+
         <section className="band">
           <div>
             <h2>The number</h2>
@@ -206,8 +245,9 @@ export default function Page() {
           * React Rolling Wheel uses zero React hooks and runs almost entirely
           on CSS. CSS shapes the cylinder, rolls the faces and carries the
           digits. React creates the faces for each digit and renders the
-          accessible markup. The demo buttons use JavaScript to change the
-          value, pause the wheel and tilt it.
+          accessible markup. A scrollable wheel uses a little JavaScript to
+          loop. The demo buttons use JavaScript to change the value, pause the
+          wheel and tilt it.
         </p>
         <p>MIT licensed.</p>
         <a href={REPO}>Source on GitHub</a>

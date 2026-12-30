@@ -57,6 +57,51 @@ const trees = [
   "Juniper",
 ];
 
+/** A scrollable wheel, turned sideways to show the scroller in front. */
+export function Mechanics() {
+  const [exposed, setExposed] = React.useState(true);
+  const [turn, setTurn] = React.useState(-50);
+  return (
+    <div className="mechanics">
+      <div className="stage">
+        <RollingWheel
+          aria-label="Scroll to turn the wheel"
+          data-exposed={exposed}
+          scrollable
+          style={
+            { "--rolling-wheel-turn": `${turn}deg` } as React.CSSProperties
+          }
+        >
+          {Array.from("0123456789", (digit) => (
+            <span key={digit}>{digit}</span>
+          ))}
+        </RollingWheel>
+      </div>
+      <div className="controls">
+        <button
+          aria-pressed={!exposed}
+          onClick={() => setExposed(!exposed)}
+          type="button"
+        >
+          Put it together
+        </button>
+        <label>
+          Turn it
+          <input
+            disabled={!exposed}
+            max={75}
+            min={-75}
+            onChange={(event) => setTurn(event.target.valueAsNumber)}
+            type="range"
+            value={turn}
+          />
+        </label>
+      </div>
+    </div>
+  );
+}
+export type Mechanics = typeof Mechanics;
+
 export function Trees() {
   const [paused, setPaused] = React.useState(false);
   return (

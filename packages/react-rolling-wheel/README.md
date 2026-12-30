@@ -21,6 +21,9 @@ import "react-rolling-wheel/styles.css";
 // Rolls to one of them
 <RollingWheel index={2} aria-label="Birch">…</RollingWheel>
 
+// Turns as you scroll it
+<RollingWheel scrollable aria-label="Tree">…</RollingWheel>
+
 // A wheel per digit
 <RollingNumber value={1234} digits={6} />
 ```
@@ -29,9 +32,23 @@ import "react-rolling-wheel/styles.css";
 A wheel needs at least three children. `value` is a whole number of zero or
 more, and `digits` pads it with zeros.
 
+## Scrolling
+
+A `scrollable` wheel has an invisible scroller on top, with a row for each face. A
+CSS scroll timeline turns the wheel to match, so touch, trackpads, mouse wheels
+and arrow keys all work as they do in any scroller. It snaps lightly to a face.
+
+The scroller loops. Near either end it skips back by whole turns, which is the
+only JavaScript it runs. It keeps the scroll to itself, so leave room around it
+for scrolling the page.
+
+Pass the faces as direct children, and an `aria-label` to name the scroller. A
+scrollable wheel starts at its first child and takes no `index` or `ariaMode`.
+Add `data-exposed` to turn it sideways and lift the scroller off the wheel.
+
 ## Accessibility modes
 
-Both components accept `ariaMode`. Omit it to keep the default behavior.
+Both components accept `ariaMode`, except on a `scrollable` wheel. Omit it to keep the default behavior.
 
 - `image` exposes one labelled graphic. Give a wheel an accessible name.
 - `decorative` hides redundant visuals from screen readers.
@@ -66,14 +83,16 @@ time. Use non-interactive faces.
 Set these on a component or anything around it. A face is as tall as the line
 height.
 
-| Variable                      | Default                 |                                          |
-| ----------------------------- | ----------------------- | ---------------------------------------- |
-| `--rolling-wheel-view`        | `1.7`                   | How many faces show                      |
-| `--rolling-wheel-perspective` | `9em`                   | Viewing distance. Smaller looks rounder  |
-| `--rolling-wheel-mask`        | a gradient              | Fade at the top and bottom, or `none`    |
-| `--rolling-wheel-duration`    | `1s`, or `2s` by itself | Time for a roll, or per face             |
-| `--rolling-wheel-easing`      | a slight overshoot      | Any CSS easing function                  |
-| `--rolling-wheel-delay`       | `0s`                    | Start of the cycle. Negative skips ahead |
+| Variable                      | Default                 |                                           |
+| ----------------------------- | ----------------------- | ----------------------------------------- |
+| `--rolling-wheel-view`        | `1.7`                   | How many faces show                       |
+| `--rolling-wheel-perspective` | `9em`                   | Viewing distance. Smaller looks rounder   |
+| `--rolling-wheel-mask`        | a gradient              | Fade at the top and bottom, or `none`     |
+| `--rolling-wheel-duration`    | `1s`, or `2s` by itself | Time for a roll, or per face              |
+| `--rolling-wheel-easing`      | a slight overshoot      | Any CSS easing function                   |
+| `--rolling-wheel-delay`       | `0s`                    | Start of the cycle. Negative skips ahead  |
+| `--rolling-wheel-turn`        | `-38deg`                | Sideways turn of an exposed wheel         |
+| `--rolling-wheel-lift`        | `1lh`                   | Gap from an exposed wheel to its scroller |
 
 ## Data attributes
 
@@ -93,7 +112,8 @@ height.
 
 ## Browser support
 
-Chrome 138, Safari 26.2 and Firefox 154, for `sibling-index()`. React 19.
+Chrome 138, Safari 26.2 and Firefox 154, for `sibling-index()`. A `scrollable`
+wheel needs Firefox 159, for scroll timelines. React 19.
 
 ## Prior art
 

@@ -7,6 +7,8 @@
  *   --rolling-wheel-duration      a roll 1s, or a face 2s when rolling by itself
  *   --rolling-wheel-easing        easing of a roll
  *   --rolling-wheel-delay         start of the cycle             0s
+ *   --rolling-wheel-turn          sideways turn when exposed     -38deg
+ *   --rolling-wheel-lift          exposed gap to the scroller    1lh
  *
  * A face is as tall as the line height.
  */
@@ -86,7 +88,7 @@ rolling-number[data-exposed]:not([data-exposed="false"]) > rolling-wheel {
   overflow: visible;
   perspective: none;
   transform: perspective(var(--rolling-wheel-perspective, 9em)) rotateX(-14deg)
-    rotateY(-38deg);
+    rotateY(var(--rolling-wheel-turn, -38deg));
   transform-origin: 50% 50% calc(-0.5lh / tan(18deg));
   transform-style: preserve-3d;
 
@@ -118,6 +120,86 @@ rolling-number[data-exposed]:not([data-exposed="false"]) > rolling-wheel {
   50%,
   to {
     rotate: x var(--step);
+  }
+}
+
+/* A scrollable wheel lies under a scroller with a row for each face. */
+rolling-scroller {
+  display: inline-grid;
+  timeline-scope: --rolling-wheel-scroll;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+
+  > rolling-wheel {
+    animation: rolling-wheel-scroll linear both;
+    animation-timeline: --rolling-wheel-scroll;
+
+    > * {
+      transition: none;
+    }
+  }
+
+  > [role="group"] {
+    height: calc(var(--rolling-wheel-view, 1.7) * 1lh);
+    overflow-y: scroll;
+    overscroll-behavior: contain;
+    scroll-snap-type: y proximity;
+    scroll-timeline: --rolling-wheel-scroll;
+    scrollbar-width: none;
+
+    > * {
+      display: block;
+      height: 1lh;
+      overflow: clip;
+      scroll-snap-align: center;
+    }
+
+    > [data-start] {
+      scroll-initial-target: nearest;
+    }
+  }
+}
+
+/* The index of the row in the middle of the window, at either end. */
+@keyframes rolling-wheel-scroll {
+  from {
+    --rolling-wheel-index: calc((var(--rolling-wheel-view, 1.7) - 1) / 2);
+  }
+  to {
+    --rolling-wheel-index: calc(
+      var(--rows) - (var(--rolling-wheel-view, 1.7) + 1) / 2
+    );
+  }
+}
+
+/* Turn the two together, and lift the scroller off the wheel. */
+rolling-scroller[data-exposed]:not([data-exposed="false"]) {
+  transform: perspective(var(--rolling-wheel-perspective, 9em))
+    rotateY(var(--rolling-wheel-turn, -38deg));
+  transform-origin: 50% 50% -1lh;
+  transform-style: preserve-3d;
+
+  > rolling-wheel {
+    mask: none;
+    overflow: visible;
+    perspective: none;
+    transform-style: preserve-3d;
+
+    > * {
+      backface-visibility: visible;
+      outline: 1px dashed color-mix(in srgb, currentColor 40%, transparent);
+    }
+  }
+
+  > [role="group"] {
+    outline: 2px solid;
+    transform: translateZ(var(--rolling-wheel-lift, 1lh));
+
+    > * {
+      outline: 1px dashed color-mix(in srgb, currentColor 40%, transparent);
+    }
   }
 }
 
