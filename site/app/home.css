@@ -382,6 +382,62 @@ dialog {
   border-radius: 20px;
   padding: clamp(16px, 4vw, 28px);
 }
+.preview {
+  position: relative;
+}
+.expand {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border-radius: 16px;
+  cursor: zoom-in;
+}
+.expand:before,
+.expand:after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.expand:after {
+  background: var(--foreground);
+  mask: url("lucide-static/icons/expand.svg") center/16px no-repeat;
+}
+.demo .expand:before,
+.demo .expand:after {
+  top: -14px;
+  right: -10px;
+}
+.expand:hover {
+  outline: 2px solid var(--primary);
+}
+dialog .controls {
+  margin-top: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+@media (max-width: 480px) {
+  dialog .controls button {
+    padding-inline: 6px;
+  }
+  dialog .random:before {
+    display: none;
+  }
+  dialog .example {
+    min-height: 42vw;
+  }
+}
+dialog .diagram {
+  margin-top: 20px;
+}
+dialog label {
+  justify-content: space-between;
+}
 dialog::backdrop {
   background: var(--shade);
   backdrop-filter: blur(7px);
