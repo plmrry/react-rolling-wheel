@@ -2,6 +2,7 @@
 import React from "react";
 import { RollingNumber, RollingWheel } from "react-rolling-wheel";
 import dynamic from "next/dynamic";
+import { ExampleDialog } from "#/app/example-dialog";
 const LinkedWheel = dynamic(() => import("#/app/linked-wheel"));
 const start = 123987;
 const examples = ["Digits", "Words", "Linked"] as const;
@@ -117,48 +118,97 @@ function Examples({
 }
 export function Odometer() {
   const [value, setValue] = React.useState(start);
-  return (
-    <section aria-label="Odometer demo" className="demo">
-      <div className="housing">
-        <RollingNumber
-          ariaMode="status"
-          className="odometer"
-          digits={6}
-          value={value}
-        />
-      </div>
-      <div className="controls">
-        {[-1, 1, 25].map((step) => (
-          <button
-            disabled={value + step < 0 || value + step > 999999}
-            key={step}
-            onClick={() => setValue(value + step)}
-            type="button"
-          >
-            {step < 0 ? "−" : "+"}
-            {Math.abs(step)}
-          </button>
-        ))}
+  const controls = (
+    <div className="controls">
+      {[-1, 1, 25].map((step) => (
         <button
-          className="random"
-          onClick={() => setValue(Math.floor(Math.random() * 1000000))}
+          disabled={value + step < 0 || value + step > 999999}
+          key={step}
+          onClick={() => setValue(value + step)}
           type="button"
         >
-          Random
+          {step < 0 ? "−" : "+"}
+          {Math.abs(step)}
         </button>
-        <button
-          aria-label="Reset counter"
-          className="reset"
-          onClick={() => setValue(start)}
-          type="button"
-        />
-      </div>
+      ))}
+      <button
+        className="random"
+        onClick={() => setValue(Math.floor(Math.random() * 1000000))}
+        type="button"
+      >
+        Random
+      </button>
+      <button
+        aria-label="Reset counter"
+        className="reset"
+        onClick={() => setValue(start)}
+        type="button"
+      />
+    </div>
+  );
+  return (
+    <section aria-label="Odometer demo" className="demo">
+      <ExampleDialog
+        preview={
+          <div className="housing">
+            <RollingNumber
+              ariaMode="status"
+              className="odometer"
+              digits={6}
+              value={value}
+            />
+          </div>
+        }
+        title="Odometer"
+      >
+        <div className="example">
+          <RollingNumber
+            aria-label="Counter"
+            className="odometer"
+            digits={6}
+            onValueChange={setValue}
+            scrollable
+            value={value}
+          />
+        </div>
+        {controls}
+        <p>Swipe any digit to change the counter.</p>
+      </ExampleDialog>
+      {controls}
       <Examples change={setValue} value={value} />
     </section>
   );
 }
 export function Mechanics() {
   const [spread, setSpread] = React.useState(78);
+  const separation = (
+    <label>
+      Separation
+      <input
+        max={100}
+        min={0}
+        onChange={(e) => setSpread(e.target.valueAsNumber)}
+        type="range"
+        value={spread}
+      />
+    </label>
+  );
+  const diagram = (
+    <div
+      aria-hidden="true"
+      className="diagram"
+      style={{ "--spread": spread / 100 } as React.CSSProperties}
+    >
+      <div className="assembly">
+        <RollingWheel ariaMode="decorative" index={3}>
+          {Array.from("0123456789", (digit) => (
+            <span key={digit}>{digit}</span>
+          ))}
+        </RollingWheel>
+        <div className="sheet" />
+      </div>
+    </div>
+  );
   return (
     <section className="explainer">
       <div>
@@ -167,31 +217,12 @@ export function Mechanics() {
           Each digit sits on a face of a 3D cylinder. A transparent scroll layer
           turns the wheel beneath it using a CSS scroll timeline.
         </p>
-        <label>
-          Separation
-          <input
-            max={100}
-            min={0}
-            onChange={(e) => setSpread(e.target.valueAsNumber)}
-            type="range"
-            value={spread}
-          />
-        </label>
+        {separation}
       </div>
-      <div
-        aria-hidden="true"
-        className="diagram"
-        style={{ "--spread": spread / 100 } as React.CSSProperties}
-      >
-        <div className="assembly">
-          <RollingWheel ariaMode="decorative" index={3}>
-            {Array.from("0123456789", (digit) => (
-              <span key={digit}>{digit}</span>
-            ))}
-          </RollingWheel>
-          <div className="sheet" />
-        </div>
-      </div>
+      <ExampleDialog preview={diagram} title="Exploded view">
+        {diagram}
+        {separation}
+      </ExampleDialog>
     </section>
   );
 }
