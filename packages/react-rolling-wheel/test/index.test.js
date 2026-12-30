@@ -119,3 +119,20 @@ void test("numbers use their value for status and dateTime for time", () => {
     />12:00<\/time>/,
   );
 });
+
+void test("a scrollable wheel lies under a named scroller", () => {
+  const faces = ["Oak", "Maple", "Birch"].map((tree) =>
+    React.createElement("span", { key: tree }, tree),
+  );
+  const html = render(
+    RollingWheel,
+    { "aria-label": "Tree", className: "a", scrollable: true },
+    faces,
+  );
+  assert.match(html, /^<rolling-scroller class="a" style="--rows:63">/);
+  assert.match(html, /<rolling-wheel data-index="0"><span>Oak<\/span>/);
+  assert.match(html, /<div aria-label="Tree" role="group" tabindex="0">/);
+  assert.equal(html.match(/<span( data-start="true")?><\/span>/g)?.length, 63);
+  assert.equal(html.match(/data-start/g)?.length, 1);
+  assert.doesNotMatch(html, /scrollable/);
+});

@@ -1,4 +1,5 @@
 import type React from "react";
+import { Scroller } from "./scroller.tsx";
 
 export type RollingElement = React.DetailedHTMLProps<
   {
@@ -14,6 +15,7 @@ declare module "react" {
   namespace JSX {
     interface IntrinsicElements {
       "rolling-number": RollingElement;
+      "rolling-scroller": RollingElement;
       "rolling-wheel": RollingElement;
     }
   }
@@ -126,11 +128,25 @@ function Display(props: {
 /**
  * Rolls through its children, or to the one at `index` if you pass it.
  * With an `aria-label`, screen readers get that in place of every face.
+ * With `scrollable`, an invisible endless scroller on top turns it instead.
  */
 export function RollingWheel(
-  props: { index?: number } & Mode<true> & Omit<RollingElement, "role">,
+  props: (
+    | {
+        "aria-label": string;
+        ariaMode?: undefined;
+        index?: undefined;
+        role?: undefined;
+        scrollable: true;
+      }
+    | ({ index?: number; scrollable?: false } & Mode<true>)
+  ) &
+    Omit<RollingElement, "role">,
 ) {
-  const { children, index, style, ...attributes } = props;
+  const { scrollable, ...rest } = props;
+  if (scrollable) return <Scroller {...rest} />;
+
+  const { children, index, style, ...attributes } = rest;
   return (
     <Display
       attributes={{
