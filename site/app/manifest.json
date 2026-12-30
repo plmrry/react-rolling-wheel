@@ -3,7 +3,7 @@
   "short_name": "Rolling Wheel",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#ffc61a",
-  "background_color": "#ffc61a",
+  "theme_color": "#101113",
+  "background_color": "#101113",
   "icons": [{ "src": "/apple-icon", "type": "image/png", "sizes": "180x180" }]
 }
