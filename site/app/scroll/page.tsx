@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { RollingWheel } from "react-rolling-wheel";
 import { Geist_Mono } from "next/font/google";
 
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
@@ -16,6 +17,7 @@ type ScrollElement = HTMLDivElement & {
 
 const peak = 50;
 const cycle = peak * 2;
+const faces = 10;
 const numbers = Array.from({ length: cycle * 2 + 1 }, (_, index) =>
   Math.abs(peak - (index % cycle)),
 );
@@ -52,13 +54,13 @@ function ObjectIndex() {
   return (
     <div
       aria-label="Scroll through numbers from 50 to 0 and back"
-      className="size-[min(90vw,78dvh,35rem)] overflow-y-auto overscroll-contain rounded-3xl border border-foreground/15 bg-card text-primary shadow-2xl outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-primary"
+      className="size-[min(90vw,50dvh,35rem)] overflow-y-auto overscroll-contain rounded-3xl border border-foreground/15 bg-card shadow-2xl outline-none [scroll-timeline:--numbers] [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-primary landscape:size-[min(62vw,78dvh,35rem)]"
       ref={list}
       role="list"
     >
       {numbers.map((number, index) => (
         <div
-          className="grid size-full place-items-center text-[min(22vw,19dvh,8.5rem)] font-medium tracking-tight tabular-nums data-[initial=true]:[scroll-initial-target:nearest]"
+          className="grid size-full place-items-center data-[initial=true]:[scroll-initial-target:nearest]"
           data-initial={index === cycle}
           key={index}
           role="listitem"
@@ -72,6 +74,17 @@ function ObjectIndex() {
   );
 }
 
+/** Shows the same numbers as the list, turned by the list's scroll position. */
+function NumberWheel() {
+  return (
+    <RollingWheel ariaMode="decorative" className="number-wheel" index={cycle}>
+      {Array.from({ length: faces }, (_, face) => (
+        <span key={face} />
+      ))}
+    </RollingWheel>
+  );
+}
+
 export default function Page() {
   return (
     <div className={mono.variable}>
@@ -80,9 +93,37 @@ export default function Page() {
           0%, 100% { scale: 0.92; }
           42%, 58% { scale: 1; }
         }
+
+        @keyframes number-wheel {
+          from { --rolling-wheel-index: 0; }
+          to { --rolling-wheel-index: ${numbers.length - 1}; }
+        }
+
+        .number-wheel {
+          --rolling-wheel-duration: 0s;
+          --rolling-wheel-view: 2.4;
+          width: 2ch;
+          animation: number-wheel linear both;
+          animation-timeline: --numbers;
+        }
+
+        /* Each face takes a new number while it is out of sight at the back. */
+        .number-wheel > * {
+          --face: calc(sibling-index() - 1);
+          --row: calc(
+            var(--face) +
+              round((var(--rolling-wheel-index) - var(--face)) / ${faces}) * ${faces}
+          );
+          counter-reset: number calc(abs(${peak} - mod(var(--row), ${cycle})));
+        }
+
+        .number-wheel > *::before {
+          content: counter(number);
+        }
       `}</style>
-      <main className="grid h-dvh place-items-center bg-background font-mono antialiased [--background:#090a0b] [--card:#121416] [--primary:#80f5db]">
+      <main className="flex h-dvh flex-col items-center justify-center gap-[min(6vw,4rem)] bg-background font-mono text-[min(22vw,19dvh,8.5rem)] leading-tight font-medium tracking-tight text-primary tabular-nums antialiased [timeline-scope:--numbers] landscape:flex-row [--background:#090a0b] [--card:#121416] [--primary:#80f5db]">
         <ObjectIndex />
+        <NumberWheel />
       </main>
     </div>
   );
