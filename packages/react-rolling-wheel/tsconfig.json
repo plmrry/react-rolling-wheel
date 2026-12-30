@@ -2,6 +2,8 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "declaration": true,
+    // A build record that outlives dist, as in a CI cache, stops tsc writing it.
+    "incremental": false,
     "jsx": "react-jsx",
     "lib": ["ES2023", "DOM"],
     "module": "NodeNext",
@@ -13,6 +15,7 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "ES2022",
+    "tsBuildInfoFile": null,
     "types": []
   },
   "exclude": [".archive", "$archive-*", "dist", "node_modules", "test"],
