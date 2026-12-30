@@ -54,13 +54,13 @@ function ObjectIndex() {
   return (
     <div
       aria-label="Scroll through numbers from 50 to 0 and back"
-      className="size-[min(90vw,50dvh,35rem)] overflow-y-auto overscroll-contain rounded-3xl border border-foreground/15 bg-card shadow-2xl outline-none [scroll-timeline:--numbers] [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-primary landscape:size-[min(62vw,78dvh,35rem)]"
+      className="size-[min(90vw,50dvh,35rem)] snap-y snap-proximity overflow-y-auto overscroll-contain rounded-3xl border border-foreground/15 bg-card shadow-2xl outline-none [scroll-timeline:--numbers] [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-primary landscape:size-[min(62vw,78dvh,35rem)]"
       ref={list}
       role="list"
     >
       {numbers.map((number, index) => (
         <div
-          className="grid size-full place-items-center data-[initial=true]:[scroll-initial-target:nearest]"
+          className="grid size-full snap-center place-items-center data-[initial=true]:[scroll-initial-target:nearest]"
           data-initial={index === cycle}
           key={index}
           role="listitem"
