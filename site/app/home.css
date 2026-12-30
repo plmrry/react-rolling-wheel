@@ -243,6 +243,7 @@ input {
   max-width: 224px;
 }
 .diagram {
+  position: relative;
   display: grid;
   place-items: center;
   background: radial-gradient(circle, var(--line) 1px, transparent 1.2px)
@@ -254,15 +255,36 @@ input {
   font: 600 min(11vw, 50px)/1.18 var(--font-display);
 }
 .assembly {
+  display: grid;
+}
+.assembly > * {
+  grid-area: 1 / 1;
+}
+.assembly rolling-scroller {
+  display: grid;
+  --rolling-wheel-view: 4;
+}
+.assembly rolling-scroller > :last-child {
+  position: absolute;
+  inset: 0;
+  margin-block: auto;
+  z-index: 1;
+}
+.sheet-frame {
   position: relative;
+  pointer-events: none;
+}
+.sheet-frame,
+.diagram rolling-wheel {
   transform-style: preserve-3d;
   transform: perspective(16em) translateX(calc(var(--spread) * 0.65em))
     rotateX(-17deg) rotateY(calc(var(--spread) * -65deg));
   transform-origin: center center -1.54lh;
 }
-.diagram rolling-wheel {
+.diagram rolling-scroller > rolling-wheel {
+  --rolling-wheel-index: calc(var(--rolling-wheel-scroll) + 3);
   --rolling-wheel-mask: none;
-  --rolling-wheel-view: 1;
+  height: 1lh;
   perspective: none;
   overflow: visible;
   transform-style: preserve-3d;
@@ -412,6 +434,12 @@ dialog {
 .demo .expand:after {
   top: -14px;
   right: -10px;
+}
+.explainer .expand {
+  inset: 0 0 auto auto;
+  width: 52px;
+  height: 52px;
+  z-index: 2;
 }
 .expand:hover {
   outline: 2px solid var(--primary);

@@ -195,17 +195,18 @@ export function Mechanics() {
   );
   const diagram = (
     <div
-      aria-hidden="true"
       className="diagram"
       style={{ "--spread": spread / 100 } as React.CSSProperties}
     >
       <div className="assembly">
-        <RollingWheel ariaMode="decorative" index={3}>
+        <RollingWheel aria-label="Exploded digit wheel" scrollable>
           {Array.from("0123456789", (digit) => (
             <span key={digit}>{digit}</span>
           ))}
         </RollingWheel>
-        <div className="sheet" />
+        <div className="sheet-frame">
+          <div className="sheet" />
+        </div>
       </div>
     </div>
   );
@@ -214,8 +215,9 @@ export function Mechanics() {
       <div>
         <h2>Exploded view</h2>
         <p>
-          Each digit sits on a face of a 3D cylinder. A transparent scroll layer
-          turns the wheel beneath it using a CSS scroll timeline.
+          Scroll or swipe the diagram to spin the wheel. Each digit sits on a
+          face of a 3D cylinder. A transparent scroll layer turns the wheel
+          beneath it using a CSS scroll timeline.
         </p>
         {separation}
       </div>
