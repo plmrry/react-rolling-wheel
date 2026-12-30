@@ -1,67 +1,10 @@
 "use client";
-
 import React from "react";
 import { RollingNumber, RollingWheel } from "react-rolling-wheel";
-
-const initialMiles = 123_987;
-const maxMiles = 999_999;
-
-export function Odometer() {
-  const [miles, setMiles] = React.useState(initialMiles);
-  const [exposed, setExposed] = React.useState(false);
-  return (
-    <>
-      <div className="housing">
-        <RollingNumber
-          aria-label="Miles"
-          className="odometer"
-          data-exposed={exposed}
-          digits={6}
-          onValueChange={setMiles}
-          scrollable
-          value={miles}
-        />
-      </div>
-      <p className="hint">Scroll or swipe any digit.</p>
-      <p className="sr-only" role="status">
-        {miles.toLocaleString("en-US")} miles
-      </p>
-      <div className="controls">
-        {[-1, 1, 25, 1234].map((step) => (
-          <button
-            disabled={miles + step < 0 || miles + step > maxMiles}
-            key={step}
-            onClick={() => setMiles((current) => current + step)}
-            type="button"
-          >
-            {step > 0 ? "+" : "−"}
-            {Math.abs(step).toLocaleString("en-US")}
-          </button>
-        ))}
-        <button
-          className="reset"
-          onClick={() => {
-            setMiles(initialMiles);
-            setExposed(false);
-          }}
-          type="button"
-        >
-          Reset
-        </button>
-        <button
-          aria-pressed={exposed}
-          className="inspect"
-          onClick={() => setExposed(!exposed)}
-          type="button"
-        >
-          Look inside
-        </button>
-      </div>
-    </>
-  );
-}
-export type Odometer = typeof Odometer;
-
+import dynamic from "next/dynamic";
+const LinkedWheel = dynamic(() => import("#/app/linked-wheel"));
+const start = 123987;
+const examples = ["Digits", "Words", "Linked"] as const;
 const trees = [
   "Oak",
   "Maple",
@@ -77,60 +20,178 @@ const trees = [
   "Juniper",
 ];
 
-/** A scrollable wheel, turned sideways to show the scroller in front. */
-export function Mechanics() {
-  const [exposed, setExposed] = React.useState(true);
-  const [turn, setTurn] = React.useState(-50);
+function Examples({
+  change,
+  value,
+}: {
+  change: (n: number) => void;
+  value: number;
+}) {
+  const dialog = React.useRef<HTMLDialogElement>(null);
+  const [mode, setMode] = React.useState<(typeof examples)[number] | null>(
+    null,
+  );
+  React.useEffect(() => {
+    if (window.location.hash === "#scroll") {
+      dialog.current?.showModal();
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search,
+      );
+    }
+  }, []);
   return (
-    <div className="mechanics">
-      <div className="stage">
-        <RollingWheel
-          aria-label="Scroll to turn the wheel"
-          data-exposed={exposed}
-          scrollable
-          style={
-            { "--rolling-wheel-turn": `${turn}deg` } as React.CSSProperties
-          }
-        >
-          {Array.from("0123456789", (digit) => (
-            <span key={digit}>{digit}</span>
+    <>
+      <button
+        aria-haspopup="dialog"
+        className="launch"
+        onClick={() => {
+          dialog.current?.showModal();
+          setMode("Digits");
+        }}
+        type="button"
+      >
+        Scroll examples
+      </button>
+      <dialog
+        aria-labelledby="examples-title"
+        onToggle={(event) => {
+          if (event.newState === "open")
+            setMode((current) => current ?? "Linked");
+          else setMode(null);
+        }}
+        ref={dialog}
+      >
+        <div className="dialog-head">
+          <h2 id="examples-title">Scroll examples</h2>
+          <button
+            aria-label="Close examples"
+            className="close"
+            onClick={() => dialog.current?.close()}
+            type="button"
+          />
+        </div>
+        <div className="modes">
+          {examples.map((name) => (
+            <button
+              aria-pressed={name === mode}
+              key={name}
+              onClick={() => setMode(name)}
+              type="button"
+            >
+              {name}
+            </button>
           ))}
-        </RollingWheel>
+        </div>
+        <div className="example">
+          {mode === "Digits" && (
+            <RollingNumber
+              aria-label="Counter"
+              className="odometer"
+              digits={6}
+              onValueChange={change}
+              scrollable
+              value={value}
+            />
+          )}
+          {mode === "Words" && (
+            <RollingWheel aria-label="Tree" className="words" scrollable>
+              {trees.map((tree) => (
+                <span key={tree}>{tree}</span>
+              ))}
+            </RollingWheel>
+          )}
+          {mode === "Linked" && <LinkedWheel />}
+        </div>
+        <p>
+          {mode === "Digits"
+            ? "Swipe any digit to change the counter."
+            : mode === "Words"
+              ? "Swipe up or down to cycle through trees."
+              : "Scroll the left panel to turn the wheel."}
+        </p>
+      </dialog>
+    </>
+  );
+}
+export function Odometer() {
+  const [value, setValue] = React.useState(start);
+  return (
+    <section aria-label="Odometer demo" className="demo">
+      <div className="housing">
+        <RollingNumber
+          ariaMode="status"
+          className="odometer"
+          digits={6}
+          value={value}
+        />
       </div>
       <div className="controls">
+        {[-1, 1, 25].map((step) => (
+          <button
+            disabled={value + step < 0 || value + step > 999999}
+            key={step}
+            onClick={() => setValue(value + step)}
+            type="button"
+          >
+            {step < 0 ? "−" : "+"}
+            {Math.abs(step)}
+          </button>
+        ))}
         <button
-          aria-pressed={!exposed}
-          onClick={() => setExposed(!exposed)}
+          className="random"
+          onClick={() => setValue(Math.floor(Math.random() * 1000000))}
           type="button"
         >
-          Put it together
+          Random
         </button>
+        <button
+          aria-label="Reset counter"
+          className="reset"
+          onClick={() => setValue(start)}
+          type="button"
+        />
+      </div>
+      <Examples change={setValue} value={value} />
+    </section>
+  );
+}
+export function Mechanics() {
+  const [spread, setSpread] = React.useState(78);
+  return (
+    <section className="explainer">
+      <div>
+        <h2>Exploded view</h2>
+        <p>
+          Each digit sits on a face of a 3D cylinder. A transparent scroll layer
+          turns the wheel beneath it using a CSS scroll timeline.
+        </p>
         <label>
-          Turn it
+          Separation
           <input
-            disabled={!exposed}
-            max={75}
-            min={-75}
-            onChange={(event) => setTurn(event.target.valueAsNumber)}
+            max={100}
+            min={0}
+            onChange={(e) => setSpread(e.target.valueAsNumber)}
             type="range"
-            value={turn}
+            value={spread}
           />
         </label>
       </div>
-    </div>
+      <div
+        aria-hidden="true"
+        className="diagram"
+        style={{ "--spread": spread / 100 } as React.CSSProperties}
+      >
+        <div className="assembly">
+          <RollingWheel ariaMode="decorative" index={3}>
+            {Array.from("0123456789", (digit) => (
+              <span key={digit}>{digit}</span>
+            ))}
+          </RollingWheel>
+          <div className="sheet" />
+        </div>
+      </div>
+    </section>
   );
 }
-export type Mechanics = typeof Mechanics;
-
-export function Trees() {
-  return (
-    <div className="trees">
-      <RollingWheel aria-label="Tree" scrollable>
-        {trees.map((tree) => (
-          <span key={tree}>{tree}</span>
-        ))}
-      </RollingWheel>
-    </div>
-  );
-}
-export type Trees = typeof Trees;

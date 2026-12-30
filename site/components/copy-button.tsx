@@ -2,14 +2,20 @@
 
 import React from "react";
 
-export function CopyButton({ text }: { text: string }) {
+export function CopyButton({
+  label = "Copy install command",
+  text,
+}: {
+  label?: string;
+  text: string;
+}) {
   const [message, setMessage] = React.useState("");
   const timer = React.useRef<number | undefined>(undefined);
   React.useEffect(() => () => window.clearTimeout(timer.current), []);
   return (
     <>
       <button
-        aria-label="Copy install command"
+        aria-label={label}
         data-copied={message === "Copied"}
         onClick={async () => {
           try {
