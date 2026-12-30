@@ -20,7 +20,8 @@ jobs:
           node-version: 24
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
-      - run: pnpm lint
+      # Lint reads the types that the build creates.
       - run: pnpm build
+      - run: pnpm lint
       - run: pnpm test
       - run: pnpm --filter react-rolling-wheel run check:package
