@@ -1,5 +1,6 @@
 import type React from "react";
 import { ScrollableNumber, ScrollableWheel } from "./scroller.tsx";
+import "./styles.css";
 
 export type RollingElement = React.DetailedHTMLProps<
   {

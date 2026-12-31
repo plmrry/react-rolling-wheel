@@ -7,27 +7,10 @@
     ".oxlint": "oxlint --fix --fix-dangerously",
     ".sort-workspace-yaml": "pnpx yaml-sort --input pnpm-workspace.yaml",
     "build": "pnpm --recursive run build",
-    "dev": "pnpm --filter react-rolling-wheel run build && pnpm --filter site run dev",
     "format": "pnpm .oxfmt && pnpm .oxlint && pnpm .sort-workspace-yaml",
     "format:check": "oxfmt --check",
     "lint": "oxlint",
     "test": "pnpm --filter react-rolling-wheel run test"
-  },
-  "dependencies": {
-    "@comark/react": "latest",
-    "@vercel/analytics": "latest",
-    "@vercel/blob": "latest",
-    "@vercel/connect": "latest",
-    "@vercel/functions": "latest",
-    "@vercel/oidc": "latest",
-    "@vercel/sandbox": "latest",
-    "@vercel/speed-insights": "latest",
-    "ai": "latest",
-    "case-anything": "latest",
-    "d3": "latest",
-    "geist": "latest",
-    "workflow": "latest",
-    "zod": "latest"
   },
   "devDependencies": {
     "@types/d3": "latest",

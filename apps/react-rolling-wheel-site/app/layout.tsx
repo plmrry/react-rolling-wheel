@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
-import "react-rolling-wheel/styles.css";
 import "./globals.css";
 
 const barlow = Barlow({

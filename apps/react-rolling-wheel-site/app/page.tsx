@@ -107,13 +107,13 @@ export default function Page() {
       </header>
       <main>
         <Odometer />
+        <div className="copy install">
+          <code>{install}</code>
+          <CopyButton text={install} />
+        </div>
         <Mechanics />
         <section id="code">
           <h2>Code samples</h2>
-          <div className="copy install">
-            <code>{install}</code>
-            <CopyButton text={install} />
-          </div>
           {Object.entries(samples).map(([name, text]) => (
             <details key={name} open={name === "Rolling number"}>
               <summary>{name}</summary>
