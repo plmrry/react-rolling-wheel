@@ -1,4 +1,4 @@
-import { RollingNumber } from "react-rolling-wheel";
+import { RollingNumber, RollingWheel } from "react-rolling-wheel";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -38,4 +38,33 @@ void test("rejected scrolls leave the next proposal based on the controlled valu
   onScroll({ currentTarget: scroller });
   assert.deepEqual(proposals, [60, 58]);
   assert.equal(style.get("--rolling-number-value"), 59);
+});
+
+void test("a picker reports faces from its index, across the wraparound", () => {
+  const picks = [];
+  const element = RollingWheel({
+    "aria-label": "Tree",
+    "aria-valuetext": "Birch",
+    children: ["Oak", "Maple", "Birch"],
+    index: 2,
+    onIndexChange: (next) => picks.push(next),
+    scrollable: true,
+  });
+  const rows = element.type(element.props).props.children[1];
+  const { onScroll, ref } = rows.type(rows.props).props;
+  const scroller = {
+    clientHeight: 40,
+    dataset: {},
+    previousElementSibling: { childElementCount: 3 },
+    scrollHeight: 87 * 20,
+    scrollTop: 0,
+  };
+  ref(scroller);
+  scroller.scrollTop += 20;
+  onScroll({ currentTarget: scroller });
+  scroller.scrollTop -= 60;
+  onScroll({ currentTarget: scroller });
+  scroller.scrollTop -= 20;
+  onScroll({ currentTarget: scroller });
+  assert.deepEqual(picks, [0, 1]);
 });

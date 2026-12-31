@@ -243,6 +243,7 @@ input {
   max-width: 224px;
 }
 .diagram {
+  position: relative;
   display: grid;
   place-items: center;
   background: radial-gradient(circle, var(--line) 1px, transparent 1.2px)
@@ -268,7 +269,6 @@ input {
 }
 .diagram rolling-scroller > rolling-wheel {
   justify-self: center;
-  pointer-events: none;
 }
 .assembly,
 .diagram rolling-scroller > rolling-wheel {
@@ -281,14 +281,11 @@ input {
     rotateX(-17deg) rotateY(calc(var(--spread) * -65deg));
   transform-origin: center center -1.54lh;
 }
-.diagram rolling-wheel {
+.diagram rolling-scroller > rolling-wheel {
   --rolling-wheel-mask: none;
-  --rolling-wheel-view: 1;
   perspective: none;
   overflow: visible;
   transform-style: preserve-3d;
-  vertical-align: middle;
-  width: 1.9em;
 }
 .diagram rolling-wheel > * {
   background: color-mix(in srgb, var(--card) 83%, transparent);
@@ -445,6 +442,12 @@ dialog {
 .demo .expand:after {
   top: -14px;
   right: -10px;
+}
+.explainer .expand {
+  inset: 0 0 auto auto;
+  width: 52px;
+  height: 52px;
+  z-index: 2;
 }
 .expand:hover {
   outline: 2px solid var(--primary);

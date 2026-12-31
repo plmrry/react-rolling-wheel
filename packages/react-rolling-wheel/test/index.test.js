@@ -146,6 +146,33 @@ void test("a scrollable wheel lies under a named scroller", () => {
   assert.doesNotMatch(html, /scrollable|onIndexChange/);
 });
 
+void test("a scrollable wheel with an index is a spin button", () => {
+  const picker = (index) =>
+    render(
+      RollingWheel,
+      {
+        "aria-label": "Tree",
+        "aria-valuetext": "Birch",
+        index,
+        onIndexChange() {},
+        scrollable: true,
+      },
+      ["Oak", "Maple", "Birch"].map((tree) =>
+        React.createElement("span", { key: tree }, tree),
+      ),
+    );
+  assert.match(
+    picker(2),
+    /^<rolling-scroller data-index="2" style="--rolling-wheel-base:2;--rows:87"><rolling-wheel aria-hidden="true"/,
+  );
+  assert.match(
+    picker(2),
+    /<div role="spinbutton" aria-label="Tree" aria-valuemax="2" aria-valuemin="0" aria-valuenow="2" aria-valuetext="Birch"/,
+  );
+  assert.match(picker(5), /aria-valuenow="2"/);
+  assert.match(picker(-1), /aria-valuenow="2"/);
+});
+
 void test("each digit of a scrollable number is a spin button", () => {
   const html = render(RollingNumber, {
     "aria-label": "Miles",

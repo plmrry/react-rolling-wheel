@@ -20,14 +20,14 @@
   initial-value: 0;
 }
 
-/* The same for a scroller, and for the digit that a scroller starts from. */
+/* The same for a scroller, and for the face that a scroller turns from. */
 @property --rolling-wheel-scroll {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
 }
 
-@property --rolling-wheel-digit {
+@property --rolling-wheel-base {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
@@ -253,19 +253,23 @@ rolling-number > rolling-wheel {
   );
 }
 
-/*
- * A scrollable digit adds the part of a row it has been scrolled to its place
- * in the number. The number itself moves on as each row passes the middle.
- */
+/* A scrollable digit turns from its place in the number. */
 rolling-number > rolling-scroller {
-  --rolling-wheel-digit: round(
+  --rolling-wheel-base: round(
     down,
     var(--rolling-number-value) / pow(10, sibling-count() - sibling-index())
   );
+}
 
+/*
+ * A digit, or a wheel with an index, adds the part of a row that it has been
+ * scrolled. Its base moves on as each row passes the middle.
+ */
+rolling-number > rolling-scroller,
+rolling-scroller[data-index] {
   > rolling-wheel {
     --rolling-wheel-index: calc(
-      var(--rolling-wheel-digit) + var(--rolling-wheel-scroll) -
+      var(--rolling-wheel-base) + var(--rolling-wheel-scroll) -
         round(var(--rolling-wheel-scroll))
     );
   }
@@ -276,8 +280,8 @@ rolling-number > rolling-scroller {
 }
 
 /*
- * Roll to a new value, but follow a scroll directly. The digits after a
- * scrolled one only gain whole turns, so they stay still.
+ * Roll to a new value or index, but follow a scroll directly. The digits after
+ * a scrolled one only gain whole turns, so they stay still.
  */
 @media (prefers-reduced-motion: no-preference) {
   rolling-number
@@ -285,6 +289,9 @@ rolling-number > rolling-scroller {
       :has(> [data-scrolling]),
       :has(> [data-scrolling]) ~ rolling-scroller
     )
+    > rolling-wheel
+    > *,
+  rolling-scroller[data-index]:not(:has(> [data-scrolling]))
     > rolling-wheel
     > * {
     transition: transform var(--rolling-wheel-duration, 1s)

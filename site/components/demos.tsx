@@ -29,6 +29,7 @@ function Examples({
   value: number;
 }) {
   const dialog = React.useRef<HTMLDialogElement>(null);
+  const [tree, setTree] = React.useState(3);
   const [mode, setMode] = React.useState<(typeof examples)[number] | null>(
     null,
   );
@@ -83,9 +84,16 @@ function Examples({
             />
           )}
           {mode === "Words" && (
-            <RollingWheel aria-label="Tree" className="words" scrollable>
-              {trees.map((tree) => (
-                <span key={tree}>{tree}</span>
+            <RollingWheel
+              aria-label="Tree"
+              aria-valuetext={trees[tree]}
+              className="words"
+              index={tree}
+              onIndexChange={setTree}
+              scrollable
+            >
+              {trees.map((name) => (
+                <span key={name}>{name}</span>
               ))}
             </RollingWheel>
           )}
@@ -95,7 +103,7 @@ function Examples({
           {mode === "Digits"
             ? "Swipe any digit to change the counter."
             : mode === "Words"
-              ? "Swipe up or down to cycle through trees."
+              ? `Swipe up or down to pick a tree. You picked ${trees[tree]}.`
               : "Scroll the left panel to turn the wheel."}
         </p>
       </dialog>
@@ -188,21 +196,22 @@ function DigitSheet({ digit }: { digit: number }) {
   );
 }
 
-function ScrollableCylinder({
-  digit,
-  onChange,
-}: {
+function ScrollableCylinder(props: {
   digit: number;
   onChange: (digit: number) => void;
 }) {
-  const [startDigit] = React.useState(digit);
+  const [index, setIndex] = React.useState(0);
+  const startDigit = (props.digit - index + 10) % 10;
   return (
     <RollingWheel
-      aria-label={`Digit ${digit}. Scroll or use arrow keys to rotate.`}
-      onIndexChange={(index) => onChange((index + startDigit) % 10)}
+      aria-label={`Digit ${props.digit}. Scroll or use arrow keys to rotate.`}
+      onIndexChange={(next) => {
+        setIndex(next);
+        props.onChange((next + startDigit) % 10);
+      }}
       scrollable
     >
-      {faces(digit, startDigit)}
+      {faces(props.digit, startDigit)}
     </RollingWheel>
   );
 }
@@ -224,11 +233,27 @@ export function Mechanics() {
   const [digit, setDigit] = React.useState(3);
   const style = { "--spread": spread / 100 } as React.CSSProperties;
   const diagram = (
-    <div aria-hidden="true" className="diagram" style={style}>
-      <div className="assembly">
-        <RollingWheel ariaMode="decorative" index={digit}>
-          {faces(digit)}
-        </RollingWheel>
+    <div
+      className="diagram"
+      onScrollCapture={({ currentTarget, target }) => {
+        if (!(target instanceof HTMLElement)) return;
+        const rows = Number(
+          target.parentElement?.style.getPropertyValue("--rows"),
+        );
+        if (!rows || !target.scrollHeight) return;
+        const row =
+          ((target.scrollTop + target.clientHeight / 2) * rows) /
+            target.scrollHeight -
+          0.5;
+        currentTarget.style.setProperty(
+          "--offset",
+          String(Math.round(row) - row),
+        );
+      }}
+      style={style}
+    >
+      <ScrollableCylinder digit={digit} onChange={setDigit} />
+      <div aria-hidden="true" className="assembly">
         <DigitSheet digit={digit} />
       </div>
     </div>
@@ -238,36 +263,14 @@ export function Mechanics() {
       <div>
         <h2>Exploded view</h2>
         <p>
-          Each digit sits on a face of a 3D cylinder. A transparent scroll layer
-          turns the wheel beneath it using a CSS scroll timeline.
+          Scroll or swipe the diagram to spin the wheel. Each digit sits on a
+          face of a 3D cylinder. A transparent scroll layer turns the wheel
+          beneath it using a CSS scroll timeline.
         </p>
         {separation}
       </div>
       <ExampleDialog preview={diagram} title="Exploded view">
-        <div
-          className="diagram"
-          onScrollCapture={({ currentTarget, target }) => {
-            if (!(target instanceof HTMLElement)) return;
-            const rows = Number(
-              target.parentElement?.style.getPropertyValue("--rows"),
-            );
-            if (!rows || !target.scrollHeight) return;
-            const row =
-              ((target.scrollTop + target.clientHeight / 2) * rows) /
-                target.scrollHeight -
-              0.5;
-            currentTarget.style.setProperty(
-              "--offset",
-              String(Math.round(row) - row),
-            );
-          }}
-          style={style}
-        >
-          <ScrollableCylinder digit={digit} onChange={setDigit} />
-          <div aria-hidden="true" className="assembly">
-            <DigitSheet digit={digit} />
-          </div>
-        </div>
+        {diagram}
         {separation}
         <p>Scroll or swipe on the diagram to turn the wheel.</p>
       </ExampleDialog>

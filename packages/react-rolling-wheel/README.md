@@ -24,6 +24,15 @@ import "react-rolling-wheel/styles.css";
 // Turns as you scroll it
 <RollingWheel scrollable aria-label="Tree">…</RollingWheel>
 
+// A picker
+<RollingWheel
+  scrollable
+  aria-label="Tree"
+  aria-valuetext={trees[index]}
+  index={index}
+  onIndexChange={setIndex}
+>…</RollingWheel>
+
 // A wheel per digit
 <RollingNumber value={1234} digits={6} />
 ```
@@ -37,10 +46,19 @@ more, and `digits` pads it with zeros.
 Both components accept `scrollable`, with an `aria-label` to name them.
 
 ```jsx
-<RollingWheel scrollable aria-label="Tree" onIndexChange={setIndex}>
-  <span>Oak</span>
-  <span>Maple</span>
-  <span>Birch</span>
+const trees = ["Oak", "Maple", "Birch"];
+const [index, setIndex] = useState(1); // Starts at Maple
+
+<RollingWheel
+  scrollable
+  aria-label="Tree"
+  aria-valuetext={trees[index]}
+  index={index}
+  onIndexChange={setIndex}
+>
+  {trees.map((tree) => (
+    <span key={tree}>{tree}</span>
+  ))}
 </RollingWheel>
 
 <RollingNumber
@@ -58,11 +76,17 @@ arrow keys all work as they do in any scroller. It never ends, because it skips
 back by whole turns. It keeps the scroll to itself, so leave room around it for
 scrolling the page.
 
-A scrollable wheel snaps lightly to a face. Pass the faces as direct children. It
-starts at the first and takes no `index` or `ariaMode`. The optional
-`onIndexChange` callback reports the zero-based index whenever the face nearest
-the center changes during scrolling. It wraps in both directions and does not
-fire on mount.
+Pass the faces of a scrollable wheel as direct children. It takes no `ariaMode`.
+`onIndexChange` reports the zero-based index whenever the face nearest the center
+changes during scrolling. It wraps in both directions and does not fire on mount.
+
+With an `index`, the wheel is a picker. It starts at that face, rolls when you set
+another, and always settles on one. As with a number, update state synchronously
+to accept a change, or leave `index` as it is to reject it. The wheel is a spin
+button to screen readers, which read `aria-valuetext` as its value.
+
+Without an `index`, the wheel starts at the first face, turns by itself in CSS and
+snaps lightly.
 
 Every digit of a scrollable number scrolls by itself, and carries to the digits
 before it. `onValueChange` proposes a number based on the latest rendered `value`.
