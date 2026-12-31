@@ -76,7 +76,7 @@ function Rows(
   const rows = rowsFor(faces);
   const before = (rows - faces) / 2;
   const leadingSingles = (before - 1) % 3;
-  const targets = [];
+  const targets: React.ReactNode[] = [];
   for (let row = 0; row < rows;) {
     const triple = row >= leadingSingles && row + 2 < rows;
     targets.push(

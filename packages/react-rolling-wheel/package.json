@@ -1,6 +1,6 @@
 {
-  "name": "react-rolling-wheel",
-  "version": "0.1.0",
+  "name": "@react-rolling-wheel/package",
+  "version": "1.0.0",
   "description": "A 3D rolling wheel for React, in modern CSS.",
   "keywords": [
     "3d",
@@ -27,10 +27,11 @@
   ],
   "exports": {
     ".": "./src/index.tsx",
-    "./styles.css": "./src/styles.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./styles.css": "./src/styles.css"
   },
   "publishConfig": {
+    "name": "react-rolling-wheel",
     "access": "public"
   },
   "scripts": {

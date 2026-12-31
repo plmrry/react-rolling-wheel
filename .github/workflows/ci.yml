@@ -24,4 +24,4 @@ jobs:
       - run: pnpm build
       - run: pnpm lint
       - run: pnpm test
-      - run: pnpm --filter react-rolling-wheel run check:package
+      - run: pnpm --filter @react-rolling-wheel/package run check:package

@@ -1,20 +1,8 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "declaration": true,
-    "incremental": false,
-    "jsx": "react-jsx",
-    "lib": ["ES2023", "DOM"],
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "noEmit": true,
-    "rewriteRelativeImportExtensions": true,
-    "rootDir": "src",
-    "skipLibCheck": true,
-    "strict": true,
-    "target": "ES2022",
-    "tsBuildInfoFile": null,
-    "types": []
+    "moduleResolution": "nodenext",
+    "module": "NodeNext"
   },
   "exclude": [".archive", "$archive-*", "node_modules", "test"],
   "include": [

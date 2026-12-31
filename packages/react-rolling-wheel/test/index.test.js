@@ -1,5 +1,5 @@
 import React from "react";
-import { RollingNumber, RollingWheel } from "react-rolling-wheel";
+import { RollingNumber, RollingWheel } from "@react-rolling-wheel/package";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";

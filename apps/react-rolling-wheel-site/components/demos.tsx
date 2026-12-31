@@ -3,7 +3,9 @@ import React from "react";
 import { RollingNumber, RollingWheel } from "react-rolling-wheel";
 import dynamic from "next/dynamic";
 import { ExampleDialog } from "#/app/example-dialog";
+
 const LinkedWheel = dynamic(() => import("#/app/linked-wheel"));
+
 const start = 123987;
 const examples = ["Digits", "Words", "Linked"] as const;
 const trees = [
@@ -220,7 +222,7 @@ export function Mechanics() {
   const [spread, setSpread] = React.useState(78);
   const separation = (
     <label>
-      Separation
+      Rotate
       <input
         max={100}
         min={0}
