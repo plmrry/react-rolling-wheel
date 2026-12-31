@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "next build",
-    "dev": "vercel env run -- portless run next dev",
+    "dev": "portless run next dev",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit"
   },

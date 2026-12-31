@@ -6,11 +6,8 @@
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
     ".sort-workspace-yaml": "pnpx yaml-sort --input pnpm-workspace.yaml",
-    "build": "pnpm --recursive run build",
-    "format": "pnpm .oxfmt && pnpm .oxlint && pnpm .sort-workspace-yaml",
-    "format:check": "oxfmt --check",
-    "lint": "oxlint",
-    "test": "pnpm --filter react-rolling-wheel run test"
+    "dev": "turbo run dev",
+    "format": "pnpm .oxfmt && pnpm .oxlint && pnpm .sort-workspace-yaml"
   },
   "devDependencies": {
     "@types/d3": "latest",

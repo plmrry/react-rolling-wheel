@@ -2,7 +2,7 @@ import { defineConfig } from "oxlint";
 
 export default defineConfig({
   env: { browser: true, es2026: true, node: true },
-  ignorePatterns: ["**/dist/**", "**/.next/**", "/.archive/**"],
+  ignorePatterns: ["**/.next/**", "/.archive/**"],
   jsPlugins: ["eslint-plugin-perfectionist"],
   options: {
     typeAware: true,

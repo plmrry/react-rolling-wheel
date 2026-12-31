@@ -1,4 +1,5 @@
 @import "tailwindcss";
+
 @theme inline {
   --font-sans: var(--font-text), sans-serif;
   --color-background: var(--background);
@@ -6,8 +7,9 @@
   --color-primary: var(--primary);
   --color-card: var(--card);
 }
+
 :root {
-  color-scheme: dark;
+  color-scheme: only dark;
   --background: #101113;
   --foreground: #f5f5f4;
   --card: #1c1d20;
@@ -16,14 +18,7 @@
   --line: rgb(255 255 255 / 12%);
   --shade: rgb(0 0 0 / 65%);
 }
+
 body {
   color: var(--foreground);
-  -webkit-font-smoothing: antialiased;
-}
-:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-}
-html:has(dialog[open]) {
-  overflow: hidden;
 }

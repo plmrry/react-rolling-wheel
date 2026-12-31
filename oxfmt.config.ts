@@ -2,12 +2,10 @@ import { defineConfig } from "oxfmt";
 
 export default defineConfig({
   ignorePatterns: [
-    "**/dist/**",
     "**/.next/**",
-    "pnpm-lock.yaml",
-    // yaml-sort formats this one, with other quotes.
-    "pnpm-workspace.yaml",
     "/.archive/**",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
   ],
   overrides: [
     {
