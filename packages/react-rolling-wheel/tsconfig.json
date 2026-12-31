@@ -1,20 +1,21 @@
 {
-  "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "moduleResolution": "nodenext",
-    "module": "NodeNext"
+    "module": "NodeNext",
+    "moduleResolution": "nodenext"
   },
   "exclude": [".archive", "$archive-*", "node_modules", "test"],
+  "extends": "../../tsconfig.json",
   "include": [
-    "*.ts",
-    "*.mts",
-    "**/*.js",
-    "**/*.ts",
     "**/*.cjs",
     "**/*.cts",
+    "**/*.d.ts",
+    "**/*.js",
+    "**/*.jsx",
     "**/*.mjs",
     "**/*.mts",
-    "**/*.jsx",
+    "**/*.mts",
+    "**/*.ts",
+    "**/*.ts",
     "**/*.tsx",
     "src"
   ]

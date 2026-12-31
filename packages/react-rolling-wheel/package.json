@@ -27,6 +27,7 @@
   ],
   "exports": {
     ".": "./src/index.tsx",
+    "./rolling-wheel": "./src/rolling-wheel.tsx",
     "./package.json": "./package.json",
     "./styles.css": "./src/styles.css"
   },

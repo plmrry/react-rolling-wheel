@@ -1,0 +1,73 @@
+rolling-wheel-version-2 {
+  contain: strict;
+  display: block;
+  block-size: 100%;
+  inline-size: 100%;
+  outline: 2px dashed tomato;
+  overflow-y: scroll;
+  overflow-x: clip;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+/* @property --percentage {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+} */
+
+@property --rotate-x {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --translate-z {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+rolling-wheel-row {
+  display: block;
+  --translate-z: -1000px;
+  rotate: x var(--rotate-x);
+  /* translate: 0px 0px var(--translate-z); */
+  /* background-color: oklch(from tomato l c var(--rotation, 0deg)); */
+  /* translate: 0px 0px calc(var(--progress) * -1000px); */
+  /* animation-timeline: view(block 20% 20%); */
+  /* animation-timeline: view(block -100% -100%); */
+  animation-timeline: view(block);
+  animation-name: rotate;
+  animation-fill-mode: both;
+  animation-timing-function: linear;
+  /* animation-duration: 0.1ms; */
+  /* content-visibility: auto; */
+  /* contain-intrinsic-block-size: auto 30px; */
+  backface-visibility: hidden;
+}
+
+@keyframes rotate {
+  from {
+    --rotate-x: 100deg;
+    --translate-z: -1000px;
+    /* rotate: x 70deg; */
+    /* translate: 0px 0px 0px; */
+  }
+
+  50% {
+    --rotate-x: 0deg;
+    --translate-z: 0px;
+    /* rotate: x 0deg; */
+    /* rotate: x 0deg; */
+  }
+
+  to {
+    /* translate: 0px 0px 0px; */
+    /* translate: 0px 0px -100px; */
+    --rotate-x: -100deg;
+    --translate-z: -1000px;
+    /* rotate: x -70deg; */
+    /* rotate: x -90deg; */
+  }
+}
