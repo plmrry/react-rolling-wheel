@@ -8,7 +8,7 @@ import { ExampleDialog } from "./example-dialog";
 const LinkedWheel = dynamic(() => import("./linked-wheel.tsx"));
 
 const odometerClassName =
-  "gap-[0.036em] overflow-clip rounded-[0.1em] bg-[#050506] align-middle font-mono text-[min(16vw,8.2rem)] leading-[1.06] font-semibold in-[dialog]:text-[min(15vw,5.6rem)] [--rolling-wheel-view:1.95] [--rolling-wheel-mask:none] [--rolling-wheel-perspective:7em] [&_rolling-wheel]:relative [&_rolling-wheel]:w-[0.805em] [&_rolling-wheel>*]:bg-card [&_rolling-wheel>*]:text-shadow-[0_0.025em_0.04em_var(--color-shade)] [&>rolling-wheel:last-child>*]:bg-primary [&>rolling-scroller:last-child_rolling-wheel>*]:bg-primary [&>rolling-wheel:last-child>*]:text-background [&>rolling-scroller:last-child_rolling-wheel>*]:text-background [&>rolling-wheel:last-child>*]:text-shadow-none [&>rolling-scroller:last-child_rolling-wheel>*]:text-shadow-none [&_rolling-wheel]:after:pointer-events-none [&_rolling-wheel]:after:absolute [&_rolling-wheel]:after:inset-0 [&_rolling-wheel]:after:shadow-[inset_0_0_0.065em_var(--color-shade)] [&_rolling-wheel]:after:bg-[linear-gradient(#000e,#0000006b_23%,#ffffff17_45%,transparent_62%,#0008_80%,#000e)]";
+  "gap-[0.036em] overflow-clip rounded-[0.1em] bg-[#050506] align-middle font-mono text-[min(16vw,8.2rem)] leading-[1.06] font-semibold in-[dialog]:text-[min(15vw,5.6rem)] [--rolling-wheel-view:1.95] [--rolling-wheel-mask:none] [--rolling-wheel-perspective:7em] [&_rolling-wheel]:relative [&_rolling-wheel]:w-[0.805em] [&_rolling-wheel>*]:bg-card [&_rolling-wheel>*]:text-shadow-[0_0.025em_0.04em_var(--color-shade)] [&>rolling-wheel:last-child>*]:bg-primary [&>rolling-scroller:last-child_rolling-wheel>*]:bg-primary [&>rolling-buttons:last-child_rolling-wheel>*]:bg-primary [&>rolling-wheel:last-child>*]:text-background [&>rolling-scroller:last-child_rolling-wheel>*]:text-background [&>rolling-buttons:last-child_rolling-wheel>*]:text-background [&>rolling-wheel:last-child>*]:text-shadow-none [&>rolling-scroller:last-child_rolling-wheel>*]:text-shadow-none [&>rolling-buttons:last-child_rolling-wheel>*]:text-shadow-none [&_rolling-wheel]:after:pointer-events-none [&_rolling-wheel]:after:absolute [&_rolling-wheel]:after:inset-0 [&_rolling-wheel]:after:shadow-[inset_0_0_0.065em_var(--color-shade)] [&_rolling-wheel]:after:bg-[linear-gradient(#000e,#0000006b_23%,#ffffff17_45%,transparent_62%,#0008_80%,#000e)]";
 
 const start = 123987;
 const examples = ["Digits", "Words", "Linked"] as const;
@@ -192,6 +192,57 @@ export function Odometer() {
     </section>
   );
 }
+
+function Version(props: {
+  children: string;
+  title: string;
+  version: "buttons" | "scrollable";
+}) {
+  const [value, setValue] = React.useState(1987);
+  const shared = {
+    "aria-label": props.title,
+    className: `${odometerClassName} text-[min(16vw,5.5rem)]!`,
+    digits: 4,
+    onValueChange: setValue,
+    value,
+  };
+  return (
+    <div className="flex flex-col items-center gap-6 rounded-2xl bg-card/40 px-4 py-6 text-center outline outline-line">
+      <div>
+        <h3 className="text-[1.15rem] font-semibold">{props.title}</h3>
+        <p className="mbs-1.5 text-pretty text-foreground-muted">
+          {props.children}
+        </p>
+      </div>
+      <div className="grid flex-1 place-items-center">
+        {props.version === "buttons" ? (
+          <RollingNumber {...shared} buttons />
+        ) : (
+          <RollingNumber {...shared} scrollable />
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function Versions() {
+  return (
+    <section className="border-be border-line py-[clamp(36px,6vw,64px)]">
+      <h2 className="font-serif text-[clamp(1.8rem,4vw,2.25rem)] leading-[1.12] font-normal tracking-[-0.035em]">
+        Two versions
+      </h2>
+      <div className="mbs-6 grid gap-4 min-[740px]:grid-cols-2">
+        <Version title="Infinite scroll" version="scrollable">
+          Swipe or scroll any digit. It never runs out.
+        </Version>
+        <Version title="Buttons" version="buttons">
+          Press an arrow to roll its digit by one.
+        </Version>
+      </div>
+    </section>
+  );
+}
+
 function faces(digit: number, startDigit = 0) {
   return Array.from({ length: 10 }, (_, index) => {
     const number = (startDigit + index) % 10;

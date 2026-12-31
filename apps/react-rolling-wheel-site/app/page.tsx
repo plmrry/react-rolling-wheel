@@ -1,6 +1,6 @@
 import { Code } from "./code";
 import { CopyButton } from "./copy-button";
-import { Mechanics, Odometer } from "./demos";
+import { Mechanics, Odometer, Versions } from "./demos";
 
 const repo = "https://github.com/plmrry/react-rolling-wheel";
 const install = "npm install react-rolling-wheel";
@@ -22,6 +22,24 @@ const samples = {
   aria-valuemax={100}
   value={78}
 />`,
+  Buttons: `"use client";
+
+import { useState } from "react";
+import { RollingNumber } from "react-rolling-wheel";
+import "react-rolling-wheel/styles.css";
+
+export function Stepper() {
+  const [miles, setMiles] = useState(1987);
+  return (
+    <RollingNumber
+      buttons
+      aria-label="Miles"
+      digits={4}
+      value={miles}
+      onValueChange={setMiles}
+    />
+  );
+}`,
   "Cylinder geometry": `rolling-wheel > * {
   --step: calc(360deg / sibling-count());
   grid-area: 1 / 1;
@@ -120,6 +138,7 @@ export default function Page() {
           <code>{install}</code>
           <CopyButton text={install} />
         </div>
+        <Versions />
         <Mechanics />
         <section
           className="border-be border-line py-[clamp(36px,6vw,64px)]"

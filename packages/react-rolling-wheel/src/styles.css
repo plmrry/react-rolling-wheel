@@ -237,6 +237,50 @@ rolling-scroller[data-exposed]:not([data-exposed="false"]) {
   }
 }
 
+/* A button above and below a wheel, each with an arrow the way it rolls. */
+rolling-buttons {
+  display: inline-grid;
+
+  > rolling-wheel {
+    --rolling-wheel-index: var(--rolling-wheel-base);
+  }
+
+  > button {
+    appearance: none;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    display: grid;
+    min-height: 44px;
+    min-width: 24px;
+    outline-offset: -3px;
+    padding: 0;
+    place-items: center;
+    touch-action: manipulation;
+
+    &::before {
+      border: solid;
+      border-width: 2px 0 0 2px;
+      content: "";
+      height: 9px;
+      rotate: 45deg;
+      translate: 0 25%;
+      width: 9px;
+    }
+
+    &:last-child::before {
+      rotate: 225deg;
+      translate: 0 -25%;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.3;
+    }
+  }
+}
+
 rolling-number {
   direction: ltr;
   display: inline-flex;
@@ -253,8 +297,8 @@ rolling-number > rolling-wheel {
   );
 }
 
-/* A scrollable digit turns from its place in the number. */
-rolling-number > rolling-scroller {
+/* A digit with a scroller or buttons turns from its place in the number. */
+rolling-number > :is(rolling-buttons, rolling-scroller) {
   --rolling-wheel-base: round(
     down,
     var(--rolling-number-value) / pow(10, sibling-count() - sibling-index())

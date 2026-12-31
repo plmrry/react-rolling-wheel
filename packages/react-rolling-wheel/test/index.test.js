@@ -196,3 +196,50 @@ void test("each digit of a scrollable number is a spin button", () => {
   assert.equal(html.match(/data-triple/g)?.length, 90);
   assert.doesNotMatch(html, /onValueChange|scrollable/);
 });
+
+void test("a wheel with buttons rolls on past either end", () => {
+  const picks = [];
+  const element = RollingWheel({
+    "aria-label": "Tree",
+    "aria-valuetext": "Oak",
+    buttons: true,
+    children: ["Oak", "Maple", "Birch"],
+    index: 0,
+    onIndexChange: (next) => picks.push(next),
+  });
+  const buttons = element.type(element.props).props.children[1];
+  const [up, , down] = buttons.type(buttons.props).props.children;
+  up.props.onClick();
+  down.props.onClick();
+  assert.deepEqual(picks, [1, -1]);
+  const html = renderToStaticMarkup(element);
+  assert.match(html, /<span aria-label="Tree" role="status"[^>]*>Oak</);
+  assert.match(html, /--rolling-wheel-base:0/);
+  assert.doesNotMatch(html, /disabled|onIndexChange/);
+});
+
+void test("each digit with buttons adds its place, within the digits", () => {
+  const buttons = (value) =>
+    Array.from(
+      render(RollingNumber, {
+        "aria-label": "Miles",
+        buttons: true,
+        digits: 2,
+        onValueChange() {},
+        value,
+      }).matchAll(/<button aria-label="([^"]*)"([^>]*)>/g),
+      ([, label, rest]) => label + (rest.includes("disabled") ? " off" : ""),
+    );
+  assert.deepEqual(buttons(5), [
+    "Miles +10",
+    "Miles −10 off",
+    "Miles +1",
+    "Miles −1",
+  ]);
+  assert.deepEqual(buttons(99), [
+    "Miles +10 off",
+    "Miles −10",
+    "Miles +1 off",
+    "Miles −1",
+  ]);
+});

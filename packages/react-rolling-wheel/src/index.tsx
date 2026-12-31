@@ -1,4 +1,5 @@
 import type React from "react";
+import { ButtonNumber, ButtonWheel, visuallyHidden } from "./buttons.tsx";
 import { ScrollableNumber, ScrollableWheel } from "./scroller.tsx";
 // @ts-ignore
 import "./styles.css";
@@ -16,6 +17,7 @@ export type RollingElement = React.DetailedHTMLProps<
 declare module "react" {
   namespace JSX {
     interface IntrinsicElements {
+      "rolling-buttons": RollingElement;
       "rolling-number": RollingElement;
       "rolling-scroller": RollingElement;
       "rolling-wheel": RollingElement;
@@ -108,14 +110,7 @@ function Display(props: {
           hidden={attributes.hidden}
           lang={attributes.lang}
           role={ariaMode === "time" ? undefined : ariaMode}
-          style={{
-            clipPath: "inset(50%)",
-            height: 1,
-            overflow: "hidden",
-            position: "absolute",
-            whiteSpace: "nowrap",
-            width: 1,
-          }}
+          style={visuallyHidden}
         >
           {ariaMode === "time" ? name || dateTime : (valueText ?? props.value)}
         </Text>
@@ -132,12 +127,26 @@ function Display(props: {
  * With an `aria-label`, screen readers get that in place of every face.
  * With `scrollable`, an invisible endless scroller on top turns it instead,
  * and with `index` too, it is a picker that you control.
+ * With `buttons`, a button above and below roll it by a face instead.
  */
 export function RollingWheel(
   props: (
+    | {
+        "aria-label": string;
+        /** The name of the selected face, for screen readers. */
+        "aria-valuetext": string;
+        ariaMode?: undefined;
+        buttons: true;
+        index: number;
+        /** Keeps counting past either end, so the wheel rolls on. */
+        onIndexChange: (index: number) => void;
+        role?: undefined;
+        scrollable?: false;
+      }
     | ({
         "aria-label": string;
         ariaMode?: undefined;
+        buttons?: false;
         role?: undefined;
         scrollable: true;
       } & (
@@ -150,6 +159,7 @@ export function RollingWheel(
         | { index?: undefined; onIndexChange?: (index: number) => void }
       ))
     | ({
+        buttons?: false;
         index?: number;
         onIndexChange?: undefined;
         scrollable?: false;
@@ -157,10 +167,24 @@ export function RollingWheel(
   ) &
     Omit<RollingElement, "role">,
 ) {
-  const { scrollable, ...rest } = props;
-  if (scrollable) return <ScrollableWheel {...rest} />;
+  if (props.buttons) {
+    const { buttons: _, scrollable: __, ...attributes } = props;
+    return <ButtonWheel {...attributes} />;
+  }
+  if (props.scrollable) {
+    const { buttons: _, scrollable: __, ...attributes } = props;
+    return <ScrollableWheel {...attributes} />;
+  }
 
-  const { children, index, style, ...attributes } = rest;
+  const {
+    buttons: _,
+    children,
+    index,
+    onIndexChange: __,
+    scrollable: ___,
+    style,
+    ...attributes
+  } = props;
   return (
     <Display
       attributes={{
@@ -183,29 +207,38 @@ export type RollingWheel = typeof RollingWheel;
 /**
  * An odometer for whole numbers, with a wheel per digit.
  * With `scrollable`, each digit can be scrolled, and carries to the next.
+ * With `buttons`, each digit has a button above and below that do the same.
  */
 export function RollingNumber(
   props: (
-    | {
+    | ((
+        | { buttons: true; scrollable?: false }
+        | { buttons?: false; scrollable: true }
+      ) & {
         "aria-label": string;
         ariaMode?: undefined;
         onValueChange: (value: number) => void;
         role?: undefined;
-        scrollable: true;
-      }
-    | ({ onValueChange?: undefined; scrollable?: false } & Mode<false>)
+      })
+    | ({
+        buttons?: false;
+        onValueChange?: undefined;
+        scrollable?: false;
+      } & Mode<false>)
   ) & { digits?: number; value: number } & Omit<RollingElement, "role">,
 ) {
   const wheels = Math.max(
     props.digits ?? 1,
     String(Math.trunc(props.value)).length,
   );
-  if (props.scrollable) {
-    const { digits: _, scrollable: __, ...attributes } = props;
-    return <ScrollableNumber {...attributes} wheels={wheels} />;
+  if (props.buttons || props.scrollable) {
+    const { buttons, digits: _, scrollable: __, ...attributes } = props;
+    const Version = buttons ? ButtonNumber : ScrollableNumber;
+    return <Version {...attributes} wheels={wheels} />;
   }
 
   const {
+    buttons: ____,
     digits: _,
     onValueChange: __,
     scrollable: ___,
