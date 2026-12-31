@@ -6,8 +6,10 @@
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
     ".sort-workspace-yaml": "pnpx yaml-sort --input pnpm-workspace.yaml",
+    "build": "turbo run build",
     "dev": "turbo run dev",
-    "format": "pnpm .oxfmt && pnpm .oxlint && pnpm .sort-workspace-yaml"
+    "format": "pnpm .oxfmt && pnpm .oxlint && pnpm .sort-workspace-yaml",
+    "typecheck": "turbo run typecheck"
   },
   "devDependencies": {
     "@types/d3": "latest",
