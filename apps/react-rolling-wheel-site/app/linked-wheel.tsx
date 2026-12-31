@@ -2,9 +2,6 @@
 
 import React from "react";
 import { RollingWheel } from "react-rolling-wheel";
-import { Geist_Mono } from "next/font/google";
-
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 type ScrollElement = HTMLDivElement & {
   when?(
@@ -87,7 +84,7 @@ function NumberWheel() {
 
 export default function Page() {
   return (
-    <div className={mono.variable}>
+    <div>
       <style>{`
         @keyframes focus-object {
           0%, 100% { scale: 0.92; }

@@ -1,7 +1,6 @@
 import { Code } from "./code";
 import { CopyButton } from "./copy-button";
 import { Mechanics, Odometer } from "./demos";
-import "./home.css";
 
 const repo = "https://github.com/plmrry/react-rolling-wheel";
 const install = "npm install react-rolling-wheel";
@@ -95,29 +94,50 @@ export function Picker() {
 };
 export default function Page() {
   return (
-    <div className="guide">
-      <header>
-        <h1>React Rolling Wheel</h1>
-        <nav>
-          <a href="#code">Code</a>
-          <a className="external" href={repo}>
+    <div className="m-auto w-[min(100%-2.5rem,56rem)] text-foreground">
+      <header className="flex min-h-[clamp(76px,9vw,96px)] items-center justify-between border-be border-line">
+        <h1 className="flex items-center gap-[0.55rem] font-serif text-[clamp(18px,4.9vw,24px)] leading-[1.12] font-normal tracking-[-0.035em] before:h-[1.05em] before:w-[1.4em] before:-skew-x-9 before:rounded-[0.19em] before:bg-[linear-gradient(to_right,currentColor_28%,transparent_28%_36%,currentColor_36%_64%,transparent_64%_72%,currentColor_72%)] before:text-primary max-[366px]:before:hidden">
+          React Rolling Wheel
+        </h1>
+        <nav className="flex items-center gap-[clamp(0.6rem,3.6vw,2rem)]">
+          <a
+            className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-[0.15rem] text-[clamp(0.92rem,3.8vw,1rem)] font-semibold text-foreground-muted hover:text-primary"
+            href="#code"
+          >
+            Code
+          </a>
+          <a
+            className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-[0.15rem] text-[clamp(0.92rem,3.8vw,1rem)] font-semibold text-foreground-muted after:size-4 after:flex-none after:bg-current after:[mask:url(lucide-static/icons/arrow-up-right.svg)_center/contain_no-repeat] hover:text-primary"
+            href={repo}
+          >
             GitHub
           </a>
         </nav>
       </header>
       <main>
         <Odometer />
-        <div className="copy install">
+        <div className="relative my-6 flex items-center justify-between rounded-[10px] bg-card py-1.5 ps-4 pe-2 text-sm wrap-anywhere outline outline-line max-[366px]:text-[0.8rem]">
           <code>{install}</code>
           <CopyButton text={install} />
         </div>
         <Mechanics />
-        <section id="code">
-          <h2>Code samples</h2>
+        <section
+          className="border-be border-line py-[clamp(36px,6vw,64px)]"
+          id="code"
+        >
+          <h2 className="font-serif text-[clamp(1.8rem,4vw,2.25rem)] leading-[1.12] font-normal tracking-[-0.035em]">
+            Code samples
+          </h2>
           {Object.entries(samples).map(([name, text]) => (
-            <details key={name} open={name === "Rolling number"}>
-              <summary>{name}</summary>
-              <div className="copy snippet">
+            <details
+              className="group border-bs border-line"
+              key={name}
+              open={name === "Rolling number"}
+            >
+              <summary className="flex min-h-15 cursor-pointer list-none items-center justify-between text-[1.15rem] font-semibold after:size-4.5 after:flex-none after:bg-current after:[mask:url(lucide-static/icons/chevron-down.svg)_center/contain_no-repeat] group-open:after:rotate-180 hover:text-primary [&::-webkit-details-marker]:hidden">
+                {name}
+              </summary>
+              <div className="relative mbe-6 rounded-[10px] bg-card py-4.5 ps-4 pe-3 text-sm wrap-anywhere outline outline-line [&_pre]:overflow-auto [&_pre]:bg-transparent! [&_pre]:pe-10 [&_pre]:leading-[1.65] [&_pre_code]:block [&_pre_code]:min-w-max [&_pre_code]:pe-10.5 [&>button]:absolute [&>button]:inset-e-1.5 [&>button]:inset-bs-1 [&>button]:bg-card">
                 <CopyButton label={`Copy ${name} sample`} text={text} />
                 <Code
                   lang={
@@ -133,9 +153,12 @@ export default function Page() {
           ))}
         </section>
       </main>
-      <footer>
+      <footer className="flex items-center justify-between py-6 text-foreground-muted">
         MIT License
-        <a className="external" href={`${repo}#readme`}>
+        <a
+          className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-[0.15rem] text-[clamp(0.92rem,3.8vw,1rem)] font-semibold text-foreground-muted after:size-4 after:flex-none after:bg-current after:[mask:url(lucide-static/icons/arrow-up-right.svg)_center/contain_no-repeat] hover:text-primary"
+          href={`${repo}#readme`}
+        >
           Documentation
         </a>
       </footer>

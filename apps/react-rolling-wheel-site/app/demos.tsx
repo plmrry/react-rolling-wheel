@@ -7,6 +7,9 @@ import { ExampleDialog } from "./example-dialog";
 
 const LinkedWheel = dynamic(() => import("./linked-wheel.tsx"));
 
+const odometerClassName =
+  "gap-[0.036em] overflow-clip rounded-[0.1em] bg-[#050506] align-middle font-mono text-[min(16vw,8.2rem)] leading-[1.06] font-semibold in-[dialog]:text-[min(15vw,5.6rem)] [--rolling-wheel-view:1.95] [--rolling-wheel-mask:none] [--rolling-wheel-perspective:7em] [&_rolling-wheel]:relative [&_rolling-wheel]:w-[0.805em] [&_rolling-wheel>*]:bg-card [&_rolling-wheel>*]:text-shadow-[0_0.025em_0.04em_var(--color-shade)] [&>rolling-wheel:last-child>*]:bg-primary [&>rolling-scroller:last-child_rolling-wheel>*]:bg-primary [&>rolling-wheel:last-child>*]:text-background [&>rolling-scroller:last-child_rolling-wheel>*]:text-background [&>rolling-wheel:last-child>*]:text-shadow-none [&>rolling-scroller:last-child_rolling-wheel>*]:text-shadow-none [&_rolling-wheel]:after:pointer-events-none [&_rolling-wheel]:after:absolute [&_rolling-wheel]:after:inset-0 [&_rolling-wheel]:after:shadow-[inset_0_0_0.065em_var(--color-shade)] [&_rolling-wheel]:after:bg-[linear-gradient(#000e,#0000006b_23%,#ffffff17_45%,transparent_62%,#0008_80%,#000e)]";
+
 const start = 123987;
 const examples = ["Digits", "Words", "Linked"] as const;
 const trees = [
@@ -40,7 +43,7 @@ function Examples({
     <>
       <button
         aria-haspopup="dialog"
-        className="launch"
+        className="mbs-3.5 flex min-h-11 min-w-11 cursor-pointer touch-manipulation items-center justify-center gap-[0.45rem] rounded-[10px] text-[clamp(0.92rem,3.8vw,1rem)] font-normal text-foreground-muted before:size-4.5 before:flex-none before:bg-current before:[mask:url(lucide-static/icons/move-vertical.svg)_center/contain_no-repeat] after:size-4 after:flex-none after:bg-current after:[mask:url(lucide-static/icons/arrow-up-right.svg)_center/contain_no-repeat] hover:text-primary active:translate-y-px enabled:hover:brightness-124 disabled:cursor-default disabled:opacity-45"
         onClick={() => {
           dialog.current?.showModal();
           setMode("Digits");
@@ -51,22 +54,29 @@ function Examples({
       </button>
       <dialog
         aria-labelledby="examples-title"
+        className="m-auto max-h-[92dvh] w-[min(94vw,34rem)] rounded-[20px] bg-background p-[clamp(16px,4vw,28px)] text-foreground outline outline-line backdrop:bg-shade backdrop:backdrop-blur-[7px]"
         onClose={() => setMode(null)}
         ref={dialog}
       >
-        <div className="dialog-head">
-          <h2 id="examples-title">Scroll examples</h2>
+        <div className="flex items-center justify-between">
+          <h2
+            className="font-serif text-[1.6rem] leading-[1.12] font-normal tracking-[-0.035em]"
+            id="examples-title"
+          >
+            Scroll examples
+          </h2>
           <button
             aria-label="Close examples"
-            className="close"
+            className="flex min-h-11 min-w-11 cursor-pointer touch-manipulation items-center justify-center gap-[0.45rem] rounded-[10px] bg-card text-[clamp(0.92rem,3.8vw,1rem)] font-semibold text-foreground-muted shadow-[0_2px_3px_var(--color-shade)] outline outline-line before:size-4.5 before:flex-none before:bg-current before:[mask:url(lucide-static/icons/x.svg)_center/contain_no-repeat] active:translate-y-px enabled:hover:brightness-124 disabled:cursor-default disabled:opacity-45"
             onClick={() => dialog.current?.close()}
             type="button"
           />
         </div>
-        <div className="modes">
+        <div className="mbs-5 flex items-center gap-2">
           {examples.map((name) => (
             <button
               aria-pressed={name === mode}
+              className="flex min-h-11 min-w-11 flex-1 cursor-pointer touch-manipulation items-center justify-center gap-[0.45rem] rounded-[10px] bg-card px-[clamp(8px,3.4vw,22px)] text-[clamp(0.92rem,3.8vw,1rem)] font-semibold shadow-[0_2px_3px_var(--color-shade)] outline outline-line active:translate-y-px enabled:hover:brightness-124 disabled:cursor-default disabled:opacity-45 aria-pressed:bg-primary aria-pressed:text-background"
               key={name}
               onClick={() => setMode(name)}
               type="button"
@@ -75,11 +85,11 @@ function Examples({
             </button>
           ))}
         </div>
-        <div className="example">
+        <div className="mbs-4 grid min-h-55 place-items-center max-[481px]:min-h-[42vw]">
           {mode === "Digits" && (
             <RollingNumber
               aria-label="Counter"
-              className="odometer"
+              className={odometerClassName}
               digits={6}
               onValueChange={change}
               scrollable
@@ -90,7 +100,7 @@ function Examples({
             <RollingWheel
               aria-label="Tree"
               aria-valuetext={trees[tree]}
-              className="words"
+              className="text-center text-[38px] leading-[1.5] text-primary [--rolling-wheel-view:3]"
               index={tree}
               onIndexChange={setTree}
               scrollable
@@ -102,7 +112,7 @@ function Examples({
           )}
           {mode === "Linked" && <LinkedWheel />}
         </div>
-        <p>
+        <p className="mbs-3.5 max-w-[24em] text-[1.08rem] leading-[1.55] text-pretty text-foreground-muted in-[dialog]:mx-auto in-[dialog]:text-center in-[dialog]:text-base in-[dialog]:leading-[1.55]">
           {mode === "Digits"
             ? "Swipe any digit to change the counter."
             : mode === "Words"
@@ -116,9 +126,10 @@ function Examples({
 export function Odometer() {
   const [value, setValue] = React.useState(start);
   const controls = (
-    <div className="controls">
+    <div className="mbs-[clamp(28px,4vw,38px)] flex items-center gap-[clamp(6px,1.8vw,10px)] in-[dialog]:mbs-3 in-[dialog]:flex-wrap in-[dialog]:justify-center in-[dialog]:max-[481px]:[&>button]:px-1.5 max-[366px]:[&>button]:px-2">
       {[-1, 1, 25].map((step) => (
         <button
+          className="flex min-h-11 min-w-11 cursor-pointer touch-manipulation items-center justify-center gap-[0.45rem] rounded-[10px] bg-card px-[clamp(8px,3.4vw,22px)] text-[clamp(0.92rem,3.8vw,1rem)] font-semibold shadow-[0_2px_3px_var(--color-shade)] outline outline-line active:translate-y-px enabled:hover:brightness-124 disabled:cursor-default disabled:opacity-45"
           disabled={value + step < 0 || value + step > 999999}
           key={step}
           onClick={() => setValue(value + step)}
@@ -129,7 +140,7 @@ export function Odometer() {
         </button>
       ))}
       <button
-        className="random"
+        className="flex min-h-11 min-w-11 cursor-pointer touch-manipulation items-center justify-center gap-[0.45rem] rounded-[10px] bg-primary px-[clamp(8px,3.4vw,22px)] text-[clamp(0.92rem,3.8vw,1rem)] font-semibold text-background shadow-[0_2px_3px_var(--color-shade)] outline outline-line before:size-4.5 before:flex-none before:bg-current before:[mask:url(lucide-static/icons/dices.svg)_center/contain_no-repeat] active:translate-y-px enabled:hover:brightness-124 disabled:cursor-default disabled:opacity-45 in-[dialog]:max-[481px]:before:hidden max-[366px]:before:hidden"
         onClick={() => setValue(Math.floor(Math.random() * 1000000))}
         type="button"
       >
@@ -137,20 +148,23 @@ export function Odometer() {
       </button>
       <button
         aria-label="Reset counter"
-        className="reset"
+        className="flex min-h-11 min-w-11 cursor-pointer touch-manipulation items-center justify-center gap-[0.45rem] rounded-[10px] bg-card text-[clamp(0.92rem,3.8vw,1rem)] font-semibold text-foreground-muted shadow-[0_2px_3px_var(--color-shade)] outline outline-line before:size-4.5 before:flex-none before:bg-current before:[mask:url(lucide-static/icons/rotate-ccw.svg)_center/contain_no-repeat] active:translate-y-px enabled:hover:brightness-124 disabled:cursor-default disabled:opacity-45"
         onClick={() => setValue(start)}
         type="button"
       />
     </div>
   );
   return (
-    <section aria-label="Odometer demo" className="demo">
+    <section
+      aria-label="Odometer demo"
+      className="group/demo flex flex-col items-center border-be border-line pbs-[clamp(48px,7vw,76px)] pbe-[clamp(26px,4vw,48px)]"
+    >
       <ExampleDialog
         preview={
-          <div className="housing">
+          <div className="rounded-[clamp(14px,2vw,22px)] bg-[linear-gradient(#48494d,#242529_14%,#17181b_85%,#323337)] p-[clamp(8px,1.4vw,16px)] shadow-[0_12px_24px_-10px_var(--color-shade),inset_0_1px_var(--color-line)] outline outline-line">
             <RollingNumber
               ariaMode="status"
-              className="odometer"
+              className={odometerClassName}
               digits={6}
               value={value}
             />
@@ -158,10 +172,10 @@ export function Odometer() {
         }
         title="Odometer"
       >
-        <div className="example">
+        <div className="mbs-4 grid min-h-55 place-items-center max-[481px]:min-h-[42vw]">
           <RollingNumber
             aria-label="Counter"
-            className="odometer"
+            className={odometerClassName}
             digits={6}
             onValueChange={setValue}
             scrollable
@@ -169,7 +183,9 @@ export function Odometer() {
           />
         </div>
         {controls}
-        <p>Swipe any digit to change the counter.</p>
+        <p className="mbs-3.5 max-w-[24em] text-[1.08rem] leading-[1.55] text-pretty text-foreground-muted in-[dialog]:mx-auto in-[dialog]:text-center in-[dialog]:text-base in-[dialog]:leading-[1.55]">
+          Swipe any digit to change the counter.
+        </p>
       </ExampleDialog>
       {controls}
       <Examples change={setValue} value={value} />
@@ -180,7 +196,11 @@ function faces(digit: number, startDigit = 0) {
   return Array.from({ length: 10 }, (_, index) => {
     const number = (startDigit + index) % 10;
     return (
-      <span data-selected={number === digit} key={number}>
+      <span
+        className="rounded-sm border border-foreground-muted bg-card/83 text-foreground backface-visible! data-[selected=true]:border-current data-[selected=true]:bg-card data-[selected=true]:text-primary"
+        data-selected={number === digit}
+        key={number}
+      >
         {number}
       </span>
     );
@@ -189,8 +209,8 @@ function faces(digit: number, startDigit = 0) {
 
 function DigitSheet({ digit }: { digit: number }) {
   return (
-    <div className="sheet">
-      <div className="sheet-digits">
+    <div className="absolute -inset-x-[0.14em] -inset-y-[0.9lh] grid translate-z-[calc(0.06em+var(--spread)*2.25em)] items-center overflow-clip rounded-md border-[1.5px] border-primary bg-primary/12 text-primary before:h-lh before:border-y before:border-dashed before:border-primary before:bg-primary/20">
+      <div className="absolute inset-x-0 inset-bs-1/2 translate-y-[calc(-50%+var(--offset,0)*1lh)] text-center [&>span]:block [&>span]:h-lh">
         {[-2, -1, 0, 1, 2].map((offset) => (
           <span key={offset}>{(digit + offset + 10) % 10}</span>
         ))}
@@ -222,9 +242,10 @@ function ScrollableCylinder(props: {
 export function Mechanics() {
   const [spread, setSpread] = React.useState(78);
   const separation = (
-    <label>
+    <label className="mbs-4 flex flex-wrap items-center gap-5 font-semibold text-foreground in-[dialog]:justify-between">
       Rotate
       <input
+        className="h-11 max-w-56 min-w-0 flex-1 cursor-pointer accent-primary"
         max={100}
         min={0}
         onChange={(e) => setSpread(e.target.valueAsNumber)}
@@ -248,7 +269,7 @@ export function Mechanics() {
   const style = { "--spread": spread / 100 } as React.CSSProperties;
   const diagram = (
     <div
-      className="diagram"
+      className="relative grid h-[clamp(250px,65vw,310px)] place-items-center overflow-clip rounded-2xl bg-white/2 bg-[radial-gradient(circle,var(--color-line)_1px,transparent_1.2px)] bg-size-[16px_16px] bg-center font-mono text-[min(11vw,50px)] leading-[1.18] font-semibold in-[dialog]:mbs-5 in-[dialog]:h-[5lh] [&_rolling-scroller]:w-full [&_rolling-scroller]:items-center [&_rolling-scroller]:[--rolling-wheel-view:5] [&_rolling-scroller>:last-child]:snap-y [&_rolling-scroller>:last-child]:snap-mandatory [&_rolling-scroller>:last-child]:rounded-2xl [&_rolling-scroller>:last-child]:-outline-offset-3 [&_rolling-scroller>rolling-wheel]:pointer-events-none! [&_rolling-scroller>rolling-wheel]:relative! [&_rolling-scroller>rolling-wheel]:h-lh! [&_rolling-scroller>rolling-wheel]:w-[1.9em]! [&_rolling-scroller>rolling-wheel]:origin-[center_center_-1.54lh]! [&_rolling-scroller>rolling-wheel]:transform-[perspective(16em)_translateX(calc(var(--spread)*0.65em))_rotateX(-17deg)_rotateY(calc(var(--spread)*-65deg))]! [&_rolling-scroller>rolling-wheel]:justify-self-center [&_rolling-scroller>rolling-wheel]:overflow-visible! [&_rolling-scroller>rolling-wheel]:[--rolling-wheel-mask:none] [&_rolling-scroller>rolling-wheel]:perspective-none! [&_rolling-scroller>rolling-wheel]:transform-3d! [&>*]:[grid-area:1/1]"
       onScrollCapture={({ currentTarget, target }) => {
         if (!(target instanceof HTMLElement)) return;
         const rows = Number(
@@ -267,16 +288,21 @@ export function Mechanics() {
       style={style}
     >
       <ScrollableCylinder digit={digit} onChange={setDigit} />
-      <div aria-hidden="true" className="assembly">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative h-lh w-[1.9em] origin-[center_center_-1.54lh] transform-[perspective(16em)_translateX(calc(var(--spread)*0.65em))_rotateX(-17deg)_rotateY(calc(var(--spread)*-65deg))] transform-3d"
+      >
         <DigitSheet digit={digit} />
       </div>
     </div>
   );
   return (
-    <section className="explainer">
+    <section className="group/diagram grid gap-6 border-be border-line py-[clamp(36px,6vw,64px)] min-[740px]:grid-cols-[1fr_1.15fr] min-[740px]:items-center min-[740px]:gap-13.5">
       <div>
-        <h2>Exploded view</h2>
-        <p>
+        <h2 className="font-serif text-[clamp(1.8rem,4vw,2.25rem)] leading-[1.12] font-normal tracking-[-0.035em]">
+          Exploded view
+        </h2>
+        <p className="mbs-3.5 max-w-[24em] text-[1.08rem] leading-[1.55] text-pretty text-foreground-muted in-[dialog]:mx-auto in-[dialog]:text-center in-[dialog]:text-base in-[dialog]:leading-[1.55]">
           Scroll or swipe the diagram to spin the wheel. Each digit sits on a
           face of a 3D cylinder. A transparent scroll layer turns the wheel
           beneath it using a CSS scroll timeline.
@@ -286,7 +312,9 @@ export function Mechanics() {
       <ExampleDialog preview={diagram} title="Exploded view">
         {diagram}
         {separation}
-        <p>Scroll or swipe on the diagram to turn the wheel.</p>
+        <p className="mbs-3.5 max-w-[24em] text-[1.08rem] leading-[1.55] text-pretty text-foreground-muted in-[dialog]:mx-auto in-[dialog]:text-center in-[dialog]:text-base in-[dialog]:leading-[1.55]">
+          Scroll or swipe on the diagram to turn the wheel.
+        </p>
       </ExampleDialog>
     </section>
   );

@@ -1,24 +1,34 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #ffca45;
+}
+
 @theme inline {
-  --font-sans: var(--font-text), sans-serif;
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-card: var(--card);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-geist-serif);
+  --color-background: light-dark(
+    var(--color-neutral-900),
+    var(--color-neutral-900)
+  );
+  --color-foreground: light-dark(
+    var(--color-neutral-200),
+    var(--color-neutral-200)
+  );
+  --color-background-muted: light-dark(
+    oklch(from var(--color-background) calc(l - 0.1) c h),
+    oklch(from var(--color-background) calc(l - 0.1) c h)
+  );
+  --color-foreground-muted: light-dark(
+    oklch(from var(--color-foreground) calc(l - 0.1) c h),
+    oklch(from var(--color-foreground) calc(l - 0.1) c h)
+  );
+  --color-line: oklch(from var(--color-foreground) calc(l + 0.5) c h / 22%);
+  --color-shade: oklch(from var(--color-black) l c h / 65%);
+  --color-card: oklch(from var(--color-background) calc(l + 0.1) c h);
 }
 
 :root {
   color-scheme: only dark;
-  --background: #101113;
-  --foreground: #f5f5f4;
-  --card: #1c1d20;
-  --muted: #aaacb3;
-  --primary: #ffca45;
-  --line: rgb(255 255 255 / 12%);
-  --shade: rgb(0 0 0 / 65%);
-}
-
-body {
-  color: var(--foreground);
 }

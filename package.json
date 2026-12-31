@@ -7,7 +7,7 @@
     ".oxlint": "oxlint --fix --fix-dangerously",
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "format": "pnpm .oxfmt && pnpm .oxlint",
+    "format": "pnpm .oxlint && pnpm .oxfmt",
     "typecheck": "turbo run typecheck"
   },
   "devDependencies": {

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "next build",
-    "dev": "portless run next dev",
+    "dev": "portless run --name react-rolling-wheel next dev",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit"
   },
@@ -15,9 +15,10 @@
     "@shikijs/langs": "latest",
     "@shikijs/themes": "latest",
     "@vercel/config": "latest",
+    "geist": "latest",
     "lucide-static": "latest",
     "next": "canary",
-    "observable-polyfill": "^0.0.29",
+    "observable-polyfill": "latest",
     "react": "19",
     "react-dom": "19",
     "react-rolling-wheel": "workspace:@react-rolling-wheel/package@*"

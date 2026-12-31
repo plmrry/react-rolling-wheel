@@ -73,6 +73,9 @@ importers:
       '@vercel/config':
         specifier: latest
         version: 0.16.5
+      geist:
+        specifier: latest
+        version: 1.10.0(next@16.6.0-canary.41(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))
       lucide-static:
         specifier: latest
         version: 1.97.0
@@ -80,7 +83,7 @@ importers:
         specifier: canary
         version: 16.6.0-canary.41(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
       observable-polyfill:
-        specifier: ^0.0.29
+        specifier: latest
         version: 0.0.29
       react:
         specifier: '19'
@@ -1344,6 +1347,17 @@ packages:
       '@types/picomatch':
         optional: true
       picomatch:
+        optional: true
+
+  geist@1.10.0:
+    resolution: {integrity: sha512-se//HRh8eqvCv5jtWppNgmtAegg9tDHEfLJJcd7uJTDD0PLNwD3HcLQISGXzksmKGEEqSOK2mAxU3foHLI1fjQ==}
+    peerDependencies:
+      '@types/next': '*'
+      next: '>=13.2.0'
+    peerDependenciesMeta:
+      '@types/next':
+        optional: true
+      next:
         optional: true
 
   graceful-fs@4.2.12:
@@ -2675,6 +2689,10 @@ snapshots:
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
       picomatch: 4.0.7
+
+  geist@1.10.0(next@16.6.0-canary.41(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)):
+    optionalDependencies:
+      next: 16.6.0-canary.41(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
 
   graceful-fs@4.2.12: {}
 
