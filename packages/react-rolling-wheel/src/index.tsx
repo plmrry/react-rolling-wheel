@@ -128,18 +128,25 @@ function Display(props: {
 /**
  * Rolls through its children, or to the one at `index` if you pass it.
  * With an `aria-label`, screen readers get that in place of every face.
- * With `scrollable`, an invisible endless scroller on top turns it instead.
+ * With `scrollable`, an invisible endless scroller on top turns it instead,
+ * and with `index` too, it is a picker that you control.
  */
 export function RollingWheel(
   props: (
-    | {
+    | ({
         "aria-label": string;
         ariaMode?: undefined;
-        index?: undefined;
-        onIndexChange?: (index: number) => void;
         role?: undefined;
         scrollable: true;
-      }
+      } & (
+        | {
+            /** The name of the selected face, for screen readers. */
+            "aria-valuetext": string;
+            index: number;
+            onIndexChange: (index: number) => void;
+          }
+        | { index?: undefined; onIndexChange?: (index: number) => void }
+      ))
     | ({
         index?: number;
         onIndexChange?: undefined;

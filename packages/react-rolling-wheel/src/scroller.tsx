@@ -27,10 +27,14 @@ function remember(scroller: HTMLElement) {
   });
 }
 
-function center(scroller: HTMLElement | null) {
-  if (!scroller) return;
-  scroller.scrollTop = measure(scroller).start;
+function place(scroller: HTMLElement, at: number) {
+  const { row, start } = measure(scroller);
+  scroller.scrollTop = start + at * row;
   remember(scroller);
+}
+
+function center(scroller: HTMLElement | null) {
+  if (scroller) place(scroller, 0);
 }
 
 /** Past the limit, skip back by whole turns, which look the same. */
@@ -42,11 +46,12 @@ function loop(scroller: HTMLElement, limit: number) {
   }
 }
 
-/** Rows scrolled since the last call. A resize is not a scroll. */
+/** Rows scrolled since the last call. A resize is not a scroll, so stay put. */
 function advance(scroller: HTMLElement) {
   const last = places.get(scroller);
   if (last?.height !== scroller.clientHeight) {
-    center(scroller);
+    // A hidden scroller has no height, and so no row.
+    place(scroller, last?.row || 0);
     return 0;
   }
   remember(scroller);
@@ -100,35 +105,66 @@ function Rows(
 
 const rowsFor = (faces: number) => faces * (2 * Math.ceil(ROOM / faces) + 1);
 
-/** A wheel under an invisible scroller. CSS turns one with the other. */
+const wrap = (index: number, faces: number) =>
+  ((index % faces) + faces) % faces;
+
+/**
+ * A wheel under an invisible scroller. CSS turns one with the other. With an
+ * `index`, the scroller only turns the wheel from there, as a digit does.
+ */
 export function ScrollableWheel(
-  props: RollingElement & { onIndexChange?: (index: number) => void },
+  props: {
+    index?: number;
+    onIndexChange?: (index: number) => void;
+  } & RollingElement,
 ) {
   const {
     "aria-label": label,
+    "aria-valuetext": valueText,
     children,
+    index,
     onIndexChange,
     style,
     ...attributes
   } = props;
   const faces = React.Children.toArray(children).length;
   if (!faces) return null;
+  const controlled = index !== undefined;
   return (
     <rolling-scroller
       {...attributes}
-      style={{ "--rows": rowsFor(faces), ...style } as React.CSSProperties}
+      data-index={index}
+      style={
+        {
+          "--rolling-wheel-base": index,
+          "--rows": rowsFor(faces),
+          ...style,
+        } as React.CSSProperties
+      }
     >
-      <rolling-wheel data-index={0}>{children}</rolling-wheel>
+      <rolling-wheel
+        aria-hidden={controlled ? "true" : undefined}
+        data-index={0}
+      >
+        {children}
+      </rolling-wheel>
       <Rows
         aria-label={label}
+        {...(controlled && {
+          "aria-valuemax": faces - 1,
+          "aria-valuemin": 0,
+          "aria-valuenow": wrap(index, faces),
+          "aria-valuetext": valueText,
+          role: "spinbutton",
+        })}
         faces={faces}
         onScroll={({ currentTarget: scroller }) => {
+          if (controlled) scroller.dataset["scrolling"] = "";
           if (!onIndexChange) return loop(scroller, 0.75);
-          const delta = advance(scroller);
-          if (delta % faces !== 0) {
-            const row = places.get(scroller)!.row;
-            onIndexChange(((row % faces) + faces) % faces);
-          }
+          const rows = advance(scroller);
+          if (rows % faces === 0) return;
+          const from = controlled ? index + rows : places.get(scroller)!.row;
+          flushSync(() => onIndexChange(wrap(from, faces)));
         }}
       />
     </rolling-scroller>

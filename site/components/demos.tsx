@@ -29,6 +29,7 @@ function Examples({
   value: number;
 }) {
   const dialog = React.useRef<HTMLDialogElement>(null);
+  const [tree, setTree] = React.useState(3);
   const [mode, setMode] = React.useState<(typeof examples)[number] | null>(
     null,
   );
@@ -97,9 +98,16 @@ function Examples({
             />
           )}
           {mode === "Words" && (
-            <RollingWheel aria-label="Tree" className="words" scrollable>
-              {trees.map((tree) => (
-                <span key={tree}>{tree}</span>
+            <RollingWheel
+              aria-label="Tree"
+              aria-valuetext={trees[tree]}
+              className="words"
+              index={tree}
+              onIndexChange={setTree}
+              scrollable
+            >
+              {trees.map((name) => (
+                <span key={name}>{name}</span>
               ))}
             </RollingWheel>
           )}
@@ -109,7 +117,7 @@ function Examples({
           {mode === "Digits"
             ? "Swipe any digit to change the counter."
             : mode === "Words"
-              ? "Swipe up or down to cycle through trees."
+              ? `Swipe up or down to pick a tree. You picked ${trees[tree]}.`
               : "Scroll the left panel to turn the wheel."}
         </p>
       </dialog>
