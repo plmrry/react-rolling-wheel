@@ -1,12 +1,11 @@
 import { defineConfig } from "oxfmt";
 
 export default defineConfig({
-  ignorePatterns: [
-    "**/.next/**",
-    "/.archive/**",
-    "pnpm-lock.yaml",
-    "pnpm-workspace.yaml",
-  ],
+  ignorePatterns: ["**/.next/**", "/.archive/**", "pnpm-lock.yaml"],
+  options: {
+    typeAware: true,
+    typeCheck: true,
+  },
   overrides: [
     {
       excludes: ["**/*.json", "**/*.jsonc"],
@@ -23,6 +22,7 @@ export default defineConfig({
       options: { trailingComma: "all" },
     },
   ],
+  plugins: ["oxc", "typescript", "unicorn", "import"],
   printWidth: 80,
   sortImports: {
     customGroups: [
@@ -46,6 +46,9 @@ export default defineConfig({
   },
   sortPackageJson: {
     sortScripts: true,
+  },
+  sortTailwindcss: {
+    stylesheet: "./apps/react-rolling-wheel-site/app/globals.css",
   },
   tabWidth: 2,
   trailingComma: "none",

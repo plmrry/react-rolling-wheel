@@ -1,10 +1,11 @@
 "use client";
 import React from "react";
 import { RollingNumber, RollingWheel } from "react-rolling-wheel";
+import { Slider } from "@base-ui/react/slider";
 import dynamic from "next/dynamic";
-import { ExampleDialog } from "#/app/example-dialog";
+import { ExampleDialog } from "./example-dialog";
 
-const LinkedWheel = dynamic(() => import("#/app/linked-wheel"));
+const LinkedWheel = dynamic(() => import("./linked-wheel.tsx"));
 
 const start = 123987;
 const examples = ["Digits", "Words", "Linked"] as const;
@@ -230,6 +231,17 @@ export function Mechanics() {
         type="range"
         value={spread}
       />
+      <Slider.Root defaultValue={25}>
+        <Slider.Control className="flex w-56 touch-none items-center py-3 select-none">
+          <Slider.Track className="h-1 w-full bg-neutral-200 select-none dark:bg-neutral-800">
+            <Slider.Indicator className="bg-neutral-950 select-none dark:bg-white" />
+            <Slider.Thumb
+              aria-label="Volume"
+              className="size-4 border border-neutral-950 bg-white select-none has-focus-visible:outline-neutral-950 dark:border-white dark:bg-neutral-950 dark:has-focus-visible:outline-white"
+            />
+          </Slider.Track>
+        </Slider.Control>
+      </Slider.Root>
     </label>
   );
   const [digit, setDigit] = React.useState(3);

@@ -1,12 +1,18 @@
 addMissingPeerTypes: true
+
 allowedDeprecatedVersions:
-  node-domexception: '*'
+  node-domexception: "*"
+
 dangerouslyAllowAllBuilds: true
-minimumReleaseAge: 0
+
 minimumReleaseAgeStrict: false
+
+minimumReleaseAge: 0
+
 overrides:
-  '@typescript-eslint/*>typescript': '*'
-  '@vercel/*>next': '*'
+  "@typescript-eslint/*>typescript": "*"
+  "@vercel/*>next": "*"
+
 packages:
   - packages/react-rolling-wheel
   - apps/react-rolling-wheel-site

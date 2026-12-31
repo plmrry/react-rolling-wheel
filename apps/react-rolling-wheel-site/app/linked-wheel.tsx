@@ -54,7 +54,7 @@ function ObjectIndex() {
   return (
     <div
       aria-label="Scroll through numbers from 50 to 0 and back"
-      className="size-[min(54vw,25dvh,11rem)] snap-y snap-proximity overflow-y-auto overscroll-contain rounded-3xl border border-foreground/15 bg-card shadow-2xl outline-none [scroll-timeline:--numbers] [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-primary"
+      className="size-[min(54vw,25dvh,11rem)] snap-y snap-proximity scrollbar-none overflow-y-auto overscroll-contain rounded-3xl border border-foreground/15 bg-card shadow-2xl outline-none [scroll-timeline:--numbers] focus-visible:ring-2 focus-visible:ring-primary"
       ref={list}
       role="list"
     >

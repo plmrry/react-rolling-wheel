@@ -3,7 +3,7 @@ import { defineConfig } from "oxlint";
 export default defineConfig({
   env: { browser: true, es2026: true, node: true },
   ignorePatterns: ["**/.next/**", "/.archive/**"],
-  jsPlugins: ["eslint-plugin-perfectionist"],
+  jsPlugins: ["eslint-plugin-perfectionist", "oxlint-tailwindcss"],
   options: {
     typeAware: true,
     typeCheck: true,
@@ -46,5 +46,18 @@ export default defineConfig({
     "perfectionist/sort-switch-case": "warn",
     "perfectionist/sort-union-types": "warn",
     "perfectionist/sort-variable-declarations": "warn",
+    "tailwindcss/enforce-canonical": "warn",
+    "tailwindcss/enforce-logical": "warn",
+    "tailwindcss/prefer-scale-token": "warn",
+    "tailwindcss/prefer-theme-tokens": "warn",
+  },
+  settings: {
+    "better-tailwindcss": {
+      entryPoint: "./apps/react-rolling-wheel-site/app/globals.css",
+      rootFontSize: 16,
+    },
+    tailwindcss: {
+      entryPoint: "./apps/react-rolling-wheel-site/app/globals.css",
+    },
   },
 });

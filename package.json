@@ -5,10 +5,9 @@
   "scripts": {
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
-    ".sort-workspace-yaml": "pnpx yaml-sort --input pnpm-workspace.yaml",
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "format": "pnpm .oxfmt && pnpm .oxlint && pnpm .sort-workspace-yaml",
+    "format": "pnpm .oxfmt && pnpm .oxlint",
     "typecheck": "turbo run typecheck"
   },
   "devDependencies": {
@@ -21,8 +20,9 @@
     "oxlint-tailwindcss": "latest",
     "oxlint-tsgolint": "latest",
     "portless": "latest",
+    "tailwindcss": "latest",
     "ts-morph": "latest",
-    "turbo": "2.11.17",
+    "turbo": "latest",
     "typescript": "latest"
   },
   "devEngines": {
