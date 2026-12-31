@@ -308,6 +308,18 @@ input {
   border-radius: 6px;
   display: grid;
   align-items: center;
+  overflow: clip;
+  color: var(--primary);
+}
+.sheet-digits {
+  position: absolute;
+  inset: 50% 0 auto;
+  transform: translateY(calc(-50% + var(--offset, 0) * 1lh));
+  text-align: center;
+}
+.sheet-digits span {
+  display: block;
+  height: 1lh;
 }
 .sheet:before {
   content: "";
