@@ -1,310 +1,110 @@
-/*
- * Set these on a wheel, a number or anything around them:
- *
- *   --rolling-wheel-view          faces showing in the window    1.7
- *   --rolling-wheel-perspective   viewing distance               9em
- *   --rolling-wheel-mask          fade at the top and bottom
- *   --rolling-wheel-duration      a roll 1s, or a face 2s when rolling by itself
- *   --rolling-wheel-easing        easing of a roll
- *   --rolling-wheel-delay         start of the cycle             0s
- *   --rolling-wheel-turn          sideways turn when exposed     -38deg
- *   --rolling-wheel-lift          exposed gap to the scroller    1lh
- *
- * A face is as tall as the line height.
- */
-
-/* Registered so that a wheel works out its number and its faces inherit it. */
-@property --rolling-wheel-index {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
+rolling-wheel-scroller {
+  container-type: size;
+  block-size: 100%;
+  contain: layout paint style;
+  display: block;
+  inline-size: 100%;
+  overscroll-behavior: contain;
+  overflow-x: clip;
+  overflow-y: scroll;
+  scroll-snap-type: block proximity;
+  scrollbar-width: none;
+  transform-style: preserve-3d;
 }
 
-/* The same for a scroller, and for the face that a scroller turns from. */
-@property --rolling-wheel-scroll {
-  syntax: "<number>";
+@property --rotate-x {
+  syntax: "<angle>";
   inherits: true;
-  initial-value: 0;
+  initial-value: 0deg;
 }
 
-@property --rolling-wheel-base {
-  syntax: "<number>";
+@property --translate-z {
+  syntax: "<length>";
   inherits: true;
-  initial-value: 0;
+  initial-value: 0px;
 }
 
-rolling-wheel {
-  align-content: center;
-  display: inline-grid;
-  height: calc(var(--rolling-wheel-view, 1.7) * 1lh);
-  mask: var(
-    --rolling-wheel-mask,
-    linear-gradient(transparent, #000 28% 72%, transparent)
+@property --scroll-top {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --scroll-percent {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+rolling-wheel-row {
+  text-align: center;
+  inline-size: 100cqi;
+  block-size: fit-content;
+  --sibling-progress: progress(sibling-index(), 1, sibling-count());
+  --rotate-x: 80deg;
+  --translate-z: -500px;
+  background-color: oklch(
+    from red l c calc((var(--scroll-percent) / 100%) * 180deg)
   );
-  overflow: clip;
-  perspective: var(--rolling-wheel-perspective, 9em);
+  /* contain-intrinsic-block-size: auto 30px; */
+  /* content-visibility: auto; */
+  /* rotate: x var(--rotate-x); */
+  /* translate: 0px 0px var(--translate-z); */
+  /* animation-fill-mode: both;
+  animation-name: view;
+  animation-timeline: view(block);
+  animation-timing-function: linear;
+  backface-visibility: hidden; */
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  scroll-snap-align: center;
+  touch-action: none;
   user-select: none;
 }
 
-/* Each face is 1lh tall and turns around an axis one apothem behind it. */
-rolling-wheel > * {
-  --step: calc(360deg / sibling-count());
-
-  backface-visibility: hidden;
-  display: grid;
-  grid-area: 1 / 1;
-  height: 1lh;
-  place-items: center;
-  transform: rotateX(
-    calc((var(--rolling-wheel-index) - sibling-index() + 1) * var(--step))
-  );
-  transform-origin: 50% 50% calc(-0.5lh / tan(var(--step) / 2));
-  transition: transform var(--rolling-wheel-duration, 1s)
-    var(--rolling-wheel-easing, cubic-bezier(0.25, 1.2, 0.35, 1));
-  white-space: nowrap;
-}
-
-/* Without data-index, snap round a face at a time and ease in between. */
-rolling-wheel:not([data-index], rolling-number > *) > * {
-  --duration: var(--rolling-wheel-duration, 2s);
-
-  animation:
-    infinite rolling-wheel-step,
-    infinite rolling-wheel-substep;
-  animation-composition: add;
-  animation-delay: var(--rolling-wheel-delay, 0s);
-  animation-duration: calc(var(--duration) * sibling-count()), var(--duration);
-  animation-timing-function:
-    steps(sibling-count()), var(--rolling-wheel-easing, ease-in-out);
-}
-
-rolling-wheel:not([data-index], rolling-number > *):not(
-    [data-paused]:not([data-paused="false"])
-  ) {
-  timeline-trigger: --rolling-wheel-view view();
-  trigger-scope: --rolling-wheel-view;
-
-  > * {
-    animation-trigger: --rolling-wheel-view play pause;
+@keyframes view {
+  from {
+    --rotate-x: 80deg;
+    --translate-z: -500px;
+  }
+  50% {
+    --rotate-x: 0deg;
+    --translate-z: 0px;
+  }
+  to {
+    --rotate-x: -80deg;
+    --translate-z: -500px;
   }
 }
 
-/* React writes data-paused={false} as "false" when it updates an element. */
-rolling-wheel[data-paused]:not([data-paused="false"]) > * {
-  animation-play-state: paused;
-}
-
-/* Tilt each wheel about the axis of a ten-faced one, and show its back. */
-rolling-wheel[data-exposed]:not([data-exposed="false"]),
-rolling-number[data-exposed]:not([data-exposed="false"]) rolling-wheel {
-  mask: none;
-  overflow: visible;
-  perspective: none;
-  transform: perspective(var(--rolling-wheel-perspective, 9em)) rotateX(-14deg)
-    rotateY(var(--rolling-wheel-turn, -38deg));
-  transform-origin: 50% 50% calc(-0.5lh / tan(18deg));
+rolling-wheel-3d {
+  display: block;
+  box-sizing: border-box;
+  block-size: 40rem;
+  inline-size: 40rem;
+  outline: 1px dashed tomato;
   transform-style: preserve-3d;
-
-  > * {
-    backface-visibility: visible;
-    outline: 1px dashed color-mix(in srgb, currentColor 40%, transparent);
-  }
+  perspective: 1000px;
+  perspective-origin: bottom right;
+  position: relative;
+  translate: -50%;
+  --scroll-degrees: calc((var(--scroll-percent) / 100%) * 360deg);
 }
 
-/**
- * To pause on every face without hardcoding the face count, we add two
- * rotations. The substep eases forward one face in the first half of each
- * interval, then holds still. As it resets to zero, the stepped rotation
- * advances one face, so the wheel keeps its position without snapping back.
- */
-@keyframes rolling-wheel-step {
-  from {
-    rotate: x 0deg;
-  }
-  to {
-    rotate: x 360deg;
-  }
-}
+rolling-wheel-3d > * {
+  --sibling-progress: progress(sibling-index(), 1, sibling-count());
+  --foo: 10deg;
+  /* transform: rotateX(calc(var(--sibling-progress) * 360deg)) translateZ(100px)
+    rotateX(calc((var(--scroll-percent) / 100%) * 180deg)); */
 
-@keyframes rolling-wheel-substep {
-  from {
-    rotate: x 0deg;
-  }
-  50%,
-  to {
-    rotate: x var(--step);
-  }
-}
-
-/* A scrollable wheel lies under a scroller with a row for each face. */
-rolling-scroller {
-  display: inline-grid;
-  timeline-scope: --rolling-wheel-scroll;
-
-  > * {
-    grid-area: 1 / 1;
-  }
-
-  > rolling-wheel {
-    --rolling-wheel-index: var(--rolling-wheel-scroll);
-
-    animation: rolling-wheel-scroll linear both;
-    animation-timeline: --rolling-wheel-scroll;
-
-    > * {
-      transition: none;
-    }
-  }
-
-  > :last-child {
-    height: calc(var(--rolling-wheel-view, 1.7) * 1lh);
-    display: grid;
-    overflow-y: scroll;
-    overscroll-behavior: contain;
-    position: relative;
-    scroll-snap-type: y proximity;
-    scroll-timeline: --rolling-wheel-scroll;
-    scrollbar-width: none;
-
-    > * {
-      display: block;
-      height: 1lh;
-      scroll-snap-align: center;
-    }
-
-    > [data-triple] {
-      margin-block: 1lh;
-      position: relative;
-
-      &::before,
-      &::after {
-        content: "";
-        inset: -1lh 0 auto;
-        height: 1lh;
-        position: absolute;
-        scroll-snap-align: center;
-      }
-
-      &::after {
-        top: 1lh;
-      }
-    }
-
-    > [data-start] {
-      scroll-initial-target: nearest;
-    }
-  }
-}
-
-/* The index of the row in the middle of the window, at either end. */
-@keyframes rolling-wheel-scroll {
-  from {
-    --rolling-wheel-scroll: calc((var(--rolling-wheel-view, 1.7) - 1) / 2);
-  }
-  to {
-    --rolling-wheel-scroll: calc(
-      var(--rows) - (var(--rolling-wheel-view, 1.7) + 1) / 2
-    );
-  }
-}
-
-/* Turn the two together, and lift the scroller off the wheel. */
-rolling-scroller[data-exposed]:not([data-exposed="false"]) {
-  transform: perspective(var(--rolling-wheel-perspective, 9em))
-    rotateY(var(--rolling-wheel-turn, -38deg));
-  transform-origin: 50% 50% -1lh;
-  transform-style: preserve-3d;
-
-  > rolling-wheel {
-    mask: none;
-    overflow: visible;
-    perspective: none;
-    transform-style: preserve-3d;
-
-    > * {
-      backface-visibility: visible;
-      outline: 1px dashed color-mix(in srgb, currentColor 40%, transparent);
-    }
-  }
-
-  > :last-child {
-    outline: 2px solid;
-    transform: translateZ(var(--rolling-wheel-lift, 1lh));
-
-    > * {
-      outline: 1px dashed color-mix(in srgb, currentColor 40%, transparent);
-    }
-  }
-}
-
-rolling-number {
-  direction: ltr;
-  display: inline-flex;
-  font-variant-numeric: tabular-nums;
-}
-
-/*
- * Every wheel counts the whole number in its own place, so 199 to 200 carries.
- */
-rolling-number > rolling-wheel {
-  --rolling-wheel-index: round(
-    down,
-    var(--rolling-number-value) / pow(10, sibling-count() - sibling-index())
-  );
-}
-
-/* A scrollable digit turns from its place in the number. */
-rolling-number > rolling-scroller {
-  --rolling-wheel-base: round(
-    down,
-    var(--rolling-number-value) / pow(10, sibling-count() - sibling-index())
-  );
-}
-
-/*
- * A digit, or a wheel with an index, adds the part of a row that it has been
- * scrolled. Its base moves on as each row passes the middle.
- */
-rolling-number > rolling-scroller,
-rolling-scroller[data-index] {
-  > rolling-wheel {
-    --rolling-wheel-index: calc(
-      var(--rolling-wheel-base) + var(--rolling-wheel-scroll) -
-        round(var(--rolling-wheel-scroll))
-    );
-  }
-
-  > :last-child {
-    scroll-snap-type: y mandatory;
-  }
-}
-
-/*
- * Roll to a new value or index, but follow a scroll directly. The digits after
- * a scrolled one only gain whole turns, so they stay still.
- */
-@media (prefers-reduced-motion: no-preference) {
-  rolling-number
-    > rolling-scroller:not(
-      :has(> [data-scrolling]),
-      :has(> [data-scrolling]) ~ rolling-scroller
+  /* transform: rotateX(
+      calc((var(--sibling-progress) * -360deg) + calc(1deg * calc(1% * 1deg)))
     )
-    > rolling-wheel
-    > *,
-  rolling-scroller[data-index]:not(:has(> [data-scrolling]))
-    > rolling-wheel
-    > * {
-    transition: transform var(--rolling-wheel-duration, 1s)
-      var(--rolling-wheel-easing, cubic-bezier(0.25, 1.2, 0.35, 1));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  rolling-wheel > * {
-    transition: none;
-  }
-
-  rolling-wheel:not([data-index], rolling-number > *) > * {
-    animation-name: rolling-wheel-step, none;
-  }
+    translateZ(200px); */
+  transform: rotateX(var(--scroll-degrees)) translateZ(200px);
+  backface-visibility: hidden;
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
 }

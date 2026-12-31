@@ -8,8 +8,10 @@ type ReactThing = React.DetailedHTMLProps<
 declare module "react" {
   namespace JSX {
     interface IntrinsicElements {
+      "rolling-wheel": ReactThing;
+      "rolling-wheel-3d": ReactThing;
       "rolling-wheel-row": ReactThing;
-      "rolling-wheel-version-2": ReactThing;
+      "rolling-wheel-scroller": ReactThing;
     }
   }
 }

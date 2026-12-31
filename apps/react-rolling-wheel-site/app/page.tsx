@@ -2,12 +2,11 @@ import { CodeSamples } from "./code-samples";
 import { CopyButton } from "./copy-button";
 import { ExplodedView } from "./exploded-view";
 import { Odometer } from "./odometer";
-import { Test } from "./test";
 
 export default function Page() {
   return (
     <main className="@container-size">
-      <Test />
+      <Odometer />
       {/* <Odometer />
       <InstallCommand />
       <section>
