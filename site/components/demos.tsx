@@ -32,16 +32,6 @@ function Examples({
   const [mode, setMode] = React.useState<(typeof examples)[number] | null>(
     null,
   );
-  React.useEffect(() => {
-    if (window.location.hash === "#scroll") {
-      dialog.current?.showModal();
-      window.history.replaceState(
-        null,
-        "",
-        window.location.pathname + window.location.search,
-      );
-    }
-  }, []);
   return (
     <>
       <button
@@ -57,11 +47,7 @@ function Examples({
       </button>
       <dialog
         aria-labelledby="examples-title"
-        onToggle={(event) => {
-          if (event.newState === "open")
-            setMode((current) => current ?? "Linked");
-          else setMode(null);
-        }}
+        onClose={() => setMode(null)}
         ref={dialog}
       >
         <div className="dialog-head">
@@ -190,6 +176,18 @@ function faces(digit: number, startDigit = 0) {
   });
 }
 
+function DigitSheet({ digit }: { digit: number }) {
+  return (
+    <div className="sheet">
+      <div className="sheet-digits">
+        {[-2, -1, 0, 1, 2].map((offset) => (
+          <span key={offset}>{(digit + offset + 10) % 10}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ScrollableCylinder({
   digit,
   onChange,
@@ -231,7 +229,7 @@ export function Mechanics() {
         <RollingWheel ariaMode="decorative" index={digit}>
           {faces(digit)}
         </RollingWheel>
-        <div className="sheet" />
+        <DigitSheet digit={digit} />
       </div>
     </div>
   );
@@ -246,10 +244,28 @@ export function Mechanics() {
         {separation}
       </div>
       <ExampleDialog preview={diagram} title="Exploded view">
-        <div className="diagram" style={style}>
+        <div
+          className="diagram"
+          onScrollCapture={({ currentTarget, target }) => {
+            if (!(target instanceof HTMLElement)) return;
+            const rows = Number(
+              target.parentElement?.style.getPropertyValue("--rows"),
+            );
+            if (!rows || !target.scrollHeight) return;
+            const row =
+              ((target.scrollTop + target.clientHeight / 2) * rows) /
+                target.scrollHeight -
+              0.5;
+            currentTarget.style.setProperty(
+              "--offset",
+              String(Math.round(row) - row),
+            );
+          }}
+          style={style}
+        >
           <ScrollableCylinder digit={digit} onChange={setDigit} />
           <div aria-hidden="true" className="assembly">
-            <div className="sheet" />
+            <DigitSheet digit={digit} />
           </div>
         </div>
         {separation}
