@@ -7,16 +7,6 @@ export function ScrollingWheel(props: {
   "aria-label"?: string;
   children?: React.ReactNode;
   index?: number;
-  onChange?: (event: {
-    currentGroupCenter?: number;
-    currentGroupTop?: number;
-    groupHeight?: number;
-    groupsAbove?: number;
-    groupTop?: number;
-    index?: number;
-    percent?: number;
-    scrollTop?: number;
-  }) => void;
   onIndexChange?: (index: number) => void;
 }) {
   const children = React.Children.toArray(props.children);
@@ -60,24 +50,13 @@ export function ScrollingWheel(props: {
         top: scrollTop + (middle - groupsAbove) * groupHeight,
       });
     }
-    if (!props.onChange && !props.onIndexChange && props.index === undefined)
-      return;
+    if (!props.onIndexChange && props.index === undefined) return;
     const rowHeight = groupHeight / count;
     const index = Math.min(count - 1, Math.floor(offset / rowHeight));
     if (selected.current?.index !== index) {
       selected.current = { count, index };
       props.onIndexChange?.(index);
     }
-    props.onChange?.({
-      currentGroupCenter: groupTop - scrollTop + groupHeight / 2,
-      currentGroupTop: groupTop - scrollTop,
-      groupHeight,
-      groupsAbove,
-      groupTop,
-      index,
-      percent: offset / groupHeight,
-      scrollTop,
-    });
   }
 
   return (
