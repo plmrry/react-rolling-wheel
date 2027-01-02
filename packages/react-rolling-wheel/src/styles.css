@@ -12,49 +12,11 @@ rolling-wheel-scroller {
   transform-style: preserve-3d;
 }
 
-@property --rotate-x {
-  syntax: "<angle>";
-  inherits: true;
-  initial-value: 0deg;
-}
-
-@property --translate-z {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
-@property --scroll-top {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
-@property --scroll-percent {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 0%;
-}
-
 rolling-wheel-row {
   text-align: center;
   inline-size: 100cqi;
   block-size: fit-content;
   --sibling-progress: progress(sibling-index(), 1, sibling-count());
-  --rotate-x: 80deg;
-  --translate-z: -500px;
-  background-color: oklch(
-    from red l c calc((var(--scroll-percent) / 100%) * 180deg)
-  );
-  /* contain-intrinsic-block-size: auto 30px; */
-  /* content-visibility: auto; */
-  /* rotate: x var(--rotate-x); */
-  /* translate: 0px 0px var(--translate-z); */
-  /* animation-fill-mode: both;
-  animation-name: view;
-  animation-timeline: view(block);
-  animation-timing-function: linear;
-  backface-visibility: hidden; */
   display: grid;
   place-items: center;
   pointer-events: none;
@@ -76,35 +38,4 @@ rolling-wheel-row {
     --rotate-x: -80deg;
     --translate-z: -500px;
   }
-}
-
-rolling-wheel-3d {
-  display: block;
-  box-sizing: border-box;
-  block-size: 40rem;
-  inline-size: 40rem;
-  outline: 1px dashed tomato;
-  transform-style: preserve-3d;
-  perspective: 1000px;
-  perspective-origin: bottom right;
-  position: relative;
-  translate: -50%;
-  --scroll-degrees: calc((var(--scroll-percent) / 100%) * 360deg);
-}
-
-rolling-wheel-3d > * {
-  --sibling-progress: progress(sibling-index(), 1, sibling-count());
-  --foo: 10deg;
-  /* transform: rotateX(calc(var(--sibling-progress) * 360deg)) translateZ(100px)
-    rotateX(calc((var(--scroll-percent) / 100%) * 180deg)); */
-
-  /* transform: rotateX(
-      calc((var(--sibling-progress) * -360deg) + calc(1deg * calc(1% * 1deg)))
-    )
-    translateZ(200px); */
-  transform: rotateX(var(--scroll-degrees)) translateZ(200px);
-  backface-visibility: hidden;
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
 }

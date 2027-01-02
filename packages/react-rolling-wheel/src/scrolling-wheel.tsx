@@ -81,5 +81,4 @@ export function ScrollingWheel(props: {
     </>
   );
 }
-
-export function RollingNumberVersion2() {}
+export type ScrollingWheel = typeof ScrollingWheel;
