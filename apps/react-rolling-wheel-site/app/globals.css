@@ -1,6 +1,12 @@
 @import "tailwindcss";
 
 @theme {
+  --background-image-odometer-housing: linear-gradient(
+    #48494d,
+    #242529 14%,
+    #17181b 85%,
+    #323337
+  );
   --color-primary: #ffca45;
 }
 
@@ -16,19 +22,77 @@
     var(--color-neutral-200),
     var(--color-neutral-200)
   );
-  --color-background-muted: light-dark(
-    oklch(from var(--color-background) calc(l - 0.1) c h),
-    oklch(from var(--color-background) calc(l - 0.1) c h)
+  --color-background-muted: oklch(
+    from var(--color-background) calc(l - 0.1) c h
   );
-  --color-foreground-muted: light-dark(
-    oklch(from var(--color-foreground) calc(l - 0.1) c h),
-    oklch(from var(--color-foreground) calc(l - 0.1) c h)
+  --color-foreground-muted: oklch(
+    from var(--color-foreground) calc(l - 0.1) c h
   );
+  --color-background-lighter: oklch(
+    from var(--color-background) calc(l + 0.1) c h
+  );
+  --color-background-bold: oklch(from var(--color-background) 0 c h);
+  --color-foreground-bold: oklch(from var(--color-foreground) 1 c h);
   --color-line: oklch(from var(--color-foreground) calc(l + 0.5) c h / 22%);
-  --color-shade: oklch(from var(--color-black) l c h / 65%);
+  --color-shade: oklch(from var(--color-background) calc(l - 0.2) c h / 65%);
   --color-card: oklch(from var(--color-background) calc(l + 0.1) c h);
 }
 
 :root {
   color-scheme: only dark;
+}
+
+@utility rule-* {
+  rule-color: --value(--color-*);
+  rule-style: solid;
+  rule-width: 1px;
+}
+
+@utility area-* {
+  grid-area: --value(ratio);
+}
+
+/* @property --progress {
+  initial-value: 0;
+  inherits: true;
+  syntax: "<number>";
+}
+
+@keyframes progress {
+  from {
+    --progress: 0;
+  }
+  to {
+    --progress: 1;
+  }
+} */
+
+@keyframes disappear {
+  from {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0;
+  }
+  80% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }

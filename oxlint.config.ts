@@ -48,16 +48,16 @@ export default defineConfig({
     "perfectionist/sort-variable-declarations": "warn",
     "tailwindcss/enforce-canonical": "warn",
     "tailwindcss/enforce-logical": "warn",
+    "tailwindcss/no-hardcoded-colors": "warn",
+    "tailwindcss/no-unknown-classes": "warn",
+    "tailwindcss/no-unnecessary-arbitrary-value": "warn",
     "tailwindcss/prefer-scale-token": "warn",
     "tailwindcss/prefer-theme-tokens": "warn",
   },
   settings: {
-    "better-tailwindcss": {
-      entryPoint: "./apps/react-rolling-wheel-site/app/globals.css",
-      rootFontSize: 16,
-    },
     tailwindcss: {
       entryPoint: "./apps/react-rolling-wheel-site/app/globals.css",
+      rootFontSize: 16,
     },
   },
 });

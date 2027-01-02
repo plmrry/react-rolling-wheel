@@ -1,70 +1,46 @@
-import { RollingNumber, RollingWheel } from "@react-rolling-wheel/package";
+import React from "react";
 import assert from "node:assert/strict";
 import test from "node:test";
+import { ScrollingWheel } from "../test-support/scrolling-wheel.js";
 
-void test("rejected scrolls leave the next proposal based on the controlled value", () => {
-  const proposals = [];
-  const element = RollingNumber({
-    "aria-label": "Minutes",
-    onValueChange: (next) => proposals.push(next),
-    scrollable: true,
-    value: 59,
-  });
-  const number = element.type(element.props);
-  const units = number.props.children.at(-1);
-  const rows = units.props.children[1];
-  const { children, onScroll, ref } = rows.type(rows.props).props;
-  const style = new Map(Object.entries(number.props.style));
-  const scroller = {
-    childElementCount: children.length,
-    clientHeight: 40,
-    dataset: {},
-    parentElement: {
-      parentElement: {
-        style: {
-          getPropertyValue: (key) => style.get(key),
-          setProperty: (key, value) => style.set(key, value),
-        },
-      },
-    },
-    previousElementSibling: { childElementCount: 10 },
-    scrollHeight: number.props.style["--rows"] * 20,
-    scrollTop: 0,
-  };
-  ref(scroller);
-  scroller.scrollTop += 20;
-  onScroll({ currentTarget: scroller });
-  scroller.scrollTop -= 20;
-  onScroll({ currentTarget: scroller });
-  assert.deepEqual(proposals, [60, 58]);
-  assert.equal(style.get("--rolling-number-value"), 59);
-});
-
-void test("a picker reports faces from its index, across the wraparound", () => {
+void test("the controlled index wraps and recenters without changing the selected row or offset", (context) => {
+  context.mock.method(React, "useRef", (current) => ({ current }));
+  const layout = context.mock.method(React, "useLayoutEffect", () => {});
   const picks = [];
-  const element = RollingWheel({
-    "aria-label": "Tree",
-    "aria-valuetext": "Birch",
+  const { children, onScroll, ref } = ScrollingWheel({
     children: ["Oak", "Maple", "Birch"],
-    index: 2,
-    onIndexChange: (next) => picks.push(next),
-    scrollable: true,
-  });
-  const rows = element.type(element.props).props.children[1];
-  const { onScroll, ref } = rows.type(rows.props).props;
+    index: -1,
+    onIndexChange: (index) => picks.push(index),
+  }).props;
+
+  const middle = Math.floor(children.length / 2);
   const scroller = {
     clientHeight: 40,
-    dataset: {},
-    previousElementSibling: { childElementCount: 3 },
-    scrollHeight: 87 * 20,
+    scrollHeight: children.length * 60,
+    scrollTo({ behavior, top }) {
+      assert.equal(behavior, "instant");
+      this.scrollTop = top;
+    },
     scrollTop: 0,
   };
-  ref(scroller);
+  ref.current = scroller;
+  const effect = layout.mock.calls[0].arguments[0];
+  assert.ok(effect);
+  effect();
+  assert.equal(scroller.scrollTop, middle * 60 + 30);
+  onScroll({ currentTarget: scroller });
+  assert.deepEqual(picks, []);
+
   scroller.scrollTop += 20;
   onScroll({ currentTarget: scroller });
-  scroller.scrollTop -= 60;
-  onScroll({ currentTarget: scroller });
-  scroller.scrollTop -= 20;
-  onScroll({ currentTarget: scroller });
-  assert.deepEqual(picks, [0, 1]);
+  assert.deepEqual(picks, [0]);
+
+  for (const position of [7, scroller.scrollHeight - 67]) {
+    scroller.scrollTop = position;
+    onScroll({ currentTarget: scroller });
+    const offset = (position + 20) % 60;
+    assert.equal(scroller.scrollTop, middle * 60 + offset - 20);
+    onScroll({ currentTarget: scroller });
+  }
+  assert.deepEqual(picks, [0, 1, 0]);
 });

@@ -33,15 +33,6 @@ import "react-rolling-wheel/styles.css";
   onIndexChange={setIndex}
 >…</RollingWheel>
 
-// Rolls when you press the buttons above and below it
-<RollingWheel
-  buttons
-  aria-label="Tree"
-  aria-valuetext={trees.at(index % trees.length)}
-  index={index}
-  onIndexChange={setIndex}
->…</RollingWheel>
-
 // A wheel per digit
 <RollingNumber value={1234} digits={6} />
 ```
@@ -107,36 +98,9 @@ button to screen readers, and the number takes no `ariaMode`.
 Add `data-exposed` to a scrollable wheel to turn it sideways and lift the
 scroller off it.
 
-## Buttons
-
-Both components also accept `buttons`, in place of `scrollable`. Nothing scrolls,
-so the page still does when you swipe over a wheel.
-
-```jsx
-<RollingNumber
-  buttons
-  aria-label="Miles"
-  digits={6}
-  value={miles}
-  onValueChange={setMiles}
-/>
-```
-
-Each wheel gets a button above and below it, with an arrow the way it rolls. The
-top one adds. On a number, the buttons of a digit add or take away its place, such
-as 100, and carry. A button is disabled when it would go below zero or need
-another digit, so set `digits` to fit your largest value.
-
-On a wheel, `onIndexChange` keeps counting past either end, so that the wheel
-rolls on. Use `trees.at(index % trees.length)` to look up a face. As with
-`scrollable`, leave the value unchanged to reject a press.
-
-Style the buttons with `rolling-buttons > button`. Screen readers announce each
-new value, and read the buttons as the label and the step, such as "Miles +100".
-
 ## Accessibility modes
 
-Both components accept `ariaMode`, unless they have `scrollable` or `buttons`. Omit it to keep the default behavior.
+Both components accept `ariaMode`, unless they are `scrollable`. Omit it to keep the default behavior.
 
 - `image` exposes one labelled graphic. Give a wheel an accessible name.
 - `decorative` hides redundant visuals from screen readers.
