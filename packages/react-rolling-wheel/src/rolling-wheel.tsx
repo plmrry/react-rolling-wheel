@@ -3,18 +3,12 @@ import "./styles.css";
 
 const limit = 0.25;
 
-const percentFormatter = new Intl.NumberFormat("en-US", {
-  maximumFractionDigits: 2,
-  maximumSignificantDigits: 3,
-  style: "percent",
-});
-
 const numberFormatter = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 2,
   maximumSignificantDigits: 3,
 });
 
-export function RollingWheel(props: {
+export function ScrollingWheel(props: {
   children?: React.ReactNode;
   index?: number;
   onChange?: (event: {
@@ -57,36 +51,27 @@ export function RollingWheel(props: {
         onScrollCapture={(event) => {
           const scroller = event.currentTarget;
 
-          const { clientHeight, scrollHeight, scrollTop } = scroller;
-
-          if (scrollTop <= 0) {
-            scroller.scrollTo({
-              behavior: "instant",
-              top: scrollHeight,
-            });
-          } else if (scrollTop >= scrollHeight - clientHeight) {
-            scroller.scrollTo({
-              behavior: "instant",
-              top: 0,
-            });
-          }
+          const { scrollHeight, scrollTop } = scroller;
 
           const scrollPercent = scrollTop / scrollHeight;
+
+          const middle = scrollHeight * 2;
+
+          if (scrollPercent <= limit) {
+            scroller.scrollTo({
+              behavior: "instant",
+              top: middle,
+            });
+          } else if (scrollPercent >= 1 - limit) {
+            scroller.scrollTo({
+              behavior: "instant",
+              top: middle,
+            });
+          }
 
           scroller.style.setProperty(
             "--scroll-percent",
             numberFormatter.format(scrollTop),
-          );
-
-          if (scroller === null) return;
-
-          const parent = scroller.parentElement;
-
-          if (!parent) return;
-
-          parent.style.setProperty(
-            "--scroll-percent",
-            percentFormatter.format(scrollPercent),
           );
         }}
       >
