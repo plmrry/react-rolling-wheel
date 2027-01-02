@@ -9,7 +9,6 @@ rolling-wheel-scroller {
   overflow-y: scroll;
   scroll-snap-type: block proximity;
   scrollbar-width: none;
-  transform-style: preserve-3d;
 }
 
 rolling-wheel-row {
@@ -23,19 +22,4 @@ rolling-wheel-row {
   scroll-snap-align: center;
   touch-action: none;
   user-select: none;
-}
-
-@keyframes view {
-  from {
-    --rotate-x: 80deg;
-    --translate-z: -500px;
-  }
-  50% {
-    --rotate-x: 0deg;
-    --translate-z: 0px;
-  }
-  to {
-    --rotate-x: -80deg;
-    --translate-z: -500px;
-  }
 }
