@@ -7,7 +7,7 @@ rolling-wheel-scroller {
   overscroll-behavior: contain;
   overflow-x: clip;
   overflow-y: scroll;
-  scroll-snap-type: block proximity;
+  overflow-anchor: none;
   scrollbar-width: none;
 }
 
@@ -19,7 +19,5 @@ rolling-wheel-row {
   display: grid;
   place-items: center;
   pointer-events: none;
-  scroll-snap-align: center;
-  touch-action: none;
   user-select: none;
 }

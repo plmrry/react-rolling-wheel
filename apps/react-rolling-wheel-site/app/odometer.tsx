@@ -2,7 +2,7 @@
 
 import React from "react";
 import * as d3 from "d3";
-import { RollingWheel } from "react-rolling-wheel/rolling-wheel";
+import { ScrollingWheel } from "react-rolling-wheel/scrolling-wheel";
 
 const formatter = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 0,
@@ -40,14 +40,14 @@ export function Odometer() {
       className="group/demo flex flex-col items-center pbs-[clamp(48px,7vw,76px)] pbe-[clamp(26px,4vw,48px)]"
     >
       <div className="h-20 w-10 cursor-pointer outline outline-amber-500">
-        <RollingWheel
+        <ScrollingWheel
           index={index}
           onIndexChange={(index) => {
             setIndex(index);
           }}
         >
           {children}
-        </RollingWheel>
+        </ScrollingWheel>
       </div>
 
       {controls}

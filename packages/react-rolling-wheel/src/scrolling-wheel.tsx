@@ -1,14 +1,11 @@
+"use client";
+
 import React from "react";
+import type {} from "./intrinsic-elements.d.ts";
 import "./styles.css";
 
-const limit = 0.25;
-
-const numberFormatter = new Intl.NumberFormat("en-US", {
-  maximumFractionDigits: 2,
-  maximumSignificantDigits: 3,
-});
-
 export function ScrollingWheel(props: {
+  "aria-label"?: string;
   children?: React.ReactNode;
   index?: number;
   onChange?: (event: {
@@ -25,60 +22,86 @@ export function ScrollingWheel(props: {
 }) {
   const children = React.Children.toArray(props.children);
 
-  const numChildren = children.length;
+  const count = children.length;
+  const middle = Math.max(4, Math.ceil(50 / Math.max(1, count)));
+  const scroller = React.useRef<HTMLElement>(null);
+  const selected = React.useRef<{ count: number; index: number } | null>(null);
 
-  if (numChildren === 0) return null;
+  React.useLayoutEffect(() => {
+    const element = scroller.current;
+    if (!element || !count) return;
+    const index = ((Math.trunc(props.index ?? 0) % count) + count) % count;
+    if (selected.current?.count === count && selected.current.index === index)
+      return;
+    const row = element.children[middle].children[index];
+    if (!row) return;
+    selected.current = { count, index };
+    const rect = row.getBoundingClientRect();
+    element.scrollTop +=
+      rect.top +
+      rect.height / 2 -
+      element.getBoundingClientRect().top -
+      element.clientHeight / 2;
+  }, [count, middle, props.index]);
 
-  const numPhantomRows = 100;
+  if (!count) return null;
 
-  const rows = Array.from({ length: numPhantomRows }).map((_, index) => {
-    const isCenter = index === Math.floor(numPhantomRows / 2);
-    return (
-      <rolling-wheel-row
-        key={index}
-        style={{
-          scrollInitialTarget: isCenter ? "nearest" : undefined,
-        }}
-      >
-        {index}
-      </rolling-wheel-row>
+  function handleScroll(event: React.UIEvent<HTMLElement>) {
+    const element = event.currentTarget;
+    const { clientHeight, scrollHeight, scrollTop } = element;
+    const groupHeight = element.children[middle].getBoundingClientRect().height;
+    const range = scrollHeight - clientHeight;
+    if (!groupHeight || range < groupHeight * 2) return;
+    const center = scrollTop + clientHeight / 2;
+    const groupsAbove = Math.floor(center / groupHeight);
+    const groupTop = groupsAbove * groupHeight;
+    const offset = center - groupTop;
+    if (scrollTop < range / 4 || scrollTop > range * 0.75) {
+      element.scrollTo({
+        behavior: "instant",
+        top: scrollTop + (middle - groupsAbove) * groupHeight,
+      });
+    }
+    if (!props.onChange && !props.onIndexChange && props.index === undefined)
+      return;
+    const group = element.children[middle];
+    const top = group.getBoundingClientRect().top;
+    const index = Array.from(group.children).findIndex(
+      (row) => row.getBoundingClientRect().bottom - top > offset,
     );
-  });
+    if (index < 0) return;
+    if (selected.current?.index !== index) {
+      selected.current = { count, index };
+      props.onIndexChange?.(index);
+    }
+    props.onChange?.({
+      currentGroupCenter: groupTop - scrollTop + groupHeight / 2,
+      currentGroupTop: groupTop - scrollTop,
+      groupHeight,
+      groupsAbove,
+      groupTop,
+      index,
+      percent: offset / groupHeight,
+      scrollTop,
+    });
+  }
 
   return (
-    <>
-      <rolling-wheel-scroller
-        onScrollCapture={(event) => {
-          const scroller = event.currentTarget;
-
-          const { scrollHeight, scrollTop } = scroller;
-
-          const scrollPercent = scrollTop / scrollHeight;
-
-          const middle = scrollHeight * 2;
-
-          if (scrollPercent <= limit) {
-            scroller.scrollTo({
-              behavior: "instant",
-              top: middle,
-            });
-          } else if (scrollPercent >= 1 - limit) {
-            scroller.scrollTo({
-              behavior: "instant",
-              top: middle,
-            });
-          }
-
-          scroller.style.setProperty(
-            "--scroll-percent",
-            numberFormatter.format(scrollTop),
-          );
-        }}
-      >
-        {rows}
-      </rolling-wheel-scroller>
-      <rolling-wheel-3d>{props.children}</rolling-wheel-3d>
-    </>
+    <rolling-wheel-scroller
+      aria-label={props["aria-label"]}
+      onScroll={handleScroll}
+      ref={scroller}
+      role="region"
+      tabIndex={0}
+    >
+      {Array.from({ length: middle * 2 + 1 }, (_, copy) => (
+        <div aria-hidden={copy !== middle} key={copy}>
+          {React.Children.map(children, (child) => (
+            <rolling-wheel-row>{child}</rolling-wheel-row>
+          ))}
+        </div>
+      ))}
+    </rolling-wheel-scroller>
   );
 }
 export type ScrollingWheel = typeof ScrollingWheel;

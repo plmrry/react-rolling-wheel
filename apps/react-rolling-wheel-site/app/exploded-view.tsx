@@ -1,8 +1,8 @@
 "use client";
 import React from "react";
-import { RollingWheel } from "react-rolling-wheel";
 import { Slider } from "@base-ui/react";
 import * as d3 from "d3";
+import { ScrollingWheel } from "react-rolling-wheel/scrolling-wheel";
 import { ExampleDialog } from "./example-dialog";
 
 function DigitSheet({ digit }: { digit: number }) {
@@ -24,13 +24,12 @@ function RollingWheelSpecial(props: {
   const [index, setIndex] = React.useState(0);
   const startDigit = (props.digit - index + 10) % 10;
   return (
-    <RollingWheel
+    <ScrollingWheel
       aria-label={`Digit ${props.digit}. Scroll or use arrow keys to rotate.`}
       onIndexChange={(next) => {
         setIndex(next);
         props.onChange((next + startDigit) % 10);
       }}
-      scrollable
     >
       {Array.from({ length: 10 }, (_, index) => {
         const number = (startDigit + index) % 10;
@@ -44,7 +43,7 @@ function RollingWheelSpecial(props: {
           </span>
         );
       })}
-    </RollingWheel>
+    </ScrollingWheel>
   );
 }
 
