@@ -12,28 +12,12 @@ export function ScrollingWheel(props: {
   const children = React.Children.toArray(props.children);
 
   const count = children.length;
+
   const groupsPerSide = Math.max(3, Math.ceil(16 / Math.max(1, count)));
+
   const numGroups = groupsPerSide * 2 + 1;
+
   const middle = Math.floor(numGroups / 2);
-  const scroller = React.useRef<HTMLElement>(null);
-  const selected = React.useRef<{ count: number; index: number } | null>(null);
-
-  React.useLayoutEffect(() => {
-    const element = scroller.current;
-    if (!element || !count) return;
-    const index = ((Math.trunc(props.index ?? 0) % count) + count) % count;
-    if (selected.current?.count === count && selected.current.index === index)
-      return;
-    selected.current = { count, index };
-    const groupHeight = element.scrollHeight / numGroups;
-    const rowHeight = groupHeight / count;
-    element.scrollTop =
-      middle * groupHeight +
-      (index + 0.5) * rowHeight -
-      element.clientHeight / 2;
-  }, [count, middle, numGroups, props.index]);
-
-  if (!count) return null;
 
   function handleScroll(event: React.UIEvent<HTMLElement>) {
     const element = event.currentTarget;
@@ -54,17 +38,13 @@ export function ScrollingWheel(props: {
     if (!props.onIndexChange && props.index === undefined) return;
     const rowHeight = groupHeight / count;
     const index = Math.min(count - 1, Math.floor(offset / rowHeight));
-    if (selected.current?.index !== index) {
-      selected.current = { count, index };
-      props.onIndexChange?.(index);
-    }
+    props.onIndexChange?.(index);
   }
 
   return (
     <rolling-wheel-scroller
       aria-label={props["aria-label"]}
       onScrollCapture={handleScroll}
-      ref={scroller}
       role="region"
     >
       {Array.from({ length: numGroups }, () =>
