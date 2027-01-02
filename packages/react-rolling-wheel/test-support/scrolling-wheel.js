@@ -4,9 +4,13 @@ import module from "node:module";
 import path from "node:path";
 import url from "node:url";
 
-const entry = "@react-rolling-wheel/package/scrolling-wheel";
-const source = import.meta.resolve(entry);
-const stylesheet = new URL("./styles.css", source).href;
+const wheels = ["button-wheel", "scrolling-wheel"];
+const entry = (wheel) => `@react-rolling-wheel/package/${wheel}`;
+const sources = new Map(
+  wheels.map((wheel) => [import.meta.resolve(entry(wheel)), wheel]),
+);
+const stylesheet = import.meta
+  .resolve("@react-rolling-wheel/package/styles.css");
 const compiler = new URL(
   "./bin/tsc",
   import.meta.resolve("typescript/package.json"),
@@ -25,7 +29,7 @@ childProcess.execFileSync(process.execPath, [
   "esnext",
   "--outDir",
   output.path,
-  url.fileURLToPath(source),
+  ...Array.from(sources.keys(), (source) => url.fileURLToPath(source)),
 ]);
 
 const hooks = module.registerHooks({
@@ -33,12 +37,12 @@ const hooks = module.registerHooks({
     if (specifier === stylesheet) {
       return { format: "module", shortCircuit: true, source: "" };
     }
-    if (specifier === source) {
+    if (sources.has(specifier)) {
       return {
         format: "module",
         shortCircuit: true,
         source: fs.readFileSync(
-          path.join(output.path, "scrolling-wheel.js"),
+          path.join(output.path, `${sources.get(specifier)}.js`),
           "utf8",
         ),
       };
@@ -47,7 +51,8 @@ const hooks = module.registerHooks({
   },
 });
 
-const { ScrollingWheel } = await import(entry);
+const { ButtonWheel } = await import(entry("button-wheel"));
+const { ScrollingWheel } = await import(entry("scrolling-wheel"));
 hooks.deregister();
 
-export { ScrollingWheel };
+export { ButtonWheel, ScrollingWheel };

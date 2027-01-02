@@ -40,3 +40,69 @@ rolling-wheel-row {
   scroll-snap-align: center;
   user-select: none;
 }
+
+/* A button above and below a wheel, each with an arrow the way it rolls. */
+rolling-wheel {
+  block-size: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  inline-size: 100%;
+
+  > button {
+    appearance: none;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    display: grid;
+    min-block-size: 44px;
+    outline-offset: -3px;
+    padding: 0;
+    place-items: center;
+    touch-action: manipulation;
+
+    &::before {
+      block-size: 9px;
+      border: solid;
+      border-width: 2px 0 0 2px;
+      content: "";
+      inline-size: 9px;
+      rotate: 45deg;
+      translate: 0 25%;
+    }
+
+    &:last-child::before {
+      rotate: 225deg;
+      translate: 0 -25%;
+    }
+  }
+}
+
+rolling-wheel-3d {
+  align-content: center;
+  display: grid;
+  mask: linear-gradient(transparent, #000 28% 72%, transparent);
+  overflow: clip;
+  perspective: 9em;
+  user-select: none;
+
+  /* Each face is 1lh tall and turns around an axis one apothem behind it. */
+  > * {
+    --step: calc(360deg / sibling-count());
+
+    backface-visibility: hidden;
+    block-size: 1lh;
+    display: grid;
+    grid-area: 1 / 1;
+    place-items: center;
+    transform: rotateX(
+      calc((var(--rolling-wheel-position) - sibling-index() + 1) * var(--step))
+    );
+    transform-origin: 50% 50% calc(-0.5lh / tan(var(--step) / 2));
+    white-space: nowrap;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 1s cubic-bezier(0.25, 1.2, 0.35, 1);
+    }
+  }
+}

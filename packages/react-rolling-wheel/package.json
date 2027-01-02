@@ -26,6 +26,7 @@
     "**/*.css"
   ],
   "exports": {
+    "./button-wheel": "./src/button-wheel.tsx",
     "./scrolling-wheel": "./src/scrolling-wheel.tsx",
     "./package.json": "./package.json",
     "./styles.css": "./src/styles.css"
