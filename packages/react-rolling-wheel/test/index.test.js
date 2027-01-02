@@ -29,34 +29,33 @@ void test("every copy repeats the supplied children in order, including zero", (
     ["Oak", false],
     React.createElement("span", { key: "birch" }, "Birch"),
   ]);
-  const groups = Array.from(
-    html.matchAll(/<div aria-hidden="(?:true|false)">(.*?)<\/div>/gs),
+  assert.doesNotMatch(html, /<div\b/);
+  const rows = Array.from(
+    html.matchAll(/<rolling-wheel-row[^>]*>(.*?)<\/rolling-wheel-row>/gs),
     (match) => match[1],
   );
-  assert.ok(groups.length >= 3);
-  for (const group of groups) {
-    assert.equal(
-      group,
-      [
-        "<rolling-wheel-row>0</rolling-wheel-row>",
-        "<rolling-wheel-row>Oak</rolling-wheel-row>",
-        "<rolling-wheel-row><span>Birch</span></rolling-wheel-row>",
-      ].join(""),
-    );
+  const expected = ["0", "Oak", "<span>Birch</span>"];
+  assert.ok(rows.length >= expected.length * 3);
+  assert.equal(rows.length % expected.length, 0);
+  for (const [index, row] of rows.entries()) {
+    assert.equal(row, expected[index % expected.length]);
   }
 });
 
 void test("only the middle copy is exposed to assistive technology", () => {
-  const html = render(["Oak", "Maple", "Birch"], { index: -1 });
-  const copies = Array.from(
-    html.matchAll(/<div aria-hidden="(true|false)">/g),
+  const children = ["Oak", "Maple", "Birch"];
+  const html = render(children, { index: -1 });
+  const rows = Array.from(
+    html.matchAll(/<rolling-wheel-row aria-hidden="(true|false)">/g),
     (match) => match[1],
   );
-  assert.ok(copies.length >= 3);
-  assert.equal(copies.length % 2, 1);
-  assert.deepEqual(
-    copies.filter((value) => value === "false"),
-    ["false"],
-  );
-  assert.equal(copies[Math.floor(copies.length / 2)], "false");
+  const start = (rows.length - children.length) / 2;
+  assert.ok(start >= children.length);
+  assert.equal(start % children.length, 0);
+  for (const [index, hidden] of rows.entries()) {
+    assert.equal(
+      hidden,
+      String(index < start || index >= start + children.length),
+    );
+  }
 });
