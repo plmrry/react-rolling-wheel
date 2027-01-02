@@ -23,7 +23,7 @@ export function ScrollingWheel(props: {
   const children = React.Children.toArray(props.children);
 
   const count = children.length;
-  const middle = Math.max(4, Math.ceil(50 / Math.max(1, count)));
+  const middle = Math.max(3, Math.ceil(16 / Math.max(1, count)));
   const scroller = React.useRef<HTMLElement>(null);
   const selected = React.useRef<{ count: number; index: number } | null>(null);
 
