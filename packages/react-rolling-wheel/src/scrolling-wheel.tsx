@@ -63,16 +63,13 @@ export function ScrollingWheel(props: {
   return (
     <rolling-wheel-scroller
       aria-label={props["aria-label"]}
-      onScroll={handleScroll}
+      onScrollCapture={handleScroll}
       ref={scroller}
       role="region"
-      tabIndex={0}
     >
-      {Array.from({ length: numGroups }, (_, copy) =>
+      {Array.from({ length: numGroups }, () =>
         React.Children.map(children, (child) => (
-          <rolling-wheel-row aria-hidden={copy === middle ? "false" : "true"}>
-            {child}
-          </rolling-wheel-row>
+          <rolling-wheel-row>{child}</rolling-wheel-row>
         )),
       )}
     </rolling-wheel-scroller>

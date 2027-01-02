@@ -14,22 +14,22 @@
 }
 
 rolling-wheel-scroller {
-  animation: rolling-wheel-scroll-progress auto linear both;
-  animation-timeline: scroll(self y);
-  container-type: size;
+  /* animation: rolling-wheel-scroll-progress auto linear both; */
+  /* animation-timeline: scroll(self y); */
+  /* container-type: size; */
   block-size: 100%;
   /* contain: layout paint style; */
   display: block;
   inline-size: 100%;
-  overscroll-behavior: contain;
+  /* overscroll-behavior: contain; */
   overflow-x: clip;
   overflow-y: scroll;
-  overflow-anchor: none;
+  /* overflow-anchor: none; */
   scrollbar-width: none;
 }
 
 rolling-wheel-row {
-  inline-size: 100cqi;
+  /* inline-size: 100cqi; */
   block-size: fit-content;
   --sibling-progress: progress(sibling-index(), 1, sibling-count());
   pointer-events: none;
