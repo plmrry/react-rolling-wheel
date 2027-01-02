@@ -14,7 +14,7 @@ export function Example(props: { children: React.ReactNode; title: string }) {
       <h3 className="mbe-3 font-mono text-xs tracking-widest text-primary uppercase">
         {props.title}
       </h3>
-      <div className="relative h-70 rounded-2xl border border-line bg-background-muted text-2xl leading-14">
+      <div className="h-70 rounded-2xl border border-line bg-background-muted text-2xl leading-14">
         <DemoWheel aria-label={props.title} onIndexChange={setIndex}>
           {props.children}
         </DemoWheel>

@@ -1,4 +1,4 @@
-import { Example } from "./example";
+import { Examples } from "./examples";
 
 export default function Page() {
   return (
@@ -6,50 +6,7 @@ export default function Page() {
       <h2 className="font-serif text-5xl tracking-tight sm:text-7xl">
         ScrollingWheel
       </h2>
-      <p className="mbs-4 mbe-10 text-foreground-muted">
-        Scroll up or down on any wheel. Each list loops in both directions.
-      </p>
-      <div className="grid gap-6 sm:grid-cols-3">
-        <Example title="Digits">
-          {Array.from({ length: 10 }, (_, digit) => (
-            <span className="font-mono" key={digit}>
-              {digit}
-            </span>
-          ))}
-        </Example>
-        <Example title="Weekdays">
-          {[
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday",
-          ].map((day) => (
-            <span key={day}>{day}</span>
-          ))}
-        </Example>
-        <Example title="Colors">
-          {["Amber", "Coral", "Lilac", "Sky", "Mint"].map((color, index) => (
-            <span className="flex w-28 items-center gap-3" key={color}>
-              <span
-                className="size-5 rounded-full"
-                style={{
-                  backgroundColor: [
-                    "#ffca45",
-                    "#ff816a",
-                    "#c0a7ff",
-                    "#79ccff",
-                    "#7be5bd",
-                  ][index],
-                }}
-              />
-              {color}
-            </span>
-          ))}
-        </Example>
-      </div>
+      <Examples />
     </main>
   );
 }

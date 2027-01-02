@@ -26,12 +26,15 @@ rolling-wheel-scroller {
   overflow-y: scroll;
   /* overflow-anchor: none; */
   scrollbar-width: none;
+  scroll-snap-type: y proximity;
 }
 
 rolling-wheel-row {
-  /* inline-size: 100cqi; */
+  display: block;
   block-size: fit-content;
+  inline-size: 100%;
   --sibling-progress: progress(sibling-index(), 1, sibling-count());
   pointer-events: none;
   user-select: none;
+  scroll-snap-align: center;
 }
