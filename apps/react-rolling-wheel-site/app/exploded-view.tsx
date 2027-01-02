@@ -3,19 +3,6 @@ import React from "react";
 import { Slider } from "@base-ui/react";
 import * as d3 from "d3";
 import { ScrollingWheel } from "react-rolling-wheel/scrolling-wheel";
-import { ExampleDialog } from "./example-dialog";
-
-function DigitSheet({ digit }: { digit: number }) {
-  return (
-    <div className="absolute inset-x-[-0.14em] inset-y-[-0.9lh] grid translate-z-[calc(0.06em+var(--spread)*2.25em)] items-center overflow-clip rounded-md border-[1.5px] border-primary bg-primary/12 text-primary before:h-lh before:border-y before:border-dashed before:border-primary before:bg-primary/20">
-      <div className="absolute inset-x-0 inset-bs-1/2 translate-y-[calc(-50%+1lh)] text-center [&>span]:block [&>span]:h-lh">
-        {[-2, -1, 0, 1, 2].map((offset) => (
-          <span key={offset}>{(digit + offset + 10) % 10}</span>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function RollingWheelSpecial(props: {
   digit: number;
@@ -108,41 +95,6 @@ export function ExplodedView() {
     </Slider.Root>
   );
 
-  const diagram = (
-    <div
-      className="relative grid h-[clamp(250px,65vw,310px)] place-items-center overflow-clip rounded-2xl bg-background-lighter font-mono text-[min(11vw,50px)] font-semibold *:area-1/1 in-[dialog]:mbs-5 in-[dialog]:h-[5lh] [&_rolling-scroller]:w-full [&_rolling-scroller]:items-center [&_rolling-scroller]:[--rolling-wheel-view:5] [&_rolling-scroller>:last-child]:snap-y [&_rolling-scroller>:last-child]:snap-mandatory [&_rolling-scroller>:last-child]:rounded-2xl [&_rolling-scroller>:last-child]:-outline-offset-3 [&_rolling-scroller>rolling-wheel]:pointer-events-none! [&_rolling-scroller>rolling-wheel]:relative! [&_rolling-scroller>rolling-wheel]:h-lh! [&_rolling-scroller>rolling-wheel]:w-[1.9em]! [&_rolling-scroller>rolling-wheel]:origin-[center_center_-1.54lh]! [&_rolling-scroller>rolling-wheel]:transform-[perspective(16em)_rotateX(-17deg)_rotateY(calc(var(--spread)*-65deg))]! [&_rolling-scroller>rolling-wheel]:justify-self-center [&_rolling-scroller>rolling-wheel]:overflow-visible! [&_rolling-scroller>rolling-wheel]:[--rolling-wheel-mask:none] [&_rolling-scroller>rolling-wheel]:perspective-none! [&_rolling-scroller>rolling-wheel]:transform-3d!"
-      onScrollCapture={({ currentTarget, target }) => {
-        if (!(target instanceof HTMLElement)) return;
-        const rows = Number(
-          target.parentElement?.style.getPropertyValue("--rows"),
-        );
-        console.log("WHAT", rows);
-        if (!rows || !target.scrollHeight) return;
-        const row =
-          ((target.scrollTop + target.clientHeight / 2) * rows) /
-            target.scrollHeight -
-          0.5;
-        currentTarget.style.setProperty(
-          "--offset",
-          String(Math.round(row) - row),
-        );
-      }}
-      style={
-        {
-          "--degrees": rotation,
-          "--spread": rotation / 100,
-        } as React.CSSProperties
-      }
-    >
-      <RollingWheelSpecial digit={digit} onChange={setDigit} />
-      {/* <div
-        aria-hidden="true"
-        className="pointer-events-none relative h-lh w-[1.9em] origin-[center_center_-1.54lh] transform-[perspective(16em)_rotateX(-17deg)_rotateY(calc(var(--spread)*-65deg))] transform-3d"
-      >
-        <DigitSheet digit={digit} />
-      </div> */}
-    </div>
-  );
   return (
     <section className="mx-auto my-8 grid w-[60cqw] gap-10">
       {slider}

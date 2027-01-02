@@ -1,7 +1,7 @@
 {
   "name": "@react-rolling-wheel/package",
-  "version": "1.0.0",
-  "description": "A 3D rolling wheel for React, in modern CSS.",
+  "version": "2.0.0",
+  "description": "A 3D rolling wheel.",
   "keywords": [
     "3d",
     "animated-number",

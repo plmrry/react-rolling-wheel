@@ -1,7 +1,8 @@
 {
   "compilerOptions": {
     "module": "NodeNext",
-    "moduleResolution": "nodenext"
+    "moduleResolution": "nodenext",
+    "types": ["node"]
   },
   "exclude": [".archive", "$archive-*", "node_modules", "test"],
   "extends": "../../tsconfig.json",
