@@ -15,20 +15,7 @@ void test("the controlled index wraps and recenters without changing the selecte
 
   const middle = Math.floor(children.length / 2);
   const scroller = {
-    children: children.map((group, copy) => ({
-      children: group.props.children.map((_, index) => ({
-        getBoundingClientRect() {
-          const top = copy * 60 + index * 20 - scroller.scrollTop;
-          return { bottom: top + 20, height: 20, top };
-        },
-      })),
-      getBoundingClientRect: () => ({
-        height: 60,
-        top: copy * 60 - scroller.scrollTop,
-      }),
-    })),
     clientHeight: 40,
-    getBoundingClientRect: () => ({ top: 0 }),
     scrollHeight: children.length * 60,
     scrollTo({ behavior, top }) {
       assert.equal(behavior, "instant");

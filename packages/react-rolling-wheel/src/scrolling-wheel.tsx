@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import type {} from "./intrinsic-elements.d.ts";
 import "./styles.css";
 
 export function ScrollingWheel(props: {
@@ -24,6 +23,7 @@ export function ScrollingWheel(props: {
 
   const count = children.length;
   const middle = Math.max(3, Math.ceil(16 / Math.max(1, count)));
+  const numGroups = middle * 2 + 1;
   const scroller = React.useRef<HTMLElement>(null);
   const selected = React.useRef<{ count: number; index: number } | null>(null);
 
@@ -33,23 +33,21 @@ export function ScrollingWheel(props: {
     const index = ((Math.trunc(props.index ?? 0) % count) + count) % count;
     if (selected.current?.count === count && selected.current.index === index)
       return;
-    const row = element.children[middle].children[index];
-    if (!row) return;
     selected.current = { count, index };
-    const rect = row.getBoundingClientRect();
-    element.scrollTop +=
-      rect.top +
-      rect.height / 2 -
-      element.getBoundingClientRect().top -
+    const groupHeight = element.scrollHeight / numGroups;
+    const rowHeight = groupHeight / count;
+    element.scrollTop =
+      middle * groupHeight +
+      (index + 0.5) * rowHeight -
       element.clientHeight / 2;
-  }, [count, middle, props.index]);
+  }, [count, middle, numGroups, props.index]);
 
   if (!count) return null;
 
   function handleScroll(event: React.UIEvent<HTMLElement>) {
     const element = event.currentTarget;
     const { clientHeight, scrollHeight, scrollTop } = element;
-    const groupHeight = element.children[middle].getBoundingClientRect().height;
+    const groupHeight = scrollHeight / numGroups;
     const range = scrollHeight - clientHeight;
     if (!groupHeight || range < groupHeight * 2) return;
     const center = scrollTop + clientHeight / 2;
@@ -64,12 +62,8 @@ export function ScrollingWheel(props: {
     }
     if (!props.onChange && !props.onIndexChange && props.index === undefined)
       return;
-    const group = element.children[middle];
-    const top = group.getBoundingClientRect().top;
-    const index = Array.from(group.children).findIndex(
-      (row) => row.getBoundingClientRect().bottom - top > offset,
-    );
-    if (index < 0) return;
+    const rowHeight = groupHeight / count;
+    const index = Math.min(count - 1, Math.floor(offset / rowHeight));
     if (selected.current?.index !== index) {
       selected.current = { count, index };
       props.onIndexChange?.(index);
@@ -94,7 +88,7 @@ export function ScrollingWheel(props: {
       role="region"
       tabIndex={0}
     >
-      {Array.from({ length: middle * 2 + 1 }, (_, copy) => (
+      {Array.from({ length: numGroups }, (_, copy) => (
         <div aria-hidden={copy !== middle} key={copy}>
           {React.Children.map(children, (child) => (
             <rolling-wheel-row>{child}</rolling-wheel-row>
