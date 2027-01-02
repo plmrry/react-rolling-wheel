@@ -1,4 +1,21 @@
+@property --scroll-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes rolling-wheel-scroll-progress {
+  from {
+    --scroll-progress: 0;
+  }
+  to {
+    --scroll-progress: 1;
+  }
+}
+
 rolling-wheel-scroller {
+  animation: rolling-wheel-scroll-progress auto linear both;
+  animation-timeline: scroll(self y);
   container-type: size;
   block-size: 100%;
   contain: layout paint style;
