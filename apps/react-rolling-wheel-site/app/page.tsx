@@ -1,20 +1,4 @@
-import type React from "react";
-import { ScrollingWheel } from "react-rolling-wheel/scrolling-wheel";
-
-function Example(props: { children: React.ReactNode; title: string }) {
-  return (
-    <section>
-      <h3 className="mbe-3 font-mono text-xs tracking-widest text-primary uppercase">
-        {props.title}
-      </h3>
-      <div className="relative h-70 rounded-2xl border border-line bg-background-muted text-2xl leading-14 before:pointer-events-none before:absolute before:inset-x-2 before:inset-bs-1/2 before:h-14 before:-translate-y-1/2 before:rounded-lg before:bg-primary/12 before:ring-1 before:ring-primary/40 [&_rolling-wheel-row]:h-14 [&_rolling-wheel-scroller]:mask-y-from-35%">
-        <ScrollingWheel aria-label={props.title}>
-          {props.children}
-        </ScrollingWheel>
-      </div>
-    </section>
-  );
-}
+import { Example } from "./example";
 
 export default function Page() {
   return (

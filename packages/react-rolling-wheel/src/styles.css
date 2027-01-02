@@ -9,6 +9,7 @@ rolling-wheel-scroller {
   overflow-y: scroll;
   overflow-anchor: none;
   scrollbar-width: none;
+  scroll-snap-type: y mandatory;
 }
 
 rolling-wheel-row {
@@ -19,5 +20,6 @@ rolling-wheel-row {
   display: grid;
   place-items: center;
   pointer-events: none;
+  scroll-snap-align: center;
   user-select: none;
 }
